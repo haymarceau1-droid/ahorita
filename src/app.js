@@ -73,7 +73,7 @@ bm.onclick=()=>ouvrir(menu.hidden);menu.addEventListener('click',e=>{if(e.target
 let viser='';const ANCRES=['carte','villes','preparer'],memo={};let ici=null;history.scrollRestoration='manual';
 const vers=(e,doux)=>e.scrollIntoView({behavior:doux&&!CALME?'smooth':'auto'});
 /* route courante : #/… dans l’aperçu, la vraie adresse sur le site */
-const lireRoute=()=>{if(SEUL)return location.hash.slice(2);const c=location.href.startsWith(RACINE)?location.href.slice(RACINE.length).split(/[?#]/)[0].replace(/index\.html$/,'').replace(/\/$/,''):'';return c.replace(/^villes\//,'ville/').replace(/^articles\//,'article/')||location.hash.slice(1)};
+const lireRoute=()=>{if(SEUL)return location.hash.slice(2);const c=location.href.startsWith(RACINE)?location.href.slice(RACINE.length).split(/[?#]/)[0].replace(/index\.html$/,'').replace(/\/$/,''):'';return c.replace(/^villes\//,'ville/').replace(/^articles\//,'article/').replace(/^voyages\//,'voyage/')||location.hash.slice(1)};
 function aller(r){memo[ici]=scrollY;if(r==='')memo['']=0;if(SEUL){if(location.hash==='#/'+r)rendre();else location.hash='#/'+r;return}const u=new URL(CHEMIN(r),RACINE);if(!PAGE(r)&&!acc){location.href=u;return}history.pushState(null,'',u);rendre()}
 document.addEventListener('click',e=>{const s=e.target.closest('[data-s]');if(s){e.preventDefault();const d=s.closest('details');if(d){d.classList.add('net');d.open=false;d.offsetHeight;d.classList.remove('net')}vers(document.getElementById(s.dataset.s),1);return}
  const a=e.target.closest('a[data-r]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;const r=a.dataset.r;e.preventDefault();rub=a.dataset.b||'';viser=a.dataset.vers||'';clic=$('.cad',a);
@@ -84,20 +84,63 @@ let so,bo;function suivre(){so&&so.disconnect();bo&&bo.disconnect();const l=$$('
  const b=$('.barre',page);if(b){const vu=new Set;bo=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vu.add(e.target):vu.delete(e.target));b.classList.toggle('la',!vu.size)});[$('.faits',page),$('#dormir',page),$('.resa',page),$('.suite',page),$('footer')].forEach(e=>bo.observe(e))}}
 function rendre(retour){const r=lireRoute(),p=PAGE(r);if(!p&&!acc){location.reload();return}
  const premier=ici===null,deja=premier&&p&&page.firstElementChild;
- const poser=()=>{document.body.dataset.p=p?p.type:'accueil';$$('#tete nav a').forEach(a=>a.toggleAttribute('aria-current',!!p&&a.dataset.r==='articles'&&/^article/.test(r)));
+ const poser=()=>{document.body.dataset.p=p?p.type:'accueil';$$('#tete nav a').forEach(a=>a.toggleAttribute('aria-current',!!p&&(a.dataset.r==='articles'&&/^article/.test(r))||(a.dataset.r==='voyages'&&/^voyage/.test(r))));
   document.title=p?p.titre:'Ahorita Mexique : le Mexique, ville par ville';
   if(!p){acc.hidden=false;page.hidden=true;page.innerHTML='';ici=r;if(ANCRES.includes(r)&&retour!==true)vers(document.getElementById(r));else scrollTo(0,memo['']||memo[r]||0);ici='';defile();return}
   if(!deja)page.innerHTML=L(p.html());animer(page);if(p.type==='articles'&&rub)trier(rub);
-  page.classList.toggle('entre',!premier);if(acc)acc.hidden=true;page.hidden=false;ici=r;scrollTo(0,retour===true?memo[r]||0:0);if(viser&&document.getElementById(viser))vers(document.getElementById(viser));viser='';tete.style.setProperty('--lu',0);const cl=$('[data-co]',page);tete.style.setProperty('--co',cl?getComputedStyle(cl).getPropertyValue('--co'):'');suivre();defile();if(!premier)$('h1',page).focus({preventScroll:true})};
+  page.classList.toggle('entre',!premier);if(acc)acc.hidden=true;page.hidden=false;ici=r;scrollTo(0,retour===true?memo[r]||0:0);if(viser&&document.getElementById(viser))vers(document.getElementById(viser));viser='';tete.style.setProperty('--lu',0);const cl=$('[data-co]',page);tete.style.setProperty('--co',cl?getComputedStyle(cl).getPropertyValue('--co'):'');suivre();voyager();carnet();defile();if(!premier)$('h1',page).focus({preventScroll:true})};
  const c=clic;clic=null;
  if(document.startViewTransition&&!CALME&&!premier){if(c)c.style.viewTransitionName='photo';
   const tr=document.startViewTransition(()=>{if(c)c.style.viewTransitionName='';poser();const g=!page.hidden&&$('.grande',page);if(g&&c)(g.closest('.lire')?$('img',g):g).style.viewTransitionName='photo'});tr.ready.catch(()=>{});tr.finished.finally(()=>$$('.grande,.grande img').forEach(g=>g.style.viewTransitionName=''))}
  else poser()}
 /* ---------- Petites animations à l’arrivée. Les photos restent toujours visibles : seul leur cadrage bouge. ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-const animer=r=>$$('h2,.plat .cad,.tu .cad,.ar .cad,#wabi,.cal,.loc,.cote,.grille,.resa',r).forEach(e=>{if(e.tagName==='H2'&&!e.firstElementChild)e.innerHTML=`<span>${e.innerHTML}</span>`;CALME?e.classList.add('vu'):io.observe(e)});
+const animer=r=>$$('h2:not(.lv h2),.trace,.plat .cad,.tu .cad,.ar .cad,#wabi,.cal,.loc,.cote,.grille,.resa',r).forEach(e=>{if(e.tagName==='H2'&&!e.firstElementChild)e.innerHTML=`<span>${e.innerHTML}</span>`;CALME?e.classList.add('vu'):io.observe(e)});
 document.addEventListener('touchstart',()=>{},{passive:true});
 if(acc){choisir('puerto');filtrer();animer(acc)}
 /* « Retour » : on revient là où on était */
 if(SEUL){let nav=false;document.addEventListener('click',()=>{nav=true;setTimeout(()=>nav=false,60)},true);addEventListener('hashchange',()=>rendre(!nav))}else addEventListener('popstate',()=>rendre(true));
-rendre();
+
+/* ---------- Carnet : une liste d'identifiants, gardée dans le navigateur ---------- */
+const versHTML=L;let garde=[];try{garde=JSON.parse(localStorage.getItem('carnet')||'[]').filter(i=>LIEUX[i])}catch{}
+const ecrit=()=>{try{localStorage.setItem('carnet',JSON.stringify(garde))}catch{}};
+const recu=()=>SEUL?[]:decodeURIComponent(location.hash.slice(1)).split(',').filter(i=>LIEUX[i]);
+function carnet(){$$('.gar').forEach(b=>b.setAttribute('aria-pressed',garde.includes(b.dataset.g)));const n=$('#bk span');n.hidden=!garde.length;n.textContent=garde.length;$('#bk').setAttribute('aria-label',garde.length?`Mon carnet, ${garde.length} adresse${garde.length>1?'s':''}`:'Mon carnet');
+ const l=$('#c-liste',page);if(!l)return;const R=recu(),neuf=R.filter(i=>!garde.includes(i)),L=R.length?R:garde;l.innerHTML=(neuf.length?`<p class="recu"><span>On vous a envoyé ce carnet : ${R.length} adresse${R.length>1?'s':''}.</span><button type="button" class="bt2" id="c-plus">Tout ajouter au mien</button></p>`:'')+versHTML(pListe(L));$('#c-vide').hidden=L.length>0;$('#c-act').hidden=!garde.length;$('#c-lien').hidden=SEUL;$$('.gar',l).forEach(b=>b.setAttribute('aria-pressed',garde.includes(b.dataset.g)));$$('h2',l).forEach(h=>h.classList.add('vu'))}
+document.addEventListener('click',e=>{const g=e.target.closest('.gar');if(g){const i=g.dataset.g;garde=garde.includes(i)?garde.filter(x=>x!==i):[...garde,i];ecrit();
+  if(garde.includes(i)&&!CALME)g.animate([{transform:'scale(1)'},{transform:'scale(1.35)'},{transform:'scale(1)'}],{duration:380,easing:'cubic-bezier(.2,.75,.15,1)'});
+  carnet();return}
+ if(e.target.id==='c-plus'){garde=[...new Set([...garde,...recu()])];ecrit();history.replaceState(null,'',new URL(CHEMIN('carnet'),RACINE));carnet()}
+ if(e.target.id==='c-imp')print();
+ if(e.target.id==='c-lien'){const b=e.target,u=new URL(CHEMIN('carnet'),RACINE)+'#'+garde.join(','),dit=t=>{b.textContent=t;setTimeout(()=>b.textContent='Copier le lien du carnet',2200)};navigator.clipboard?navigator.clipboard.writeText(u).then(()=>dit('Lien copié'),()=>dit('Copie impossible')):dit('Copie impossible')}});
+
+/* ---------- Voyages : la phrase, la liste et la carte ---------- */
+let oe;const REP={'7':[5,8],'10':[9,11],'14':[12,16],'21':[18,30]};
+function tracer(x){const c=$('#p-carte',page);if(!c||c.dataset.v===x)return;const av=$('svg',c),de=av.getAttribute('viewBox').split(' ').map(Number),L=villesV(x),a=CADRE(L,1.24);c.dataset.v=x;c.style.cssText=co(T[x].c);$$('.lv',page).forEach(l=>l.classList.toggle('sel',l.dataset.v===x));
+ const fin=()=>{if(c.dataset.v!==x)return;c.innerHTML=TRACE(L,1.24,1);c.classList.remove('vu');c.offsetWidth;c.classList.add('vu')};if(CALME)return fin();
+ $$('i',c).forEach(i=>i.remove());$('g',av).innerHTML='';const t0=performance.now();(function pas(t){if(c.dataset.v!==x)return;const p=Math.min(1,(t-t0)/620),q=1-Math.pow(1-p,3);av.setAttribute('viewBox',de.map((n,i)=>n+(a[i]-n)*q).join(' '));p<1?requestAnimationFrame(pas):fin()})(t0)}
+function composer(){const j=$('#p-j').value,m=$('#p-m').value,e=$('#p-e').value,dur=x=>!j||(T[x].j>=REP[j][0]&&T[x].j<=REP[j][1]),env=x=>!e||T[x].e.includes(e),sai=x=>m===''||noteV(x,+m)>0,tri=L=>m===''?L:L.sort((a,b)=>noteV(b,+m)-noteV(a,+m));
+ let L=tri(tours.filter(x=>dur(x)&&env(x)&&sai(x))),dit=L.length>1?`${L.length} voyages conviennent.`:'Un voyage convient.';
+ if(!L.length){L=tri(tours.filter(x=>env(x)&&sai(x))).sort((a,b)=>Math.abs(T[a].j-(+j||10))-Math.abs(T[b].j-(+j||10))).slice(0,3);dit=L.length?'Rien d’exact. Voici ce qui s’en approche le plus.':'Ce mois est déconseillé pour cette envie. Essayez-en un autre.'}
+ if(!j&&m===''&&!e)dit=`${tours.length} voyages étape par étape, avec les trajets et les hôtels.`;
+ const f=()=>{$$('.lv',page).forEach(l=>{const i=L.indexOf(l.dataset.v);l.hidden=i<0;l.style.order=i;$('.quand',l).textContent=m===''?cap(moisV(l.dataset.v)):NIV[noteV(l.dataset.v,+m)]+' '+en(m)});$('#p-dit').textContent=dit};f();if(L[0])tracer(L[0])}
+function voyager(){oe&&oe.disconnect();const f=$('#phrase',page);
+ if(f){f.addEventListener('submit',e=>e.preventDefault());f.addEventListener('change',composer);const li=$('.listev',page);tracer(tours[0]);$('.lv',page).classList.add('sel');
+  if(SURVOL)li.addEventListener('mouseover',e=>{const a=e.target.closest('.lv');if(a)tracer(a.dataset.v)});li.addEventListener('focusin',e=>{const a=e.target.closest('.lv');if(a)tracer(a.dataset.v)});
+  let pret=0;oe=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&pret)tracer(e.target.dataset.v)}),{rootMargin:MOB.matches?'-62% 0px -30% 0px':'-30% 0px -55% 0px'});$$('.lv',li).forEach(l=>oe.observe(l));setTimeout(()=>pret=1,400)}
+ const r=$('.route',page);if(r){oe=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('.trace .et',r).forEach(i=>i.classList.toggle('sel',i.dataset.e===e.target.dataset.e))}),{rootMargin:MOB.matches?'-58% 0px -30% 0px':'-35% 0px -50% 0px'});$$('.etape',r).forEach(e=>oe.observe(e))}}
+
+/* ---------- Recherche ---------- */
+const ch=$('#cherche'),cq=$('#c-q'),cr=$('#c-r'),nu=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,' ').toLowerCase();let IDX,avant;
+const index=()=>IDX??=[...ORDRE.map(k=>[V[k].n,'Guide de ville','ville/'+k,'',V[k].t+' '+V[k].r+' '+V[k].e.join(' '),5]),...tours.map(x=>[T[x].t,'Voyage','voyage/'+x,'',T[x].d+' '+villesV(x).map(k=>V[k].n).join(' '),4]),...ids.map(a=>[A[a].t,'Article','article/'+a,'',A[a].d+' '+A[a].e.join(' '),4]),
+ ...ORDRE.map(k=>[D[k].q[0],'Spécialité, '+V[k].n,'ville/'+k,'manger',D[k].q[1],3]),...Object.values(LIEUX).map(l=>[l.n,{voir:'À voir',dormir:'Hôtel',manger:'Restaurant'}[l.g]+', '+V[l.k].n,'ville/'+l.k,l.g,l.t+' '+l.o,2])].map(x=>[...x,nu(x[0]),nu(x[0]+' '+x[1]+' '+x[4])]);
+function chercher(){const M=nu(cq.value).split(/\s+/).filter(Boolean);if(!M.length){cr.innerHTML=L(`<p>Par exemple</p><ul>${[['Oaxaca','ville/oaxaca'],['Deux semaines','voyage/mexico-oaxaca-puerto-14-jours'],['Les baleines','article/baleines-au-mexique'],['Le budget','article/budget-voyage-mexique']].map(([n,r])=>`<li><a href="#/${r}"><b>${n}</b></a></li>`).join('')}</ul>`);return}
+ const R=index().map(x=>{let s=0;for(const m of M){const d=x[6].startsWith(m)?6:(' '+x[6]).includes(' '+m)?4:x[6].includes(m)?2:(' '+x[7]).includes(' '+m)?1:-99;s+=d}return[s*3+x[5],x]}).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,12);
+ cr.innerHTML=R.length?L(`<ul>${R.map(([,x])=>`<li><a href="#/${x[2]}"${x[3]?` data-vers="${x[3]}"`:''}><b>${x[0]}</b><span>${x[1]}</span></a></li>`).join('')}</ul>`):'<p>Rien trouvé. Essayez le nom d’une ville ou d’un plat.</p>'}
+const fouiller=o=>{if(o===!ch.hidden)return;if(o){avant=document.activeElement;if(!menu.hidden)ouvrir(false)}ch.hidden=!o;document.body.style.overflow=o?'hidden':'';if(o){cq.value='';chercher();cq.focus();if(!CALME)ch.animate([{opacity:0},{opacity:1}],{duration:220})}else avant&&avant.focus({preventScroll:true})};
+$('#bc').onclick=()=>fouiller(true);$('#c-x').onclick=()=>fouiller(false);cq.oninput=chercher;$('form',ch).onsubmit=e=>{e.preventDefault();const a=$('a',cr);if(a&&cq.value.trim())a.click()};
+ch.addEventListener('click',e=>{if(e.target===ch)fouiller(false);else if(e.target.closest('a'))ch.hidden=true,document.body.style.overflow=''});
+ch.addEventListener('keydown',e=>{const F=[cq,...$$('a',cr),$('#c-x')],i=F.indexOf(document.activeElement);if(e.key==='Escape')fouiller(false);else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();F[(i+(e.key==='ArrowDown'?1:-1)+F.length-1)%(F.length-1)].focus()}else if(e.key==='Tab'){e.preventDefault();F[(i+(e.shiftKey?-1:1)+F.length)%F.length].focus()}});
+addEventListener('keydown',e=>{if(e.key==='/'&&ch.hidden&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();fouiller(true)}});
+
+if(document.body.dataset.p==='perdu'){tete.classList.add('plein');ici='perdu';carnet()}else rendre();

@@ -4,7 +4,7 @@ Site **Ahorita Mexique** : guides de voyage au Mexique, ville par ville.
 
 ## Mise en ligne
 
-Site statique, sans étape de build sur le serveur. Doivent être en ligne : `index.html`, `articles/`, `villes/`, `credits/`, `site.css`, `site.js`, `favicon.svg`, `logos/`, `photos/` et `src/polices/`.
+Site statique, sans étape de build sur le serveur. Doivent être en ligne : `index.html`, `404.html`, `articles/`, `villes/`, `voyages/`, `carnet/`, `a-propos/`, `credits/`, `site.css`, `site.js`, `favicon.svg`, `logos/`, `photos/` et `src/polices/`.
 Sur Cloudflare Pages : aucune commande de build, dossier de sortie `/`.
 
 ## Modifier le site
@@ -27,6 +27,7 @@ Ajouter une entrée dans `src/articles.js`, sur le modèle des autres. Sa page, 
 | `e` | l'essentiel, en trois points |
 | `s` | photo (une clé de `src/photos.js`) |
 | `v` | villes citées |
+| `so` | sources, facultatif : `[['nom','adresse']]`, affichées en bas de l'article |
 | `h` | texte ; `RESA('ville')` insère le bloc de réservation, `FIG('photo')` une photo, `HOT('ville')` les hôtels et `TAB('ville')` les restaurants d'une ville |
 
 ### Fichiers
@@ -35,6 +36,7 @@ Ajouter une entrée dans `src/articles.js`, sur le modèle des autres. Sa page, 
 | --- | --- |
 | `src/data.js` | Liens de réservation (`LIENS`) et guides des 12 villes |
 | `src/adresses.js` | Hôtels, restaurants et lieux à montrer sur la carte, ville par ville |
+| `src/voyages.js` | Itinéraires : étapes, nuits, trajets, conseils |
 | `src/articles.js` | Articles et questions pratiques |
 | `src/pages.js` | Gabarits des pages, couleurs des régions et rubriques (`COUL`) |
 | `src/photos.js` | Teinte d'attente, légende, auteur et licence de chaque photo |
@@ -48,6 +50,14 @@ Ajouter une entrée dans `src/articles.js`, sur le modèle des autres. Sa page, 
 
 Déposer `photos/nom.webp` et `photos/nom-m.webp`, puis mettre à jour l'entrée dans `src/photos.js` : teinte (`c`), légende (`l`), dimensions (`w`, `h`), fichier d'origine (`f`), auteur (`a`) et licence (`li`). Le cadrage se règle dans `FOC`, au début de `src/pages.js`.
 Toutes les photos partagent le même étalonnage (lumière basse, ombres froides, couleurs retenues) : garder ce rendu pour les nouvelles.
+
+## Ajouter un voyage
+
+Copier une entrée de `src/voyages.js` : la carte, les dates conseillées, le budget et la page sont calculés à partir des étapes. La fabrication s'arrête si le total des nuits ne correspond pas à la durée.
+
+## Le carnet
+
+Les adresses gardées sont enregistrées dans le navigateur (`localStorage`). L'identifiant vient du nom du lieu : renommer un lieu dans `src/data.js` ou `src/adresses.js` le retire des carnets existants.
 
 ## À faire avant l'ouverture au public
 

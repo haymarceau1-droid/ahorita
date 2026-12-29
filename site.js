@@ -1,5 +1,5 @@
 const LOGOS={"booking":"logos/booking.svg","getyourguide":"logos/getyourguide.svg"};
-const SEUL=false,CARTE="photos/carte-m.webp",SRC={"baleine":["photos/baleine.webp","photos/baleine-m.webp"],"cancun":["photos/cancun.webp","photos/cancun-m.webp"],"ceviche":["photos/ceviche.webp","photos/ceviche-m.webp"],"cochinita":["photos/cochinita.webp","photos/cochinita-m.webp"],"guadalajara":["photos/guadalajara.webp","photos/guadalajara-m.webp"],"lapaz":["photos/lapaz.webp","photos/lapaz-m.webp"],"lechero":["photos/lechero.webp","photos/lechero-m.webp"],"merida":["photos/merida.webp","photos/merida-m.webp"],"mexico":["photos/mexico.webp","photos/mexico-m.webp"],"mole":["photos/mole.webp","photos/mole-m.webp"],"monterrey":["photos/monterrey.webp","photos/monterrey-m.webp"],"oaxaca":["photos/oaxaca.webp","photos/oaxaca-m.webp"],"playa":["photos/playa.webp","photos/playa-m.webp"],"poisson":["photos/poisson.webp","photos/poisson-m.webp"],"puerto":["photos/puerto.webp","photos/puerto-m.webp"],"route":["photos/route.webp","photos/route-m.webp"],"ruines":["photos/ruines.webp","photos/ruines-m.webp"],"tacos":["photos/tacos.webp","photos/tacos-m.webp"],"tulum":["photos/tulum.webp","photos/tulum-m.webp"],"vallarta":["photos/vallarta.webp","photos/vallarta-m.webp"],"veracruz":["photos/veracruz.webp","photos/veracruz-m.webp"],"wabi":["photos/wabi.webp","photos/wabi-m.webp"]};
+const SEUL=false,CARTE="photos/carte-m.webp",CARTEG="photos/carte.webp",SRC={"baleine":["photos/baleine.webp","photos/baleine-m.webp"],"cancun":["photos/cancun.webp","photos/cancun-m.webp"],"ceviche":["photos/ceviche.webp","photos/ceviche-m.webp"],"cochinita":["photos/cochinita.webp","photos/cochinita-m.webp"],"guadalajara":["photos/guadalajara.webp","photos/guadalajara-m.webp"],"lapaz":["photos/lapaz.webp","photos/lapaz-m.webp"],"lechero":["photos/lechero.webp","photos/lechero-m.webp"],"merida":["photos/merida.webp","photos/merida-m.webp"],"mexico":["photos/mexico.webp","photos/mexico-m.webp"],"mole":["photos/mole.webp","photos/mole-m.webp"],"monterrey":["photos/monterrey.webp","photos/monterrey-m.webp"],"oaxaca":["photos/oaxaca.webp","photos/oaxaca-m.webp"],"playa":["photos/playa.webp","photos/playa-m.webp"],"poisson":["photos/poisson.webp","photos/poisson-m.webp"],"puerto":["photos/puerto.webp","photos/puerto-m.webp"],"route":["photos/route.webp","photos/route-m.webp"],"ruines":["photos/ruines.webp","photos/ruines-m.webp"],"tacos":["photos/tacos.webp","photos/tacos-m.webp"],"tulum":["photos/tulum.webp","photos/tulum-m.webp"],"vallarta":["photos/vallarta.webp","photos/vallarta-m.webp"],"veracruz":["photos/veracruz.webp","photos/veracruz-m.webp"],"wabi":["photos/wabi.webp","photos/wabi-m.webp"]};
 /* ---- Liens de réservation : remplacer chaque adresse par le lien affilié ---- */
 const LIENS={
   hotel:v=>'https://www.booking.com/searchresults.fr.html?ss='+encodeURIComponent(v+', Mexique'),
@@ -16,13 +16,13 @@ const V={
 cancun:{n:"Cancún",r:"Caraïbes",e:["Plage"],g:[-86.85,21.16],m:"222211110012",j:"2 à 4 jours",a:"Cancún (CUN)",
  t:"Une longue plage, un vrai centre-ville et le ferry pour Isla Mujeres.",
  i:"La zone hôtelière est une bande de sable d’une vingtaine de kilomètres entre la mer et une lagune. Le centre, El Centro, est à terre : on y mange pour bien moins cher et les bus font la liaison toute la journée. Beaucoup de vols depuis l’Europe arrivent ici. Si vous atterrissez tard, dormez sur place et repartez le lendemain.",
- f:[["Isla Mujeres","Le ferry met moins d’une demi-heure. Louez un vélo ou une voiturette, et allez nager à Playa Norte, où l’eau est très calme."],["Le Musée maya","Il est dans la zone hôtelière. Le billet donne aussi accès aux ruines de San Miguelito, dans le jardin."],["Playa Delfines","Une grande plage publique sans hôtel devant. Le courant peut être fort : regardez la couleur du drapeau."],["Dîner au Parque de las Palapas","La place du centre, avec ses stands de rue. On y vient en famille le soir."]],
+ f:[["Isla Mujeres","Le ferry met 15 à 20 minutes depuis Puerto Juárez. Louez un vélo ou une voiturette, et allez nager à Playa Norte, où l’eau est très calme."],["Le Musée maya","Il est dans la zone hôtelière. Le billet donne aussi accès aux ruines de San Miguelito, dans le jardin."],["Playa Delfines","Une grande plage publique sans hôtel devant. Le courant peut être fort : regardez la couleur du drapeau."],["Dîner au Parque de las Palapas","La place du centre, avec ses stands de rue. On y vient en famille le soir."]],
  k:"Les plages sont publiques, y compris devant les grands hôtels. Les accès sont signalés depuis le boulevard."},
 playa:{n:"Playa del Carmen",r:"Caraïbes",e:["Plage"],g:[-87.07,20.63],m:"222211110012",j:"3 à 5 jours",a:"Cancún (CUN), à environ 55 km",
  t:"On y fait tout à pied, et les bus desservent le reste de la côte.",
  i:"Playa del Carmen est à peu près à mi-distance de Cancún et de Tulum. Les restaurants sont sur la Quinta Avenida, la plage est deux rues plus bas, et les minibus collectifs partent du centre. Le quartier du ferry est le plus bruyant. En remontant vers le nord, les rues sont plus calmes.",
  f:[["Cozumel","Le ferry part du centre. On y va surtout pour les récifs, en plongée ou avec un masque et un tuba."],["Un cénote","Il y en a plusieurs le long de la route de Tulum, accessibles en minibus. Allez-y le matin, avant les groupes."],["Les tortues d’Akumal","La baie est à mi-route de Tulum. L’accès à la zone des tortues est encadré : suivez les consignes et gardez vos distances."],["Manger hors de la Quinta","Les taquerías situées deux ou trois rues plus loin sont nettement moins chères."]],
- k:"Au printemps et en été, des algues brunes (les sargasses) peuvent couvrir la plage. Cela change d’un jour à l’autre : consultez les relevés locaux avant de partir."},
+ k:"Au printemps et en été, des algues brunes (les sargasses) peuvent couvrir la plage. Cela change d’un jour à l’autre : consultez les relevés locaux avant de partir. Nos <a href=\"#/article/sargasses-au-mexique\">conseils par plage</a>."},
 tulum:{n:"Tulum",r:"Caraïbes",e:["Plage","Culture"],g:[-87.46,20.21],m:"222211110012",j:"2 à 4 jours",a:"Tulum (TQO) ou Cancún (CUN)",
  t:"Des ruines au bord d’une falaise et des cénotes à quelques kilomètres.",
  i:"Tulum est coupée en deux. Le pueblo est le long de la route, la zone hôtelière le long de la plage, et il y a plusieurs kilomètres entre les deux. Une chambre au bord de l’eau coûte bien plus cher. Au pueblo, il faut un vélo ou un taxi pour aller se baigner. Regardez la carte avant de réserver.",
@@ -42,7 +42,7 @@ oaxaca:{n:"Oaxaca",r:"Centre",e:["Culture","Montagne"],g:[-96.72,17.06],m:"22211
  t:"Le mole, le mezcal et les villages d’artisans de la vallée.",
  i:"Le centre d’Oaxaca se visite à pied en une journée. Gardez les suivantes pour la vallée : Teotitlán pour les tapis, San Bartolo Coyotepec pour la poterie noire, Arrazola pour le bois peint. Les marchés ont lieu un jour précis par village. Demandez le calendrier à votre logement.",
  f:[["Monte Albán","L’ancienne capitale zapotèque, sur une crête au-dessus de la ville. Peu d’ombre, à faire le matin."],["Goûter les moles","Le noir est le plus connu, il y en a au moins six autres. Certains restaurants proposent une dégustation."],["Un atelier de tissage à Teotitlán","Les tisserands montrent comment ils teignent la laine, notamment avec de la cochenille."],["Hierve el Agua","Des bassins et des cascades de calcaire face aux montagnes. Le site ferme parfois : vérifiez avant de prendre la route."]],
- k:"Pour le Jour des morts, fin octobre et début novembre, réservez votre logement plusieurs mois à l’avance."},
+ k:"Pour le Jour des morts, fin octobre et début novembre, réservez votre logement plusieurs mois à l’avance. Le <a href=\"#/article/jour-des-morts-oaxaca-mexico\">programme jour par jour</a>."},
 puerto:{n:"Puerto Escondido",r:"Pacifique",e:["Plage"],g:[-97.07,15.87],m:"222211110122",j:"4 à 7 jours",a:"Puerto Escondido (PXM)",
  t:"Du surf à Zicatela, de la baignade à Carrizalillo.",
  i:"Toutes les plages ne servent pas à la même chose. À Zicatela, les vagues sont réservées aux surfeurs confirmés. On se baigne à Carrizalillo et à Manzanillo, dans des criques abritées. La Punta, au sud, est le quartier des cafés, des auberges de jeunesse et des soirées.",
@@ -348,6 +348,92 @@ const P={
 /* Position des villes, sur une carte de 1000 x 632 */
 const OU={"cancun":[995.3,410.3],"playa":[988.3,428.2],"tulum":[976,442.3],"merida":[907.8,416.7],"veracruz":[702.2,476.5],"puerto":[672.6,586.5],"oaxaca":[683.6,547.3],"mexico":[607.5,468.5],"guadalajara":[474.3,426.8],"vallarta":[414.9,427.5],"lapaz":[254.5,308.3],"monterrey":[570.3,255]};
 
+/* Voyages prêts à suivre.
+   t titre, d résumé, j jours, e envies, s photo, c région (couleur), i introduction,
+   et : étapes [ville, nuits, texte, trajet vers l'étape suivante [moyen, durée, précision]],
+   r : [arrivée, départ], b : conseils. Le total des nuits doit faire j - 1 (build.mjs le vérifie). */
+const T={
+'yucatan-10-jours':{t:'Le Yucatán en 10 jours',j:10,e:['Culture','Plage'],s:'ruines',c:'Caraïbes',
+ d:'Mérida et les sites mayas d’abord, les cénotes et la plage ensuite. Tout se fait en bus.',
+ i:'La plupart des voyageurs restent sur la côte. En commençant par Mérida, vous voyez le Yucatán des villes et des ruines avant la foule des plages, et vous finissez à une heure de l’aéroport.',
+ et:[['cancun',1,'Une nuit pour absorber le vol. Dormez au centre, près de la gare routière, et dînez au Parque de las Palapas.',['bus','environ 4 h 15','Des départs toute la journée avec ADO.']],
+ ['merida',3,'Un jour en ville, un jour à Uxmal, un jour pour Izamal ou un cénote. Sortez tôt, rentrez à midi.',['bus','environ 4 h 20','En passant par Valladolid. Vous perdez une heure : la côte n’a pas le même fuseau.']],
+ ['tulum',3,'Les ruines à l’ouverture, Cobá un autre matin, deux cénotes l’après-midi. Dormez au village pour limiter le budget.',['bus','environ 1 h 10','Le minibus collectif fait aussi le trajet.']],
+ ['playa',2,'La plage, Cozumel si vous voulez voir les récifs, et un dernier taco al pastor.']],
+ r:['Vol pour Cancún','Bus de Playa à l’aéroport de Cancún, environ 1 h 10'],
+ b:['Pour voir Chichén Itzá, coupez la route entre Mérida et Tulum par une nuit à Valladolid.','Entre mai et août, les algues sont fréquentes à Tulum et à Playa : échangez une nuit contre Isla Mujeres.']},
+'mexico-oaxaca-puerto-14-jours':{t:'Mexico, Oaxaca et le Pacifique en 14 jours',j:14,e:['Culture','Plage','Montagne'],s:'puerto',c:'Pacifique',
+ d:'Une capitale, une ville de cuisiniers et la plage pour finir. Notre conseil pour un premier voyage.',
+ i:'C’est le voyage le plus complet en deux semaines : musées, marchés, montagne et océan. On descend toujours vers le sud, sans revenir sur ses pas.',
+ et:[['mexico',4,'Un quartier par jour : le centre, Chapultepec, Teotihuacán, puis Coyoacán et Xochimilco.',['bus','environ 7 h','Au départ de la gare TAPO. L’avion met une heure, plus les aéroports.']],
+ ['oaxaca',4,'Deux jours pour la ville et Monte Albán, deux jours pour les villages de la vallée et Hierve el Agua.',['bus','environ 3 h','Par l’autoroute ouverte en 2024. Vérifiez que votre minibus ne prend pas l’ancienne route.']],
+ ['puerto',5,'Carrizalillo pour nager, Zicatela pour regarder les surfeurs, Mazunte pour une journée.']],
+ r:['Vol pour Mexico','Vol de Puerto Escondido à Mexico, environ 1 h 25'],
+ b:['Gardez une demi-journée entre le vol de Puerto Escondido et le vol pour l’Europe.','Fin octobre et début novembre, réservez Oaxaca plusieurs mois avant : c’est le Jour des morts.']},
+'caraibes-7-jours':{t:'Une semaine aux Caraïbes',j:7,e:['Plage'],s:'playa',c:'Caraïbes',
+ d:'Deux villes, une seule heure de bus entre les deux, et la plage tous les jours.',
+ i:'Une semaine est courte avec le décalage horaire. Deux étapes suffisent : Playa del Carmen pour tout faire à pied, Tulum pour les ruines et les cénotes.',
+ et:[['playa',4,'Cozumel une journée, Akumal une matinée, un cénote une autre. Le reste du temps, la plage est à deux rues.',['bus','environ 1 h 10','Ou en minibus collectif, depuis le centre.']],
+ ['tulum',2,'Arrivez aux ruines à l’ouverture, puis allez nager à Gran Cenote.']],
+ r:['Vol pour Cancún, puis bus direct pour Playa, environ 1 h 10','Bus de Tulum à l’aéroport de Cancún, environ 2 h 30'],
+ b:['Entre avril et septembre, regardez les relevés d’algues avant de choisir votre plage.','Pas besoin de voiture pour ce voyage.']},
+'pacifique-10-jours':{t:'Guadalajara et la côte Pacifique en 10 jours',j:10,e:['Culture','Plage'],s:'guadalajara',c:'Pacifique',
+ d:'Le mariachi, la tequila, puis la baie de Puerto Vallarta et ses baleines en hiver.',
+ i:'Une partie du pays que les voyageurs français connaissent peu. Les deux villes sont reliées par une autoroute neuve, et l’on passe des champs d’agaves à l’océan en une demi-journée.',
+ et:[['guadalajara',4,'Le centre et ses fresques, les ateliers de Tlaquepaque, une journée à Tequila. Gardez une soirée pour la birria.',['bus','de 2 h 30 à 4 h','Selon la circulation, par la nouvelle autoroute.']],
+ ['vallarta',5,'La vieille ville, une sortie en mer, Yelapa en bateau et Sayulita en bus.']],
+ r:['Vol pour Guadalajara, avec une escale','Vol de Puerto Vallarta, avec une escale'],
+ b:['De décembre à mars, réservez la sortie baleines dès l’arrivée : vous pourrez la décaler si la mer est agitée.','Cherchez un billet qui arrive à Guadalajara et repart de Puerto Vallarta.']},
+'basse-californie-7-jours':{t:'La Basse-Californie en 7 jours',j:7,e:['Plage'],s:'lapaz',c:'Pacifique',
+ d:'Une voiture, une ville tranquille et une mer où l’on nage avec les requins-baleines.',
+ i:'Une seule base et des sorties à la journée. La Paz est sur la mer de Cortés, calme et claire. La voiture est nécessaire pour les plages.',
+ et:[['lapaz',6,'Une journée en bateau à Espíritu Santo, une matinée avec les requins-baleines en saison, Balandra tôt le matin et Todos Santos pour changer d’océan.']],
+ r:['Vol pour Los Cabos, puis environ 2 h 30 de route','Retour par Los Cabos'],
+ b:['Vérifiez que l’assurance aux tiers est comprise dans le prix de la voiture.','Le nombre de visiteurs est limité à Balandra : regardez les horaires la veille.']},
+'mexico-oaxaca-10-jours':{t:'Mexico et Oaxaca en 10 jours',j:10,e:['Culture','Montagne'],s:'oaxaca',c:'Centre',
+ d:'Les musées de la capitale, les marchés et les ateliers de la vallée d’Oaxaca. Sans plage.',
+ i:'Pour ceux qui voyagent pour manger, marcher et regarder. Les deux villes sont en altitude : il y fait doux presque toute l’année.',
+ et:[['mexico',5,'Quatre jours de visites et une journée sans programme, à Roma et à Condesa.',['bus','environ 7 h','Ou une heure de vol, plus les aéroports.']],
+ ['oaxaca',4,'Monte Albán un matin, Teotitlán et Hierve el Agua un autre jour, et le reste à table.']],
+ r:['Vol pour Mexico','Vol d’Oaxaca à Mexico, environ 1 h'],
+ b:['L’altitude fatigue le premier jour : prévoyez une journée légère.','À Oaxaca, demandez le jour du marché de chaque village à votre logement.']},
+'golfe-7-jours':{t:'Mexico et Veracruz en 7 jours',j:7,e:['Culture'],s:'veracruz',c:'Centre',
+ d:'La capitale, puis un port où les touristes sont presque tous mexicains.',
+ i:'Un voyage court, loin des circuits habituels. À Veracruz, on boit du café, on regarde les cargos et on mange du poisson.',
+ et:[['mexico',4,'Le centre, Chapultepec, Teotihuacán, puis Coyoacán.',['bus','de 5 h à 6 h','Depuis la gare TAPO, avec des départs toute la journée.']],
+ ['veracruz',2,'Le matin au Café de la Parroquia, l’après-midi à San Juan de Ulúa, le soir au danzón.']],
+ r:['Vol pour Mexico','Vol de Veracruz à Mexico, environ 1 h'],
+ b:['D’octobre à mars, un vent du nord peut gâcher une journée sur le port. Gardez un programme souple.']},
+'nord-10-jours':{t:'Monterrey, Guadalajara et Mexico en 10 jours',j:10,e:['Culture','Montagne'],s:'monterrey',c:'Nord',
+ d:'Les trois plus grandes villes du pays, leurs montagnes et leurs tables.',
+ i:'Un voyage pour ceux qui ont déjà vu les Caraïbes. Trois villes très différentes, reliées par des vols courts.',
+ et:[['monterrey',3,'Le parc Fundidora, une randonnée à Chipinque, la cascade Cola de Caballo.',['avion','environ 1 h 30','Le bus prend presque une journée.']],
+ ['guadalajara',3,'Le centre, Tlaquepaque et une journée à Tequila.',['avion','environ 1 h 30','Ou une demi-journée de bus.']],
+ ['mexico',3,'Le musée d’Anthropologie, Teotihuacán, Coyoacán.']],
+ r:['Vol pour Monterrey, avec une escale','Vol depuis Mexico'],
+ b:['Partez en mars, avril, octobre ou novembre : l’été est très chaud à Monterrey.']},
+'yucatan-14-jours':{t:'Le Yucatán et les îles en 14 jours',j:14,e:['Plage','Culture'],s:'merida',c:'Caraïbes',
+ d:'Le même voyage que celui de dix jours, avec le temps de ne rien faire à Isla Mujeres.',
+ i:'Quatre étapes et deux semaines : on a le temps d’attendre la bonne météo et de retourner dans le cénote qu’on a aimé.',
+ et:[['merida',4,'La ville, Uxmal, Izamal et une journée de cénotes au sud.',['bus','environ 4 h 20','En passant par Valladolid, où l’on peut dormir une nuit.']],
+ ['tulum',3,'Les ruines, Cobá, et une sortie en bateau à Sian Ka’an.',['bus','environ 1 h 10','']],
+ ['playa',3,'Cozumel, Akumal et les cénotes de la route.',['bus','environ 1 h 10','Puis le ferry à Puerto Juárez, 15 à 20 minutes.']],
+ ['cancun',3,'Dormez à Isla Mujeres : Playa Norte est l’une des plages les moins touchées par les algues.']],
+ r:['Vol pour Cancún, puis bus pour Mérida, environ 4 h 15','Ferry, puis une demi-heure jusqu’à l’aéroport'],
+ b:['Entre Mérida et la côte, il y a une heure de décalage.','À Isla Mujeres, réservez tôt pour Noël et la Semaine sainte.']},
+'grand-tour-21-jours':{t:'Le grand tour en 21 jours',j:21,e:['Culture','Plage','Montagne'],s:'mexico',c:'Centre',
+ d:'Du Zócalo aux Caraïbes en passant par Oaxaca et le Pacifique.',
+ i:'Trois semaines permettent de relier les deux océans. Un seul grand saut en avion, au milieu, coupe le voyage en deux.',
+ et:[['mexico',4,'Un quartier par jour, et Teotihuacán un lundi, quand les musées sont fermés.',['bus','environ 7 h','Ou une heure de vol, plus les aéroports.']],
+ ['oaxaca',4,'La ville, Monte Albán, les ateliers et les marchés de la vallée.',['bus','environ 3 h','Par l’autoroute ouverte en 2024.']],
+ ['puerto',4,'Une vraie pause : nager, manger du poisson, regarder les surfeurs.',['avion','une demi-journée','Avec un changement à Mexico.']],
+ ['merida',3,'La cuisine du Yucatán, Uxmal et un cénote.',['bus','environ 4 h 20','']],
+ ['tulum',3,'Les ruines à l’ouverture, Cobá et les cénotes.',['bus','environ 1 h 10','']],
+ ['playa',2,'Les deux derniers jours, à une heure de l’aéroport.']],
+ r:['Vol pour Mexico','Bus de Playa à l’aéroport de Cancún, environ 1 h 10'],
+ b:['Achetez un vol qui arrive à Mexico et repart de Cancún.','De novembre à mars, toutes les étapes sont praticables en même temps.']}
+};
+
 /* Un article : r rubrique, p date de publication, e l’essentiel (3 points), t titre, s photo, v guides liés, d résumé, h texte.
    Le premier de la liste est mis en avant. Le sommaire et le temps de lecture sont calculés. */
 const A={
@@ -451,6 +537,111 @@ ${FIG('puerto')}
 <h2>Repartir</h2>
 <p>L’aéroport de Puerto Escondido a des vols directs pour Mexico. En arrivant par Oaxaca et en repartant par la côte, vous ne refaites pas la route.</p>
 <aside class="note"><h3>La bonne période</h3><p>De novembre à mars, les deux villes sont au mieux en même temps. Fin octobre, le Jour des morts remplit Oaxaca : réservez plusieurs mois avant.</p></aside>`},
+'jour-des-morts-oaxaca-mexico':{r:'Quand partir',p:'2026-12-29',
+ e:['En 2027, les trois nuits vont du dimanche 31 octobre au mardi 2 novembre','La grande veillée est à Xoxocotlán, près d’Oaxaca, le soir du 31','Réservez votre logement plusieurs mois à l’avance'],
+ t:'Le Jour des morts à Oaxaca et à Mexico',s:'mole',v:['oaxaca','mexico'],
+ d:'Où aller chaque soir, comment se tenir dans un cimetière et ce que l’on mange pendant ces trois jours.',
+ h:()=>`
+<p class="chapo">Le Jour des morts n’est pas un carnaval. Les familles passent la nuit au cimetière avec leurs disparus, apportent leur plat préféré et font venir des musiciens. On peut y assister, à condition de se faire discret.</p>
+<h2>Le calendrier</h2>
+<div class="tbl"><table><thead><tr><th>Quand</th><th>Ce qui se passe</th><th>Où, près d’Oaxaca</th></tr></thead><tbody>
+<tr><th>Fin octobre</th><td>Les marchés se couvrent d’œillets d’Inde orange, les autels apparaissent</td><td>Le centre et le marché de Abastos</td></tr>
+<tr><th>31 octobre, la nuit</th><td>La plus grande veillée, et des cortèges costumés</td><td>Xoxocotlán, à une vingtaine de minutes</td></tr>
+<tr><th>1<sup>er</sup> novembre</th><td>Le jour des enfants disparus, puis les fêtes de village</td><td>Atzompa, plus calme, et la vallée d’Etla</td></tr>
+<tr><th>2 novembre</th><td>Le jour des adultes, en famille</td><td>Les cimetières de la ville</td></tr>
+</tbody></table></div>
+<h2>Les cortèges d’Oaxaca</h2>
+<p>On les appelle « comparsas » : des fanfares et des groupes déguisés qui avancent dans les rues du centre. Beaucoup ne sont pas annoncés. Restez près de Santo Domingo en fin de journée et suivez la musique.</p>
+<h2>Au cimetière</h2>
+<ul><li>Demandez avant de photographier quelqu’un ou une tombe, et n’utilisez pas de flash.</li><li>Marchez dans les allées, jamais entre les bougies.</li><li>Achetez des fleurs ou du pain à l’entrée. Si l’on vous invite à vous asseoir, offrez-les.</li><li>Partez avant la fin : la nuit appartient aux familles.</li></ul>
+<h2>Ce que l’on mange</h2>
+<p>Le <strong>pan de muerto</strong>, un pain brioché, trempé dans du chocolat chaud. Et le <strong>mole negro</strong>, que les familles préparent pour l’autel autant que pour la table.</p>
+${TAB('oaxaca')}
+<h2>Et à Mexico ?</h2>
+<p>La capitale a son grand défilé et des autels géants, plus spectaculaires et plus récents. Pour une veillée traditionnelle, allez à San Andrés Mixquic, un village au sud-est de la ville. On y va pour le 2 novembre, quand les familles décorent les tombes.</p>
+<aside class="note"><h3>Réservez tôt</h3><p>Les hôtels du centre d’Oaxaca se remplissent des mois à l’avance. S’il n’y a plus rien, dormez à Mexico et passez deux nuits à Oaxaca avant la fête : les marchés sont déjà en fleurs.</p></aside>
+${HOT('oaxaca')}`,
+ so:[['Mexico Travel and Leisure','https://www.mexicotravelandleisure.com/blog/day-of-the-dead-oaxaca/'],['Travel Mexico Solo','https://travelmexicosolo.com/day-of-the-dead-oaxaca'],['Let’s Travel to Mexico','https://letstraveltomexico.com/oaxaca-day-of-the-dead-mexico-dia-de-muertos/'],['CNN, via KEYT','https://keyt.com/?p=1355674']]},
+'budget-voyage-mexique':{r:'Sur place',p:'2026-12-29',
+ e:['Environ 50 € par jour en voyageant simplement','Environ 105 € par jour et par personne avec un hôtel trois étoiles','La côte caraïbe coûte nettement plus cher que l’intérieur du pays'],
+ t:'Quel budget pour un voyage au Mexique ?',s:'guadalajara',v:['oaxaca','merida','tulum'],
+ d:'Vol, hôtel, repas, bus, sites et taxes : les ordres de grandeur relevés en 2026, et où économiser.',
+ h:()=>`
+<p class="chapo">Le Mexique n’est plus un pays très bon marché, surtout au bord de la mer. Mais l’écart entre un voyage simple et un voyage confortable reste grand, et c’est le logement qui le creuse.</p>
+<h2>Par jour, sur place</h2>
+<div class="tbl"><table><thead><tr><th>Style</th><th>Par personne</th><th>Ce que cela comprend</th></tr></thead><tbody>
+<tr><th>Simple</th><td>Autour de 50 €</td><td>Auberge ou petit hôtel, repas de marché, bus</td></tr>
+<tr><th>Confortable</th><td>Autour de 105 €</td><td>Hôtel trois étoiles, restaurants, visites</td></tr>
+<tr><th>Haut de gamme</th><td>À partir de 440 €</td><td>Hôtels de luxe et excursions privées</td></tr>
+</tbody></table></div>
+<p>Le premier chiffre vient de voyageurs au long cours, qui voyagent lentement. Pour deux semaines de vacances avec plusieurs étapes, comptez plutôt entre les deux.</p>
+<h2>Le vol</h2>
+<p>Depuis Paris, un aller-retour coûte le plus souvent entre 700 et 1 050 €, vers Mexico comme vers Cancún. Les prix montent à Noël, en février et l’été.</p>
+<h2>Les dépenses que l’on oublie</h2>
+<ul><li><strong>La Visitax</strong> : 293 pesos par personne en 2026 dans l’État de Cancún, Playa et Tulum. Elle se paie en ligne, sur le site officiel.</li><li><strong>Les ruines</strong> : près de 700 pesos à Chichén Itzá et un peu moins de 600 à Uxmal en 2026.</li><li><strong>Le ferry d’Isla Mujeres</strong> : près de 800 pesos l’aller-retour avec Ultramar depuis la hausse de fin 2026.</li><li><strong>La voiture</strong> : de 40 à 90 € par jour, essence comprise. Vérifiez <a href="#/article/louer-une-voiture-au-mexique">l’assurance aux tiers</a>.</li><li><strong>Le pourboire</strong> : 10 à 15 % au restaurant.</li></ul>
+<h2>Où économiser</h2>
+<ul><li>Dormez en ville plutôt que sur la plage, surtout à Cancún et à Tulum.</li><li>Déjeunez au marché ou d’une « comida corrida », le menu du midi.</li><li>Prenez le bus : un Cancún–Mérida commence vers 475 pesos.</li><li>Partez fin novembre ou en début décembre, avant les prix de Noël.</li><li>Choisissez Oaxaca, Mérida ou Guadalajara plutôt que la côte caraïbe.</li></ul>
+${RESA('merida')}
+<aside class="note"><h3>Payez en pesos</h3><p>Quand un terminal propose de payer en euros, refusez. Le taux de la machine est presque toujours moins bon que celui de votre banque.</p></aside>`,
+ so:[['Tourdumondiste, enquête de mars 2026','https://www.tourdumondiste.com/budget-voyage-mexique'],['Combien-coute.net','https://www.combien-coute.net/cout-de-la-vie/mexique/los-cabos/'],['Tourlane','https://www.tourlane.fr/amerique-du-nord/mexique/budget-voyage'],['Où et quand','https://www.ou-et-quand.net/budget/mexique/'],['Por Esto, tarifs des ferries','https://www.poresto.com/quintana-roo/2026/11/26/cuanto-cuesta-viajar-ferry-quintana-roo-son-tarifas-ultramar-xcaret.html'],['Gecko Routes','https://www.geckoroutes.com/fr/mexique/cancun-a-merida/']]},
+'se-deplacer-au-mexique':{r:'Sur place',p:'2026-12-29',
+ e:['Le bus de première classe pour tout ce qui prend moins de sept heures','L’avion pour changer de côte','Achetez vos billets la veille, plus tôt pendant les vacances mexicaines'],
+ t:'Bus, avion, ferry : se déplacer au Mexique',s:'wabi',v:['mexico','playa','puerto'],
+ d:'Les temps de trajet réels entre les villes du site, et le bon moyen de transport pour chacun.',
+ h:()=>`
+<p class="chapo">Le Mexique fait plus de trois fois la France, et c’est sur les distances que l’on se trompe le plus souvent. La méthode est simple : le bus à l’intérieur d’une région, l’avion entre deux régions.</p>
+<h2>Les temps de trajet</h2>
+<div class="tbl"><table><thead><tr><th>Trajet</th><th>Moyen</th><th>Durée</th></tr></thead><tbody>
+<tr><th>Cancún – Playa del Carmen</th><td>Bus</td><td>Environ 1 h 10</td></tr>
+<tr><th>Playa del Carmen – Tulum</th><td>Bus ou minibus</td><td>Environ 1 h 10</td></tr>
+<tr><th>Cancún – Mérida</th><td>Bus</td><td>Environ 4 h 15</td></tr>
+<tr><th>Mérida – Tulum</th><td>Bus</td><td>Environ 4 h 20</td></tr>
+<tr><th>Mexico – Oaxaca</th><td>Bus</td><td>Environ 7 h</td></tr>
+<tr><th>Oaxaca – Puerto Escondido</th><td>Bus</td><td>Environ 3 h</td></tr>
+<tr><th>Mexico – Veracruz</th><td>Bus</td><td>De 5 h à 6 h</td></tr>
+<tr><th>Guadalajara – Puerto Vallarta</th><td>Bus ou voiture</td><td>De 2 h 30 à 4 h</td></tr>
+<tr><th>Puerto Escondido – Mexico</th><td>Avion</td><td>Environ 1 h 25</td></tr>
+<tr><th>Mexico – Mérida</th><td>Avion</td><td>Environ 2 h</td></tr>
+<tr><th>Mexico – Monterrey</th><td>Avion</td><td>Environ 1 h 30</td></tr>
+</tbody></table></div>
+<h2>Le bus</h2>
+<p>Les bus de première classe ont des sièges inclinables, la climatisation et des toilettes. ADO couvre le Sud, le golfe et le Yucatán. On achète en ligne ou au guichet, et on choisit sa place. Prenez un pull : la climatisation est forte.</p>
+<p>Mexico a plusieurs gares routières. Pour Oaxaca et Veracruz, c’est TAPO, à l’est. Vérifiez toujours le nom de la gare sur le billet.</p>
+<h2>Le minibus collectif</h2>
+<p>Entre Playa del Carmen et Tulum, des minibus blancs passent toute la journée. On les arrête d’un signe, on paie en espèces en descendant. C’est le plus simple pour les cénotes et Akumal.</p>
+<h2>Les ferries</h2>
+<ul><li><strong>Isla Mujeres</strong> : 15 à 20 minutes depuis Puerto Juárez, avec un départ environ toutes les demi-heures.</li><li><strong>Cozumel</strong> : 35 à 45 minutes depuis le centre de Playa del Carmen, à peu près toutes les heures.</li></ul>
+<h2>L’avion</h2>
+<p>Presque tout passe par Mexico. La ville a deux aéroports : MEX, près du centre, et NLU, bien plus loin. Regardez le code avant d’acheter une correspondance.</p>
+<h2>La voiture</h2>
+<p>Elle est utile à La Paz et autour de Mérida, inutile dans les grandes villes. Nos conseils sont dans <a href="#/article/louer-une-voiture-au-mexique">l’article sur la location</a>.</p>
+<aside class="note"><h3>L’heure change en route</h3><p>Cancún, Playa et Tulum ont une heure d’avance sur Mérida et Mexico. Un bus parti de Tulum à 9 h arrive donc « plus tôt » que prévu.</p></aside>`,
+ so:[['Busbud','https://www.busbud.com/en/bus-company/ado'],['Rome2Rio','https://www.rome2rio.com/s/M%C3%A9xico-Terminal-TAPO/Oaxaca-Station'],['Gecko Routes','https://www.geckoroutes.com/fr/mexique/mexico-city-a-puerto-escondido/'],['TV Azteca Jalisco','https://www.aztecajalisco.com/local/cuanto-cuesta-viajar-a-puerto-vallarta-por-la-autopista-en-2026/'],['Ferryhopper','https://www.ferryhopper.com/fr/ferries/mexico/isla-mujeres']]},
+'sargasses-au-mexique':{r:'Quand partir',p:'2026-12-29',
+ e:['La saison va d’avril à septembre environ, avec un pic de mai à août','Playa Norte et la côte ouest de Cozumel sont les plus épargnées','Le Pacifique n’est pas concerné'],
+ t:'Sargasses au Mexique : quelles plages choisir ?',s:'cancun',v:['cancun','playa','puerto'],
+ d:'Quand les algues arrivent, quelles plages sont protégées et comment ne pas gâcher son séjour.',
+ h:()=>`
+<p class="chapo">Les sargasses sont des algues brunes qui dérivent dans l’Atlantique et s’échouent sur la côte caraïbe. En pourrissant, elles sentent mauvais et colorent l’eau. Elles ne viennent pas tous les jours, ni sur toutes les plages.</p>
+<h2>La saison</h2>
+<p>D’avril à septembre environ, avec un maximum entre mai et août. De novembre à mars, les plages sont en général propres. Ce sont aussi les mois les plus secs et les plus chers.</p>
+${CAL('cancun')}
+<h2>Les plages les plus sûres</h2>
+<div class="tbl"><table><thead><tr><th>Lieu</th><th>Risque</th><th>Pourquoi</th></tr></thead><tbody>
+<tr><th>Playa Norte, Isla Mujeres</th><td>Faible</td><td>Elle est tournée vers le nord-ouest, à l’abri du courant</td></tr>
+<tr><th>Cozumel, côte ouest</th><td>Faible</td><td>L’île fait barrage</td></tr>
+<tr><th>Holbox</th><td>Faible</td><td>Au nord, face au golfe</td></tr>
+<tr><th>Cancún, nord de la zone hôtelière</th><td>Moyen</td><td>En partie protégé par Isla Mujeres</td></tr>
+<tr><th>Playa del Carmen</th><td>Fort</td><td>Côte ouverte vers l’est</td></tr>
+<tr><th>Tulum</th><td>Fort</td><td>Souvent la plus touchée</td></tr>
+</tbody></table></div>
+<h2>Que faire si elles sont là</h2>
+<ul><li>Allez nager dans un cénote : l’eau vient du sous-sol, il n’y a jamais d’algues.</li><li>Prenez le ferry pour Isla Mujeres ou Cozumel pour la journée.</li><li>Regardez les relevés du matin avant de choisir votre plage : cela change en une nuit.</li><li>Gardez la plage pour la fin et commencez par <a href="#/ville/merida">Mérida</a> et les ruines.</li></ul>
+<h2>Changer de côte</h2>
+<p>Si vous partez en juillet et voulez vous baigner tous les jours, regardez le Pacifique ou la mer de Cortés. Il y pleut davantage l’été, mais l’eau est sans algues à <a href="#/ville/puerto">Puerto Escondido</a> comme à <a href="#/ville/vallarta">Puerto Vallarta</a>.</p>
+${RESA('puerto')}
+<aside class="note"><h3>Avant de payer</h3><p>Méfiez-vous des photos d’hôtel : elles sont prises en hiver. Cherchez les avis publiés pendant le mois où vous partez.</p></aside>`,
+ so:[['Journey Mexico','https://journeymexico.com/blog/update-on-sargassum-seaweed-affecting-mexicos-beaches/'],['Bouger Voyager','https://www.bouger-voyager.com/sargasses-riviera-maya-comprendre-phenomene-prevoir-saison-adapter-sejour/'],['Mexico Travel and Leisure','https://www.mexicotravelandleisure.com/blog/sargassum-mexico-2026/'],['Riviera Maya News','https://www.rivieramayanews.mx/record-sargassum-season-blankets-mexicos-caribbean-coast/']]},
 'que-manger-au-mexique':{r:'Sur place',p:'2026-12-29',
  e:['Chaque région a son plat : on ne mange pas la même chose à Mérida et à Monterrey','La sauce se goûte avant de se verser','Un stand plein à l’heure du repas est le meilleur indice'],
  t:'Que manger au Mexique, ville par ville',s:'tacos',v:['mexico','oaxaca','guadalajara'],
@@ -574,10 +765,11 @@ ${CALTOUT()}
  som:[['s1','Le calendrier complet'],['s2','La saison des pluies'],['s3','Les ouragans'],['s4','Les semaines chargées']]}
 };
 const PREP=[
-['Faut-il un visa ?','Pour un séjour touristique de moins de 180 jours, les voyageurs français n’ont pas besoin de visa. Il faut un passeport valide. La durée exacte est accordée à l’arrivée : vérifiez ce qui est inscrit avant de quitter le comptoir.'],
+['Faut-il un visa ?','Pour un séjour touristique de moins de 180 jours, les voyageurs français n’ont pas besoin de visa. Il faut un passeport valide. La durée exacte est accordée à l’arrivée : vérifiez ce qui est inscrit avant de quitter le comptoir. Avec un enfant, emportez de quoi prouver votre lien de parenté : depuis novembre 2026, les hôtels peuvent le demander.'],
+['Y a-t-il des taxes à payer ?','L’État de Cancún, Playa del Carmen et Tulum demande une taxe aux visiteurs étrangers, la Visitax : 293 pesos par personne en 2026, à régler en ligne sur le site officiel. La taxe nationale de séjour est en général déjà comprise dans le billet d’avion.'],
 ['Est-ce que c’est sûr ?','Cela dépend de la région, et la situation change. Lisez les <a href="https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/mexique/" target="_blank" rel="noopener">conseils aux voyageurs du ministère des Affaires étrangères</a>, qui détaillent les zones déconseillées. Sur place, évitez de rouler de nuit entre les villes.'],
 ['Comment payer ?','En pesos. Si un terminal ou un distributeur propose de convertir en euros, refusez : le taux est presque toujours moins bon. Gardez des espèces pour les marchés, les minibus et les petits restaurants.'],
-['Comment circuler entre les villes ?','L’avion pour les grandes distances, le bus pour le reste. Les compagnies de première classe sont confortables et desservent très bien le Sud et le Yucatán. La voiture devient utile en Basse-Californie et autour de Mérida.'],
+['Comment circuler entre les villes ?','L’avion pour les grandes distances, le bus pour le reste. Les compagnies de première classe sont confortables et desservent très bien le Sud et le Yucatán. La voiture devient utile en Basse-Californie et autour de Mérida. Les durées sont dans <a href="#/article/se-deplacer-au-mexique">l’article sur les transports</a>.'],
 ['Peut-on boire l’eau du robinet ?','Non. Buvez de l’eau en bouteille ou filtrée ; beaucoup de logements mettent une bonbonne à disposition. Dans les restaurants, les glaçons proviennent en général d’eau purifiée.'],
 ['Comment avoir internet ?','Une eSIM achetée avant le départ évite de chercher une boutique à l’arrivée, si votre téléphone est compatible. Sinon, les cartes prépayées locales se trouvent partout.']
 ];
@@ -587,7 +779,7 @@ const NIV=['À éviter','Possible','Idéal'],cap=s=>s[0].toUpperCase()+s.slice(1
 const ext='target="_blank" rel="sponsored nofollow noopener"';
 const bons=k=>{const m=[...V[k].m].map(Number),o=[],at=j=>m[(j+12)%12]===2;for(let s=0;s<12;s++)if(at(s)&&!at(s-1)){let e=s;while(at(e+1)&&e<s+11)e++;o.push(e===s?MOIS[s]:e===s+1?`${MOIS[s]} et ${MOIS[e%12]}`:`${MOIS[s]} à ${MOIS[e%12]}`)}return o.join(', ')};
 /* Adresses. Dans les gabarits on écrit #/ville/x ou #/article/x ; L() met la vraie adresse. */
-const CHEMIN=r=>{const[t,i]=r.split('/');return r===''?'./':t==='ville'?`villes/${i}/`:t==='article'?`articles/${i}/`:t==='articles'||t==='credits'?t+'/':'./#'+t};
+const CHEMIN=r=>{const[t,i]=r.split('/');return r===''?'./':t==='ville'?`villes/${i}/`:t==='article'?`articles/${i}/`:t==='voyage'?`voyages/${i}/`:['articles','credits','voyages','carnet','a-propos'].includes(t)?t+'/':'./#'+t};
 const L=h=>h.replace(/href="#\/([^"]*)"/g,(_,r)=>`href="${SEUL?'#/'+r:CHEMIN(r)}" data-r="${r}"`);
 /* Photos : vraie balise <img> avec src. grand = photo plein écran. Si un fichier échoue, on tente l’autre taille. */
 const FOC={lapaz:'70% 50%',tulum:'80% 40%',vallarta:'66% 40%',mexico:'50% 60%',merida:'38% 50%',cancun:'58% 40%',puerto:'62% 60%',oaxaca:'8% 40%',monterrey:'66% 60%',veracruz:'52% 50%',playa:'42% 40%',wabi:'50% 50%',ruines:'50% 50%',baleine:'45% 40%',tacos:'45% 55%',route:'35% 50%',mole:'60% 50%',cochinita:'60% 30%',poisson:'40% 50%',ceviche:'45% 45%',lechero:'45% 50%'};
@@ -616,7 +808,7 @@ const ids=Object.keys(A),RUB=['Itinéraires','Où aller','Quand partir','Sur pla
 const duree=id=>Math.max(2,Math.round(A[id].h().replace(/<(aside class="resa"|table class="grille")[\s\S]*?<\/(aside|table)>/g,'').replace(/<[^>]+>/g,' ').split(/\s+/).length/200))+' min';
 const dateFr=d=>{const[a,m,j]=d.split('-');return`${+j} ${MOIS[m-1]} ${a}`};
 const carteA=(id,z,h='h3')=>`<a class="ar" href="#/article/${id}" data-rub="${A[id].r}" style="${co(A[id].r)}"><div class="cad" style="--b:${P[A[id].s].c}">${IMG(A[id].s,z)}</div><div><p class="meta"><span>${A[id].r}</span></p><${h}>${A[id].t}</${h}><p>${A[id].d}</p></div></a>`;
-const pArts=()=>ids.slice(0,5).map((id,i)=>carteA(id,i?'(max-width:999px) 230px, 34vw':'(max-width:999px) 110vw, 58vw')).join('');
+const pArts=()=>ids.slice(0,5).map((id,i)=>carteA(id,i?'(max-width:999px) 230px, 24vw':'(max-width:999px) 110vw, 62vw')).join('');
 const pBlog=()=>`<div class="blog"><header><h1 tabindex="-1">Articles</h1><div class="rub" role="group" aria-label="Rubriques"><button type="button" aria-pressed="true" data-b="">Tout</button>${RUB.map(r=>`<button type="button" aria-pressed="false" data-b="${r}" style="${co(r)}">${r}</button>`).join('')}</div></header>
  <div class="liste">${ids.map((id,i)=>carteA(id,i?'(max-width:999px) 110vw, 48vw':'(max-width:999px) 130vw, 62vw','h2')).join('')}</div></div>`;
 const FIG=k=>`<figure class="dedansfig">${IMG(k,'(max-width:999px) 130vw, 700px')}<figcaption>${P[k].l}. Photo ${P[k].a}, <a href="#/credits">${P[k].li}</a></figcaption></figure>`;
@@ -631,20 +823,28 @@ const COTE=()=>`<figure class="cote"><div><b>Cancún</b><i></i><span>68 km</span
 /* un lieu : nom, adresse (vers la carte), description, lien */
 const pin='<svg class="pin" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.500S3 10 3 6.300a5 5 0 0 1 10 0C13 10 8 14.500 8 14.500Z"/><circle cx="8" cy="6.300" r="1.700"/></svg>';
 const PLAN=(q,t)=>`<a class="plan" href="${LIENS.carte(q)}" target="_blank" rel="noopener">${pin}<span>${t}</span></a>`;
-const HOT=k=>`<div class="lieux">${D[k].d.map(([n,o,t,f])=>`<div class="lieu"><h3>${n}</h3>${PLAN(n+', '+V[k].n,o)}<p>${t}</p><a class="res" href="${LIENS.fiche(n,f,V[k].n)}" ${ext}>${LOGO('booking')}Voir sur Booking${flc}</a></div>`).join('')}</div>`;
-const TAB=k=>`<div class="lieux">${D[k].m.map(([n,o,t,b])=>`<div class="lieu"><h3>${n}</h3>${PLAN(n+', '+o.split(',')[0]+', '+V[k].n,o)}<p>${t}</p>${b?`<p class="dist">${b}</p>`:''}</div>`).join('')}</div>`;
+/* Tous les lieux du site, avec un identifiant stable tiré du nom. Sert au carnet et à la recherche. */
+const cle=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const LIEUX={};ORDRE.forEach(k=>{const n=V[k].n,m=(id,o)=>LIEUX[k+'~'+cle(id)]={k,...o};
+ V[k].f.forEach(([a,t],i)=>m(a,{g:'voir',n:a,t,q:D[k].g[i],o:'Voir sur la carte'}));
+ D[k].d.forEach(([a,o,t,f])=>m(a,{g:'dormir',n:a,t,q:a+', '+n,o,u:LIENS.fiche(a,f,n)}));
+ D[k].m.forEach(([a,o,t])=>m(a,{g:'manger',n:a,t,q:a+', '+o.split(',')[0]+', '+n,o}))});
+const GAR=(k,n)=>`<button type="button" class="gar" data-g="${k}~${cle(n)}" aria-pressed="false" aria-label="Garder ${n.replace(/"/g,'')} dans mon carnet"><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M3 1.500h10v15l-5-4-5 4z"/></svg></button>`;
+const HOT=k=>`<div class="lieux">${D[k].d.map(([n,o,t,f])=>`<div class="lieu">${GAR(k,n)}<h3>${n}</h3>${PLAN(n+', '+V[k].n,o)}<p>${t}</p><a class="res" href="${LIENS.fiche(n,f,V[k].n)}" ${ext}>${LOGO('booking')}Voir sur Booking${flc}</a></div>`).join('')}</div>`;
+const TAB=k=>`<div class="lieux">${D[k].m.map(([n,o,t,b])=>`<div class="lieu">${GAR(k,n)}<h3>${n}</h3>${PLAN(n+', '+o.split(',')[0]+', '+V[k].n,o)}<p>${t}</p>${b?`<p class="dist">${b}</p>`:''}</div>`).join('')}</div>`;
 const pTable=()=>TABLE.map(([p,n,k])=>`<a class="tu" href="#/ville/${k}" data-vers="manger" style="${co(V[k].r)}"><div class="cad" style="--b:${P[p].c}">${IMG(p,'(max-width:999px) 60vw, 22vw')}</div><b>${n}</b><span>${V[k].n}</span></a>`).join('');
 const autres=L=>`<div class="autres" style="--q:${Math.max(2,L.length)}">${L.map(k=>tuile(k,-1,'(max-width:999px) 90vw, 45vw')).join('')}</div>`;
-function pVille(k){const v=V[k],i=TOUR.indexOf(k),sv=[1,2,3].map(n=>TOUR[(i+n)%12]),ar=ids.filter(a=>A[a].v.includes(k)),L=LIG(v.n);
+function pVille(k){const v=V[k],i=TOUR.indexOf(k),sv=[1,2,3].map(n=>TOUR[(i+n)%12]),ar=ids.filter(a=>A[a].v.includes(k)),vo=Object.keys(T).filter(x=>T[x].et.some(e=>e[0]===k)).slice(0,3),L=LIG(v.n);
  return`<article class="ville" data-co style="${co(v.r)}"><header class="ouv" style="--b:${P[k].c}"><figure class="grande">${IMG(k,'(max-width:999px) 200vw, 100vw',1)}</figure><div class="ti"><h1 tabindex="-1" style="--n:${v.n.length};--l:${Math.max(...L.map(x=>x.length))}">${L.join(' <br>')}</h1><p>${v.t}</p></div></header>
  <div class="feuille"><div class="dedans"><dl class="faits"><div><dt>Durée</dt><dd>${v.j}</dd></div><div><dt>Quand</dt><dd>${cap(bons(k))}</dd></div><div><dt>Aéroport</dt><dd>${v.a}</dd></div></dl>
  <nav class="sauts" aria-label="Dans ce guide"><a href="#/ville/${k}#voir" data-s="voir">À faire</a><a href="#/ville/${k}#dormir" data-s="dormir">Dormir</a><a href="#/ville/${k}#manger" data-s="manger">Manger</a><a href="#/ville/${k}#mois" data-s="mois">Quand partir</a></nav>
  <div class="pres"><p class="chapo">${v.i}</p><div class="loc"><img src="${CARTE}" width="1040" height="690" alt="Position de ${v.n} sur la carte"><i style="${lieu(k)}"></i></div></div>
- <section class="faire" id="voir"><h2>À faire</h2><div>${v.f.map(([a,b],i)=>`<div><h3>${a}</h3><div><p>${b}</p>${PLAN(D[k].g[i],'Voir sur la carte')}</div></div>`).join('')}</div></section>
+ <section class="faire" id="voir"><h2>À faire</h2><div>${v.f.map(([a,b],i)=>`<div><h3>${a}</h3><div><p>${b}</p>${PLAN(D[k].g[i],'Voir sur la carte')}</div>${GAR(k,a)}</div>`).join('')}</div></section>
  <section id="dormir"><h2>Où dormir</h2>${HOT(k)}<p class="petit">Liens affiliés. Choix faits sur l’emplacement et les avis en ligne, sans séjour sur place de notre part.</p></section>
  <section id="manger"><h2>Où manger</h2><div class="plat${D[k].p?'':' sans'}">${D[k].p?`<figure><div class="cad" style="--b:${P[D[k].p].c}">${IMG(D[k].p,'(max-width:999px) 100vw, 45vw')}</div></figure>`:''}<div><h3>${D[k].q[0]}</h3><p>${D[k].q[1]}</p></div></div>${TAB(k)}</section>
  <section id="mois"><h2>Mois par mois</h2>${CAL(k)}<p class="savoir">${v.k}</p></section>
  ${RESA(k)}
+ ${vo.length?`<section><h2>${vo.length>1?'Voyages':'Le voyage'} qui ${vo.length>1?'passent':'passe'} par ici</h2><div class="circuits">${vo.map(x=>carteV(x)).join('')}</div></section>`:''}
  ${ar.length?`<section class="faire"><h2>À lire aussi</h2><div>${ar.map(a=>`<a href="#/article/${a}"><h3>${A[a].t}</h3><p>${A[a].d}</p></a>`).join('')}</div></section>`:''}
  <section class="suite"><h2>Ensuite</h2>${autres(sv)}</section><p class="credit">Photo : ${P[k].l}, ${P[k].a}, <a href="#/credits">${P[k].li}</a></p></div></div>
  <nav class="barre" aria-label="Réserver">${offres(v.n).map(([u,a])=>`<a href="${u}" ${ext}>${a}</a>`).join('')}</nav></article>`}
@@ -653,11 +853,55 @@ function pArt(id){const a=A[id],som=[];let n=0;const txt=a.h().replace(/<h2(?: i
  const sv=[...ids.filter(x=>x!==id&&A[x].r===a.r),...[1,2,3,4,5].map(k=>ids[(i+k)%ids.length])].filter((x,j,t)=>x!==id&&t.indexOf(x)===j).slice(0,3),lis=som.map(([i,t])=>`<li><a href="#/article/${id}#${i}" data-s="${i}">${t}</a></li>`).join('');
  return`<article class="lire" data-co style="${co(a.r)}"><header><p class="fil"><a href="#/articles">Articles</a><a href="#/articles" data-b="${a.r}">${a.r}</a></p><h1 tabindex="-1">${a.t}</h1><p>${a.d}</p><p class="sig"><time datetime="${a.p}">${dateFr(a.p)}</time><span>${duree(id)} de lecture</span><button type="button" class="part">Partager</button></p></header>
  <figure class="grande">${IMG(a.s,'(max-width:999px) 130vw, 100vw',1)}<figcaption>${P[a.s].l}. Photo ${P[a.s].a}, <a href="#/credits">${P[a.s].li}</a></figcaption></figure>
- <div class="deux"><nav class="som" aria-label="Sommaire"><ol>${lis}</ol></nav><div class="corps"><section class="ess"><h3>L’essentiel</h3><ul>${a.e.map(x=>`<li>${x}</li>`).join('')}</ul></section><details class="somm"><summary><h3>Dans cet article</h3></summary><ol>${lis}</ol></details>${txt}
+ <div class="deux"><nav class="som" aria-label="Sommaire"><ol>${lis}</ol></nav><div class="corps"><section class="ess"><h3>L’essentiel</h3><ul>${a.e.map(x=>`<li>${x}</li>`).join('')}</ul></section><details class="somm"><summary><h3>Dans cet article</h3></summary><ol>${lis}</ol></details>${txt}${a.so?`<section class="src"><h3>Sources</h3><p>${a.so.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(', ')}. Consultées en décembre 2026 : les prix et les horaires changent, vérifiez avant de partir.</p></section>`:''}
  <aside class="villes"><h3>${a.v.length>1?'Les guides des villes citées':'Le guide de la ville'}</h3>${a.v.map(k=>`<a href="#/ville/${k}"><div class="cad" style="--b:${P[k].c}">${IMG(k,'160px')}</div><b>${V[k].n}</b><span>${V[k].t}</span></a>`).join('')}</aside></div></div>
  <section class="suite"><h2>À lire ensuite</h2><div class="autres" style="--q:3">${sv.map(x=>carteA(x,'(max-width:999px) 90vw, 32vw')).join('')}</div><a class="tous" href="#/articles">Tous les articles</a></section></article>`}
 const pCred=()=>`<article class="lire cred"><header><h1 tabindex="-1">Crédits photo</h1><p>Les photos viennent de Wikimedia Commons. Elles ont été recadrées et leurs couleurs retravaillées ; le volcan de l’accueil a été détouré et placé sur un ciel recomposé. Les versions modifiées des photos « BY-SA » restent sous la même licence.</p><p>Les logos Booking.com et GetYourGuide appartiennent à leurs propriétaires. Ils indiquent vers quel site mène un lien.</p></header><ul>${Object.values(P).map(p=>{const[,t,v]=p.li.match(/CC (BY(?:-SA)?) ([\d.]+)/);return`<li><b>${p.l}</b><span>${p.a}</span><span><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p.f.replace(/ /g,'_'))}" target="_blank" rel="noopener">Original</a> <a href="https://creativecommons.org/licenses/${t.toLowerCase()}/${v}/deed.fr" target="_blank" rel="noopener">${p.li}</a></span></li>`}).join('')}</ul></article>`;
 
+
+/* ---------- Voyages ---------- */
+const tours=Object.keys(T),MOY={bus:'Bus',avion:'Avion',voiture:'Voiture'};
+/* note d'un voyage pour un mois : celle de son étape la moins favorable */
+const noteV=(x,m)=>Math.min(...T[x].et.map(e=>+V[e[0]].m[m]));
+const moisV=x=>{const M=[...Array(12)].map((_,m)=>noteV(x,m)),o=[];for(let s=0;s<12;s++)if(M[s]===2&&M[(s+11)%12]!==2){let e=s;while(M[(e+1)%12]===2&&e<s+11)e++;o.push(e===s?MOIS[s]:e===s+1?`${MOIS[s]} et ${MOIS[e%12]}`:`${MOIS[s]} à ${MOIS[e%12]}`)}return o.join(', ')};
+const pt=k=>[OU[k][0]+20,OU[k][1]+20];
+/* cadrage de la carte autour des étapes : [x, y, largeur, hauteur], de proportions r */
+const CADRE=(L,r,min=230)=>{const P=L.map(pt),X=P.map(p=>p[0]),Y=P.map(p=>p[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y);let w=Math.max(min,(x1-x0)*1.25+120,((y1-y0)*1.3+110)*r),h=w/r;return[(x0+x1)/2-w/2+w*.07,(y0+y1)/2-h/2,w,h].map(n=>+n.toFixed(1))};
+const LIGNES=L=>L.slice(1).map((b,i)=>{const[x,y]=pt(L[i]),[u,v]=pt(b),d=Math.hypot(u-x,v-y);return`<path pathLength="1" style="--i:${i}" d="M${x} ${y}Q${((x+u)/2).toFixed(1)} ${((y+v)/2-d*.22).toFixed(1)} ${u} ${v}"/>`}).join('');
+const TRACE=(L,r,zoom)=>{const[x,y,w,h]=CADRE(L,r,zoom?230:470);return`<svg viewBox="${x} ${y} ${w} ${h}" aria-hidden="true"><image href="${zoom?CARTEG:CARTE}" width="1040" height="690"/><g>${LIGNES(L)}</g></svg>${L.map((k,i)=>{const[a,b]=pt(k);return`<i class="et${zoom?'':' nu'}" style="left:${((a-x)/w*100).toFixed(2)}%;top:${((b-y)/h*100).toFixed(2)}%;--i:${i}"${zoom?` data-e="${i}"`:''}>${zoom?`<b>${i+1}</b><span>${V[k].n}</span>`:''}</i>`}).join('')}`};
+const villesV=x=>T[x].et.map(e=>e[0]);
+const carteV=(x,h='h3')=>`<a class="ci" href="#/voyage/${x}" data-v="${x}" style="${co(T[x].c)}"><div class="trace">${TRACE(villesV(x),1.5)}</div><${h}>${T[x].t}</${h}><p>${villesV(x).map(k=>V[k].n).join(', ')}</p></a>`;
+const pVoy=()=>['mexico-oaxaca-puerto-14-jours','yucatan-10-jours','caraibes-7-jours','grand-tour-21-jours'].map(x=>carteV(x)).join('');
+const opt=(L,v)=>L.map(([a,b])=>`<option value="${a}"${a===v?' selected':''}>${b}</option>`).join('');
+const pVoyages=()=>`<div class="blog compo"><header><h1 tabindex="-1">Voyages</h1></header>
+ <form id="phrase"><p>Je pars <label><span class="vh">Durée</span><select id="p-j">${opt([['','le temps qu’il faut'],['7','une semaine'],['10','dix jours'],['14','deux semaines'],['21','trois semaines']],'')}</select></label> <label><span class="vh">Mois</span><select id="p-m">${opt([['','n’importe quand'],...MOIS.map((m,i)=>[String(i),'en '+m])],'')}</select></label> pour <label><span class="vh">Envie</span><select id="p-e">${opt([['','un peu de tout'],['Plage','la plage'],['Culture','les villes et les musées'],['Montagne','la montagne']],'')}</select></label>.</p></form>
+ <p id="p-dit" aria-live="polite">${tours.length} voyages étape par étape, avec les trajets et les hôtels.</p>
+ <div class="choixv"><div class="trace grand" id="p-carte" style="${co(T[tours[0]].c)}">${TRACE(villesV(tours[0]),1.24,1)}</div>
+ <div class="listev">${tours.map(x=>`<a class="lv" href="#/voyage/${x}" data-v="${x}" style="${co(T[x].c)}"><h2>${T[x].t}</h2><p>${T[x].d}</p><p class="quand">${cap(moisV(x))}</p></a>`).join('')}</div></div></div>`;
+const EUR=n=>String(Math.round(n/50)*50).replace(/(\d)(\d{3})$/,'$1 $2');
+function pVoyage(x){const t=T[x],L=villesV(x),sv=tours.filter(y=>y!==x).sort((a,b)=>(T[b].c===t.c)-(T[a].c===t.c)).slice(0,3),prox=a=>A[a].v.filter(k=>L.includes(k)).length/A[a].v.length,ar=ids.filter(a=>prox(a)>0).sort((a,b)=>prox(b)-prox(a)).slice(0,3);let jour=1;
+ return`<article class="lire voy" data-co style="${co(t.c)}"><header><p class="fil"><a href="#/voyages">Voyages</a></p><h1 tabindex="-1">${t.t}</h1><p>${t.d}</p></header>
+ <div class="dedans"><dl class="faits"><div><dt>Quand</dt><dd>${cap(moisV(x))}</dd></div><div><dt>Étapes</dt><dd>${L.length>1?`${L.length} villes, ${t.j-1} nuits`:`Une ville, ${t.j-1} nuits`}</dd></div><div><dt>Budget sur place</dt><dd>De ${EUR(t.j*50)} à ${EUR(t.j*104)} € <a href="#/article/budget-voyage-mexique">par personne</a></dd></div></dl>
+ <p class="chapo">${t.i}</p>
+ <div class="route"><div class="trace grand">${TRACE(L,1.24,1)}</div><ol>
+ <li class="bord"><p>${t.r[0]}</p></li>
+ ${t.et.map(([k,n,tx,tr],i)=>{const a=jour,b=jour+=n;const h=D[k].d[0];return`<li class="etape" data-e="${i}"><p class="jours">Jours ${a} à ${b}, ${n} nuit${n>1?'s':''}</p><h2>${V[k].n}</h2><p>${tx}</p><p class="acts"><a href="#/ville/${k}">Le guide</a><a href="#/ville/${k}" data-vers="dormir">${D[k].d.length} hôtels</a><a href="#/ville/${k}" data-vers="manger">Où manger</a></p>
+ <a class="nuit" href="${LIENS.fiche(h[0],h[3],V[k].n)}" ${ext}>${LOGO('booking')}<span><b>${h[0]}</b>${h[1]}</span>${flc}</a></li>${tr?`<li class="trajet"><p><b>${MOY[tr[0]]}, ${tr[1]}</b>${tr[2]?` ${tr[2]}`:''}</p></li>`:''}`}).join('')}
+ <li class="bord"><p>${t.r[1]}</p></li></ol></div>
+ <section class="note"><h3>À savoir</h3>${t.b.map(b=>`<p>${b}</p>`).join('')}</section>
+ <section><h2>Mois par mois</h2><ol class="cal">${MOIS.map((m,i)=>`<li class="n${noteV(x,i)}" style="--i:${i}"><span>${MC[i]}</span><em>${NIV[noteV(x,i)]}</em></li>`).join('')}</ol><p class="savoir">La note retient l’étape la moins favorable du parcours.</p></section>
+ ${ar.length?`<section class="faire"><h2>À lire avant</h2><div>${ar.map(a=>`<a href="#/article/${a}"><h3>${A[a].t}</h3><p>${A[a].d}</p></a>`).join('')}</div></section>`:''}
+ <section class="suite"><h2>Autres voyages</h2><div class="circuits">${sv.map(y=>carteV(y)).join('')}</div></section></div></article>`}
+
+/* ---------- Carnet et à propos ---------- */
+const GROU={voir:'À voir',dormir:'Dormir',manger:'Manger'};
+const pListe=L=>{const par={};L.forEach(id=>{const l=LIEUX[id];if(l)(par[l.k]??=[]).push(id)});return ORDRE.filter(k=>par[k]).map(k=>`<section style="${co(V[k].r)}"><h2><a href="#/ville/${k}">${V[k].n}</a></h2>${Object.keys(GROU).map(g=>{const S=par[k].filter(id=>LIEUX[id].g===g);return S.length?`<h3>${GROU[g]}</h3><ul>${S.map(id=>{const l=LIEUX[id];return`<li><div><b>${l.n}</b>${PLAN(l.q,l.o)}${l.u?`<a class="plan" href="${l.u}" ${ext}><span>Booking.com</span></a>`:''}</div><button type="button" class="gar" data-g="${id}" aria-pressed="true" aria-label="Retirer ${l.n} du carnet"><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M3 1.500h10v15l-5-4-5 4z"/></svg></button></li>`}).join('')}</ul>`:''}).join('')}</section>`).join('')};
+const pCarnet=()=>`<div class="blog carnet"><header><h1 tabindex="-1">Mon carnet</h1></header><p class="dit">Vos hôtels, restaurants et visites, rangés par ville. Le carnet reste sur cet appareil.</p><div id="c-act" hidden><button type="button" class="bt2" id="c-lien">Copier le lien du carnet</button><button type="button" class="bt2" id="c-imp">Imprimer</button></div><div id="c-liste"></div><div id="c-vide"><p>Il est vide pour l’instant. Dans un guide, touchez le signet à côté d’une adresse pour la retrouver ici.</p><a class="tous" href="#/villes">Choisir une ville</a></div></div>`;
+const pPropos=()=>`<article class="lire prop"><header><h1 tabindex="-1">À propos</h1><p>Ce que ce guide contient, d’où viennent les informations et comment il est financé.</p></header><div class="deux seul"><div class="corps">
+<h2>Le guide</h2><p>Ahorita Mexique parle d’un seul pays. Le site couvre douze villes, avec pour chacune les visites, les hôtels, les restaurants et les bons mois.</p><p>« Ahorita » veut dire « tout de suite » en espagnol du Mexique. En pratique, cela peut aussi vouloir dire dans cinq minutes, ou ce soir.</p>
+<h2>Les adresses</h2><p>Les hôtels et les restaurants sont choisis à partir de sources publiques : emplacement, avis en ligne, Guide Michelin, presse. Nous n’avons pas séjourné dans ces hôtels. Aucun établissement ne paie pour apparaître.</p><p>Les prix et les horaires changent souvent. Les articles qui donnent beaucoup de chiffres citent leurs sources en bas de page.</p>
+<h2>Les liens affiliés</h2><p>Les liens vers les sites de réservation sont prévus pour rapporter une commission au site. Le prix ne change pas pour vous. Les liens vers la carte et vers les sources ne rapportent rien.</p>
+<h2>Vos données</h2><p>Le site ne demande ni compte ni adresse e-mail. Le carnet est enregistré dans votre navigateur et nulle part ailleurs : si vous effacez vos données de navigation, il disparaît.</p></div></div></article>`;
 
 /* ---------- Une adresse → un titre, une description, une page ---------- */
 const NOM='Ahorita Mexique';
@@ -665,10 +909,14 @@ function PAGE(r){const[t,id]=r.split('/');
  if(t==='ville'&&V[id])return{type:'ville',titre:`${V[id].n} : que faire, où dormir, où manger | ${NOM}`,desc:V[id].t+' À voir, meilleure période et conseils pratiques.',html:()=>pVille(id),photo:id};
  if(t==='article'&&A[id])return{type:'article',titre:`${A[id].t} | ${NOM}`,desc:A[id].d,html:()=>pArt(id),photo:A[id].s};
  if(t==='articles')return{type:'articles',titre:`Articles et itinéraires au Mexique | ${NOM}`,desc:'Itinéraires, comparatifs, saisons et conseils pratiques pour préparer un voyage au Mexique.',html:pBlog,photo:ids.length&&A[ids[0]].s};
+ if(t==='voyages')return{type:'articles',titre:`Voyages au Mexique : itinéraires de 7 à 21 jours | ${NOM}`,desc:'Dix itinéraires au Mexique, étape par étape : nuits, trajets, hôtels et meilleurs mois.',html:pVoyages,photo:'route'};
+ if(t==='voyage'&&T[id])return{type:'voyage',titre:`${T[id].t} : l’itinéraire étape par étape | ${NOM}`,desc:T[id].d,html:()=>pVoyage(id),photo:T[id].s};
+ if(t==='carnet')return{type:'carnet',titre:`Mon carnet | ${NOM}`,desc:'Les hôtels, restaurants et visites que vous avez gardés.',html:pCarnet};
+ if(t==='a-propos')return{type:'propos',titre:`À propos | ${NOM}`,desc:'Comment ce guide du Mexique est fait et financé.',html:pPropos};
  if(t==='credits')return{type:'credits',titre:`Crédits photo | ${NOM}`,desc:'Auteurs et licences des photos du site.',html:pCred};
  return null}
-const ROUTES=()=>['articles',...ids.map(i=>'article/'+i),...ORDRE.map(k=>'ville/'+k),'credits'];
-const FENTES={tables:pTable,points:pPoints,fiches:pFiches,arts:pArts,gal:pGal,faq:pFaq,wabi:()=>IMG('wabi','(max-width:999px) 110vw, 50vw')+`<figcaption>${P.wabi.l}</figcaption>`,fin:()=>IMG('veracruz','100vw')};
+const ROUTES=()=>['voyages',...tours.map(i=>'voyage/'+i),'articles',...ids.map(i=>'article/'+i),...ORDRE.map(k=>'ville/'+k),'carnet','a-propos','credits'];
+const FENTES={voys:pVoy,tables:pTable,points:pPoints,fiches:pFiches,arts:pArts,gal:pGal,faq:pFaq,wabi:()=>IMG('wabi','(max-width:999px) 110vw, 50vw')+`<figcaption>${P.wabi.l}</figcaption>`,fin:()=>IMG('veracruz','100vw')};
 
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const CALME=matchMedia('(prefers-reduced-motion:reduce)').matches,MOB=matchMedia('(max-width:999px)'),SURVOL=matchMedia('(hover:hover)').matches;
@@ -745,7 +993,7 @@ bm.onclick=()=>ouvrir(menu.hidden);menu.addEventListener('click',e=>{if(e.target
 let viser='';const ANCRES=['carte','villes','preparer'],memo={};let ici=null;history.scrollRestoration='manual';
 const vers=(e,doux)=>e.scrollIntoView({behavior:doux&&!CALME?'smooth':'auto'});
 /* route courante : #/… dans l’aperçu, la vraie adresse sur le site */
-const lireRoute=()=>{if(SEUL)return location.hash.slice(2);const c=location.href.startsWith(RACINE)?location.href.slice(RACINE.length).split(/[?#]/)[0].replace(/index\.html$/,'').replace(/\/$/,''):'';return c.replace(/^villes\//,'ville/').replace(/^articles\//,'article/')||location.hash.slice(1)};
+const lireRoute=()=>{if(SEUL)return location.hash.slice(2);const c=location.href.startsWith(RACINE)?location.href.slice(RACINE.length).split(/[?#]/)[0].replace(/index\.html$/,'').replace(/\/$/,''):'';return c.replace(/^villes\//,'ville/').replace(/^articles\//,'article/').replace(/^voyages\//,'voyage/')||location.hash.slice(1)};
 function aller(r){memo[ici]=scrollY;if(r==='')memo['']=0;if(SEUL){if(location.hash==='#/'+r)rendre();else location.hash='#/'+r;return}const u=new URL(CHEMIN(r),RACINE);if(!PAGE(r)&&!acc){location.href=u;return}history.pushState(null,'',u);rendre()}
 document.addEventListener('click',e=>{const s=e.target.closest('[data-s]');if(s){e.preventDefault();const d=s.closest('details');if(d){d.classList.add('net');d.open=false;d.offsetHeight;d.classList.remove('net')}vers(document.getElementById(s.dataset.s),1);return}
  const a=e.target.closest('a[data-r]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;const r=a.dataset.r;e.preventDefault();rub=a.dataset.b||'';viser=a.dataset.vers||'';clic=$('.cad',a);
@@ -756,20 +1004,63 @@ let so,bo;function suivre(){so&&so.disconnect();bo&&bo.disconnect();const l=$$('
  const b=$('.barre',page);if(b){const vu=new Set;bo=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vu.add(e.target):vu.delete(e.target));b.classList.toggle('la',!vu.size)});[$('.faits',page),$('#dormir',page),$('.resa',page),$('.suite',page),$('footer')].forEach(e=>bo.observe(e))}}
 function rendre(retour){const r=lireRoute(),p=PAGE(r);if(!p&&!acc){location.reload();return}
  const premier=ici===null,deja=premier&&p&&page.firstElementChild;
- const poser=()=>{document.body.dataset.p=p?p.type:'accueil';$$('#tete nav a').forEach(a=>a.toggleAttribute('aria-current',!!p&&a.dataset.r==='articles'&&/^article/.test(r)));
+ const poser=()=>{document.body.dataset.p=p?p.type:'accueil';$$('#tete nav a').forEach(a=>a.toggleAttribute('aria-current',!!p&&(a.dataset.r==='articles'&&/^article/.test(r))||(a.dataset.r==='voyages'&&/^voyage/.test(r))));
   document.title=p?p.titre:'Ahorita Mexique : le Mexique, ville par ville';
   if(!p){acc.hidden=false;page.hidden=true;page.innerHTML='';ici=r;if(ANCRES.includes(r)&&retour!==true)vers(document.getElementById(r));else scrollTo(0,memo['']||memo[r]||0);ici='';defile();return}
   if(!deja)page.innerHTML=L(p.html());animer(page);if(p.type==='articles'&&rub)trier(rub);
-  page.classList.toggle('entre',!premier);if(acc)acc.hidden=true;page.hidden=false;ici=r;scrollTo(0,retour===true?memo[r]||0:0);if(viser&&document.getElementById(viser))vers(document.getElementById(viser));viser='';tete.style.setProperty('--lu',0);const cl=$('[data-co]',page);tete.style.setProperty('--co',cl?getComputedStyle(cl).getPropertyValue('--co'):'');suivre();defile();if(!premier)$('h1',page).focus({preventScroll:true})};
+  page.classList.toggle('entre',!premier);if(acc)acc.hidden=true;page.hidden=false;ici=r;scrollTo(0,retour===true?memo[r]||0:0);if(viser&&document.getElementById(viser))vers(document.getElementById(viser));viser='';tete.style.setProperty('--lu',0);const cl=$('[data-co]',page);tete.style.setProperty('--co',cl?getComputedStyle(cl).getPropertyValue('--co'):'');suivre();voyager();carnet();defile();if(!premier)$('h1',page).focus({preventScroll:true})};
  const c=clic;clic=null;
  if(document.startViewTransition&&!CALME&&!premier){if(c)c.style.viewTransitionName='photo';
   const tr=document.startViewTransition(()=>{if(c)c.style.viewTransitionName='';poser();const g=!page.hidden&&$('.grande',page);if(g&&c)(g.closest('.lire')?$('img',g):g).style.viewTransitionName='photo'});tr.ready.catch(()=>{});tr.finished.finally(()=>$$('.grande,.grande img').forEach(g=>g.style.viewTransitionName=''))}
  else poser()}
 /* ---------- Petites animations à l’arrivée. Les photos restent toujours visibles : seul leur cadrage bouge. ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-const animer=r=>$$('h2,.plat .cad,.tu .cad,.ar .cad,#wabi,.cal,.loc,.cote,.grille,.resa',r).forEach(e=>{if(e.tagName==='H2'&&!e.firstElementChild)e.innerHTML=`<span>${e.innerHTML}</span>`;CALME?e.classList.add('vu'):io.observe(e)});
+const animer=r=>$$('h2:not(.lv h2),.trace,.plat .cad,.tu .cad,.ar .cad,#wabi,.cal,.loc,.cote,.grille,.resa',r).forEach(e=>{if(e.tagName==='H2'&&!e.firstElementChild)e.innerHTML=`<span>${e.innerHTML}</span>`;CALME?e.classList.add('vu'):io.observe(e)});
 document.addEventListener('touchstart',()=>{},{passive:true});
 if(acc){choisir('puerto');filtrer();animer(acc)}
 /* « Retour » : on revient là où on était */
 if(SEUL){let nav=false;document.addEventListener('click',()=>{nav=true;setTimeout(()=>nav=false,60)},true);addEventListener('hashchange',()=>rendre(!nav))}else addEventListener('popstate',()=>rendre(true));
-rendre();
+
+/* ---------- Carnet : une liste d'identifiants, gardée dans le navigateur ---------- */
+const versHTML=L;let garde=[];try{garde=JSON.parse(localStorage.getItem('carnet')||'[]').filter(i=>LIEUX[i])}catch{}
+const ecrit=()=>{try{localStorage.setItem('carnet',JSON.stringify(garde))}catch{}};
+const recu=()=>SEUL?[]:decodeURIComponent(location.hash.slice(1)).split(',').filter(i=>LIEUX[i]);
+function carnet(){$$('.gar').forEach(b=>b.setAttribute('aria-pressed',garde.includes(b.dataset.g)));const n=$('#bk span');n.hidden=!garde.length;n.textContent=garde.length;$('#bk').setAttribute('aria-label',garde.length?`Mon carnet, ${garde.length} adresse${garde.length>1?'s':''}`:'Mon carnet');
+ const l=$('#c-liste',page);if(!l)return;const R=recu(),neuf=R.filter(i=>!garde.includes(i)),L=R.length?R:garde;l.innerHTML=(neuf.length?`<p class="recu"><span>On vous a envoyé ce carnet : ${R.length} adresse${R.length>1?'s':''}.</span><button type="button" class="bt2" id="c-plus">Tout ajouter au mien</button></p>`:'')+versHTML(pListe(L));$('#c-vide').hidden=L.length>0;$('#c-act').hidden=!garde.length;$('#c-lien').hidden=SEUL;$$('.gar',l).forEach(b=>b.setAttribute('aria-pressed',garde.includes(b.dataset.g)));$$('h2',l).forEach(h=>h.classList.add('vu'))}
+document.addEventListener('click',e=>{const g=e.target.closest('.gar');if(g){const i=g.dataset.g;garde=garde.includes(i)?garde.filter(x=>x!==i):[...garde,i];ecrit();
+  if(garde.includes(i)&&!CALME)g.animate([{transform:'scale(1)'},{transform:'scale(1.35)'},{transform:'scale(1)'}],{duration:380,easing:'cubic-bezier(.2,.75,.15,1)'});
+  carnet();return}
+ if(e.target.id==='c-plus'){garde=[...new Set([...garde,...recu()])];ecrit();history.replaceState(null,'',new URL(CHEMIN('carnet'),RACINE));carnet()}
+ if(e.target.id==='c-imp')print();
+ if(e.target.id==='c-lien'){const b=e.target,u=new URL(CHEMIN('carnet'),RACINE)+'#'+garde.join(','),dit=t=>{b.textContent=t;setTimeout(()=>b.textContent='Copier le lien du carnet',2200)};navigator.clipboard?navigator.clipboard.writeText(u).then(()=>dit('Lien copié'),()=>dit('Copie impossible')):dit('Copie impossible')}});
+
+/* ---------- Voyages : la phrase, la liste et la carte ---------- */
+let oe;const REP={'7':[5,8],'10':[9,11],'14':[12,16],'21':[18,30]};
+function tracer(x){const c=$('#p-carte',page);if(!c||c.dataset.v===x)return;const av=$('svg',c),de=av.getAttribute('viewBox').split(' ').map(Number),L=villesV(x),a=CADRE(L,1.24);c.dataset.v=x;c.style.cssText=co(T[x].c);$$('.lv',page).forEach(l=>l.classList.toggle('sel',l.dataset.v===x));
+ const fin=()=>{if(c.dataset.v!==x)return;c.innerHTML=TRACE(L,1.24,1);c.classList.remove('vu');c.offsetWidth;c.classList.add('vu')};if(CALME)return fin();
+ $$('i',c).forEach(i=>i.remove());$('g',av).innerHTML='';const t0=performance.now();(function pas(t){if(c.dataset.v!==x)return;const p=Math.min(1,(t-t0)/620),q=1-Math.pow(1-p,3);av.setAttribute('viewBox',de.map((n,i)=>n+(a[i]-n)*q).join(' '));p<1?requestAnimationFrame(pas):fin()})(t0)}
+function composer(){const j=$('#p-j').value,m=$('#p-m').value,e=$('#p-e').value,dur=x=>!j||(T[x].j>=REP[j][0]&&T[x].j<=REP[j][1]),env=x=>!e||T[x].e.includes(e),sai=x=>m===''||noteV(x,+m)>0,tri=L=>m===''?L:L.sort((a,b)=>noteV(b,+m)-noteV(a,+m));
+ let L=tri(tours.filter(x=>dur(x)&&env(x)&&sai(x))),dit=L.length>1?`${L.length} voyages conviennent.`:'Un voyage convient.';
+ if(!L.length){L=tri(tours.filter(x=>env(x)&&sai(x))).sort((a,b)=>Math.abs(T[a].j-(+j||10))-Math.abs(T[b].j-(+j||10))).slice(0,3);dit=L.length?'Rien d’exact. Voici ce qui s’en approche le plus.':'Ce mois est déconseillé pour cette envie. Essayez-en un autre.'}
+ if(!j&&m===''&&!e)dit=`${tours.length} voyages étape par étape, avec les trajets et les hôtels.`;
+ const f=()=>{$$('.lv',page).forEach(l=>{const i=L.indexOf(l.dataset.v);l.hidden=i<0;l.style.order=i;$('.quand',l).textContent=m===''?cap(moisV(l.dataset.v)):NIV[noteV(l.dataset.v,+m)]+' '+en(m)});$('#p-dit').textContent=dit};f();if(L[0])tracer(L[0])}
+function voyager(){oe&&oe.disconnect();const f=$('#phrase',page);
+ if(f){f.addEventListener('submit',e=>e.preventDefault());f.addEventListener('change',composer);const li=$('.listev',page);tracer(tours[0]);$('.lv',page).classList.add('sel');
+  if(SURVOL)li.addEventListener('mouseover',e=>{const a=e.target.closest('.lv');if(a)tracer(a.dataset.v)});li.addEventListener('focusin',e=>{const a=e.target.closest('.lv');if(a)tracer(a.dataset.v)});
+  let pret=0;oe=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&pret)tracer(e.target.dataset.v)}),{rootMargin:MOB.matches?'-62% 0px -30% 0px':'-30% 0px -55% 0px'});$$('.lv',li).forEach(l=>oe.observe(l));setTimeout(()=>pret=1,400)}
+ const r=$('.route',page);if(r){oe=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('.trace .et',r).forEach(i=>i.classList.toggle('sel',i.dataset.e===e.target.dataset.e))}),{rootMargin:MOB.matches?'-58% 0px -30% 0px':'-35% 0px -50% 0px'});$$('.etape',r).forEach(e=>oe.observe(e))}}
+
+/* ---------- Recherche ---------- */
+const ch=$('#cherche'),cq=$('#c-q'),cr=$('#c-r'),nu=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,' ').toLowerCase();let IDX,avant;
+const index=()=>IDX??=[...ORDRE.map(k=>[V[k].n,'Guide de ville','ville/'+k,'',V[k].t+' '+V[k].r+' '+V[k].e.join(' '),5]),...tours.map(x=>[T[x].t,'Voyage','voyage/'+x,'',T[x].d+' '+villesV(x).map(k=>V[k].n).join(' '),4]),...ids.map(a=>[A[a].t,'Article','article/'+a,'',A[a].d+' '+A[a].e.join(' '),4]),
+ ...ORDRE.map(k=>[D[k].q[0],'Spécialité, '+V[k].n,'ville/'+k,'manger',D[k].q[1],3]),...Object.values(LIEUX).map(l=>[l.n,{voir:'À voir',dormir:'Hôtel',manger:'Restaurant'}[l.g]+', '+V[l.k].n,'ville/'+l.k,l.g,l.t+' '+l.o,2])].map(x=>[...x,nu(x[0]),nu(x[0]+' '+x[1]+' '+x[4])]);
+function chercher(){const M=nu(cq.value).split(/\s+/).filter(Boolean);if(!M.length){cr.innerHTML=L(`<p>Par exemple</p><ul>${[['Oaxaca','ville/oaxaca'],['Deux semaines','voyage/mexico-oaxaca-puerto-14-jours'],['Les baleines','article/baleines-au-mexique'],['Le budget','article/budget-voyage-mexique']].map(([n,r])=>`<li><a href="#/${r}"><b>${n}</b></a></li>`).join('')}</ul>`);return}
+ const R=index().map(x=>{let s=0;for(const m of M){const d=x[6].startsWith(m)?6:(' '+x[6]).includes(' '+m)?4:x[6].includes(m)?2:(' '+x[7]).includes(' '+m)?1:-99;s+=d}return[s*3+x[5],x]}).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,12);
+ cr.innerHTML=R.length?L(`<ul>${R.map(([,x])=>`<li><a href="#/${x[2]}"${x[3]?` data-vers="${x[3]}"`:''}><b>${x[0]}</b><span>${x[1]}</span></a></li>`).join('')}</ul>`):'<p>Rien trouvé. Essayez le nom d’une ville ou d’un plat.</p>'}
+const fouiller=o=>{if(o===!ch.hidden)return;if(o){avant=document.activeElement;if(!menu.hidden)ouvrir(false)}ch.hidden=!o;document.body.style.overflow=o?'hidden':'';if(o){cq.value='';chercher();cq.focus();if(!CALME)ch.animate([{opacity:0},{opacity:1}],{duration:220})}else avant&&avant.focus({preventScroll:true})};
+$('#bc').onclick=()=>fouiller(true);$('#c-x').onclick=()=>fouiller(false);cq.oninput=chercher;$('form',ch).onsubmit=e=>{e.preventDefault();const a=$('a',cr);if(a&&cq.value.trim())a.click()};
+ch.addEventListener('click',e=>{if(e.target===ch)fouiller(false);else if(e.target.closest('a'))ch.hidden=true,document.body.style.overflow=''});
+ch.addEventListener('keydown',e=>{const F=[cq,...$$('a',cr),$('#c-x')],i=F.indexOf(document.activeElement);if(e.key==='Escape')fouiller(false);else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();F[(i+(e.key==='ArrowDown'?1:-1)+F.length-1)%(F.length-1)].focus()}else if(e.key==='Tab'){e.preventDefault();F[(i+(e.shiftKey?-1:1)+F.length)%F.length].focus()}});
+addEventListener('keydown',e=>{if(e.key==='/'&&ch.hidden&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();fouiller(true)}});
+
+if(document.body.dataset.p==='perdu'){tete.classList.add('plein');ici='perdu';carnet()}else rendre();

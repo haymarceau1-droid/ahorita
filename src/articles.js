@@ -101,6 +101,111 @@ ${FIG('puerto')}
 <h2>Repartir</h2>
 <p>L’aéroport de Puerto Escondido a des vols directs pour Mexico. En arrivant par Oaxaca et en repartant par la côte, vous ne refaites pas la route.</p>
 <aside class="note"><h3>La bonne période</h3><p>De novembre à mars, les deux villes sont au mieux en même temps. Fin octobre, le Jour des morts remplit Oaxaca : réservez plusieurs mois avant.</p></aside>`},
+'jour-des-morts-oaxaca-mexico':{r:'Quand partir',p:'2026-12-29',
+ e:['En 2027, les trois nuits vont du dimanche 31 octobre au mardi 2 novembre','La grande veillée est à Xoxocotlán, près d’Oaxaca, le soir du 31','Réservez votre logement plusieurs mois à l’avance'],
+ t:'Le Jour des morts à Oaxaca et à Mexico',s:'mole',v:['oaxaca','mexico'],
+ d:'Où aller chaque soir, comment se tenir dans un cimetière et ce que l’on mange pendant ces trois jours.',
+ h:()=>`
+<p class="chapo">Le Jour des morts n’est pas un carnaval. Les familles passent la nuit au cimetière avec leurs disparus, apportent leur plat préféré et font venir des musiciens. On peut y assister, à condition de se faire discret.</p>
+<h2>Le calendrier</h2>
+<div class="tbl"><table><thead><tr><th>Quand</th><th>Ce qui se passe</th><th>Où, près d’Oaxaca</th></tr></thead><tbody>
+<tr><th>Fin octobre</th><td>Les marchés se couvrent d’œillets d’Inde orange, les autels apparaissent</td><td>Le centre et le marché de Abastos</td></tr>
+<tr><th>31 octobre, la nuit</th><td>La plus grande veillée, et des cortèges costumés</td><td>Xoxocotlán, à une vingtaine de minutes</td></tr>
+<tr><th>1<sup>er</sup> novembre</th><td>Le jour des enfants disparus, puis les fêtes de village</td><td>Atzompa, plus calme, et la vallée d’Etla</td></tr>
+<tr><th>2 novembre</th><td>Le jour des adultes, en famille</td><td>Les cimetières de la ville</td></tr>
+</tbody></table></div>
+<h2>Les cortèges d’Oaxaca</h2>
+<p>On les appelle « comparsas » : des fanfares et des groupes déguisés qui avancent dans les rues du centre. Beaucoup ne sont pas annoncés. Restez près de Santo Domingo en fin de journée et suivez la musique.</p>
+<h2>Au cimetière</h2>
+<ul><li>Demandez avant de photographier quelqu’un ou une tombe, et n’utilisez pas de flash.</li><li>Marchez dans les allées, jamais entre les bougies.</li><li>Achetez des fleurs ou du pain à l’entrée. Si l’on vous invite à vous asseoir, offrez-les.</li><li>Partez avant la fin : la nuit appartient aux familles.</li></ul>
+<h2>Ce que l’on mange</h2>
+<p>Le <strong>pan de muerto</strong>, un pain brioché, trempé dans du chocolat chaud. Et le <strong>mole negro</strong>, que les familles préparent pour l’autel autant que pour la table.</p>
+${TAB('oaxaca')}
+<h2>Et à Mexico ?</h2>
+<p>La capitale a son grand défilé et des autels géants, plus spectaculaires et plus récents. Pour une veillée traditionnelle, allez à San Andrés Mixquic, un village au sud-est de la ville. On y va pour le 2 novembre, quand les familles décorent les tombes.</p>
+<aside class="note"><h3>Réservez tôt</h3><p>Les hôtels du centre d’Oaxaca se remplissent des mois à l’avance. S’il n’y a plus rien, dormez à Mexico et passez deux nuits à Oaxaca avant la fête : les marchés sont déjà en fleurs.</p></aside>
+${HOT('oaxaca')}`,
+ so:[['Mexico Travel and Leisure','https://www.mexicotravelandleisure.com/blog/day-of-the-dead-oaxaca/'],['Travel Mexico Solo','https://travelmexicosolo.com/day-of-the-dead-oaxaca'],['Let’s Travel to Mexico','https://letstraveltomexico.com/oaxaca-day-of-the-dead-mexico-dia-de-muertos/'],['CNN, via KEYT','https://keyt.com/?p=1355674']]},
+'budget-voyage-mexique':{r:'Sur place',p:'2026-12-29',
+ e:['Environ 50 € par jour en voyageant simplement','Environ 105 € par jour et par personne avec un hôtel trois étoiles','La côte caraïbe coûte nettement plus cher que l’intérieur du pays'],
+ t:'Quel budget pour un voyage au Mexique ?',s:'guadalajara',v:['oaxaca','merida','tulum'],
+ d:'Vol, hôtel, repas, bus, sites et taxes : les ordres de grandeur relevés en 2026, et où économiser.',
+ h:()=>`
+<p class="chapo">Le Mexique n’est plus un pays très bon marché, surtout au bord de la mer. Mais l’écart entre un voyage simple et un voyage confortable reste grand, et c’est le logement qui le creuse.</p>
+<h2>Par jour, sur place</h2>
+<div class="tbl"><table><thead><tr><th>Style</th><th>Par personne</th><th>Ce que cela comprend</th></tr></thead><tbody>
+<tr><th>Simple</th><td>Autour de 50 €</td><td>Auberge ou petit hôtel, repas de marché, bus</td></tr>
+<tr><th>Confortable</th><td>Autour de 105 €</td><td>Hôtel trois étoiles, restaurants, visites</td></tr>
+<tr><th>Haut de gamme</th><td>À partir de 440 €</td><td>Hôtels de luxe et excursions privées</td></tr>
+</tbody></table></div>
+<p>Le premier chiffre vient de voyageurs au long cours, qui voyagent lentement. Pour deux semaines de vacances avec plusieurs étapes, comptez plutôt entre les deux.</p>
+<h2>Le vol</h2>
+<p>Depuis Paris, un aller-retour coûte le plus souvent entre 700 et 1 050 €, vers Mexico comme vers Cancún. Les prix montent à Noël, en février et l’été.</p>
+<h2>Les dépenses que l’on oublie</h2>
+<ul><li><strong>La Visitax</strong> : 293 pesos par personne en 2026 dans l’État de Cancún, Playa et Tulum. Elle se paie en ligne, sur le site officiel.</li><li><strong>Les ruines</strong> : près de 700 pesos à Chichén Itzá et un peu moins de 600 à Uxmal en 2026.</li><li><strong>Le ferry d’Isla Mujeres</strong> : près de 800 pesos l’aller-retour avec Ultramar depuis la hausse de fin 2026.</li><li><strong>La voiture</strong> : de 40 à 90 € par jour, essence comprise. Vérifiez <a href="#/article/louer-une-voiture-au-mexique">l’assurance aux tiers</a>.</li><li><strong>Le pourboire</strong> : 10 à 15 % au restaurant.</li></ul>
+<h2>Où économiser</h2>
+<ul><li>Dormez en ville plutôt que sur la plage, surtout à Cancún et à Tulum.</li><li>Déjeunez au marché ou d’une « comida corrida », le menu du midi.</li><li>Prenez le bus : un Cancún–Mérida commence vers 475 pesos.</li><li>Partez fin novembre ou en début décembre, avant les prix de Noël.</li><li>Choisissez Oaxaca, Mérida ou Guadalajara plutôt que la côte caraïbe.</li></ul>
+${RESA('merida')}
+<aside class="note"><h3>Payez en pesos</h3><p>Quand un terminal propose de payer en euros, refusez. Le taux de la machine est presque toujours moins bon que celui de votre banque.</p></aside>`,
+ so:[['Tourdumondiste, enquête de mars 2026','https://www.tourdumondiste.com/budget-voyage-mexique'],['Combien-coute.net','https://www.combien-coute.net/cout-de-la-vie/mexique/los-cabos/'],['Tourlane','https://www.tourlane.fr/amerique-du-nord/mexique/budget-voyage'],['Où et quand','https://www.ou-et-quand.net/budget/mexique/'],['Por Esto, tarifs des ferries','https://www.poresto.com/quintana-roo/2026/11/26/cuanto-cuesta-viajar-ferry-quintana-roo-son-tarifas-ultramar-xcaret.html'],['Gecko Routes','https://www.geckoroutes.com/fr/mexique/cancun-a-merida/']]},
+'se-deplacer-au-mexique':{r:'Sur place',p:'2026-12-29',
+ e:['Le bus de première classe pour tout ce qui prend moins de sept heures','L’avion pour changer de côte','Achetez vos billets la veille, plus tôt pendant les vacances mexicaines'],
+ t:'Bus, avion, ferry : se déplacer au Mexique',s:'wabi',v:['mexico','playa','puerto'],
+ d:'Les temps de trajet réels entre les villes du site, et le bon moyen de transport pour chacun.',
+ h:()=>`
+<p class="chapo">Le Mexique fait plus de trois fois la France, et c’est sur les distances que l’on se trompe le plus souvent. La méthode est simple : le bus à l’intérieur d’une région, l’avion entre deux régions.</p>
+<h2>Les temps de trajet</h2>
+<div class="tbl"><table><thead><tr><th>Trajet</th><th>Moyen</th><th>Durée</th></tr></thead><tbody>
+<tr><th>Cancún – Playa del Carmen</th><td>Bus</td><td>Environ 1 h 10</td></tr>
+<tr><th>Playa del Carmen – Tulum</th><td>Bus ou minibus</td><td>Environ 1 h 10</td></tr>
+<tr><th>Cancún – Mérida</th><td>Bus</td><td>Environ 4 h 15</td></tr>
+<tr><th>Mérida – Tulum</th><td>Bus</td><td>Environ 4 h 20</td></tr>
+<tr><th>Mexico – Oaxaca</th><td>Bus</td><td>Environ 7 h</td></tr>
+<tr><th>Oaxaca – Puerto Escondido</th><td>Bus</td><td>Environ 3 h</td></tr>
+<tr><th>Mexico – Veracruz</th><td>Bus</td><td>De 5 h à 6 h</td></tr>
+<tr><th>Guadalajara – Puerto Vallarta</th><td>Bus ou voiture</td><td>De 2 h 30 à 4 h</td></tr>
+<tr><th>Puerto Escondido – Mexico</th><td>Avion</td><td>Environ 1 h 25</td></tr>
+<tr><th>Mexico – Mérida</th><td>Avion</td><td>Environ 2 h</td></tr>
+<tr><th>Mexico – Monterrey</th><td>Avion</td><td>Environ 1 h 30</td></tr>
+</tbody></table></div>
+<h2>Le bus</h2>
+<p>Les bus de première classe ont des sièges inclinables, la climatisation et des toilettes. ADO couvre le Sud, le golfe et le Yucatán. On achète en ligne ou au guichet, et on choisit sa place. Prenez un pull : la climatisation est forte.</p>
+<p>Mexico a plusieurs gares routières. Pour Oaxaca et Veracruz, c’est TAPO, à l’est. Vérifiez toujours le nom de la gare sur le billet.</p>
+<h2>Le minibus collectif</h2>
+<p>Entre Playa del Carmen et Tulum, des minibus blancs passent toute la journée. On les arrête d’un signe, on paie en espèces en descendant. C’est le plus simple pour les cénotes et Akumal.</p>
+<h2>Les ferries</h2>
+<ul><li><strong>Isla Mujeres</strong> : 15 à 20 minutes depuis Puerto Juárez, avec un départ environ toutes les demi-heures.</li><li><strong>Cozumel</strong> : 35 à 45 minutes depuis le centre de Playa del Carmen, à peu près toutes les heures.</li></ul>
+<h2>L’avion</h2>
+<p>Presque tout passe par Mexico. La ville a deux aéroports : MEX, près du centre, et NLU, bien plus loin. Regardez le code avant d’acheter une correspondance.</p>
+<h2>La voiture</h2>
+<p>Elle est utile à La Paz et autour de Mérida, inutile dans les grandes villes. Nos conseils sont dans <a href="#/article/louer-une-voiture-au-mexique">l’article sur la location</a>.</p>
+<aside class="note"><h3>L’heure change en route</h3><p>Cancún, Playa et Tulum ont une heure d’avance sur Mérida et Mexico. Un bus parti de Tulum à 9 h arrive donc « plus tôt » que prévu.</p></aside>`,
+ so:[['Busbud','https://www.busbud.com/en/bus-company/ado'],['Rome2Rio','https://www.rome2rio.com/s/M%C3%A9xico-Terminal-TAPO/Oaxaca-Station'],['Gecko Routes','https://www.geckoroutes.com/fr/mexique/mexico-city-a-puerto-escondido/'],['TV Azteca Jalisco','https://www.aztecajalisco.com/local/cuanto-cuesta-viajar-a-puerto-vallarta-por-la-autopista-en-2026/'],['Ferryhopper','https://www.ferryhopper.com/fr/ferries/mexico/isla-mujeres']]},
+'sargasses-au-mexique':{r:'Quand partir',p:'2026-12-29',
+ e:['La saison va d’avril à septembre environ, avec un pic de mai à août','Playa Norte et la côte ouest de Cozumel sont les plus épargnées','Le Pacifique n’est pas concerné'],
+ t:'Sargasses au Mexique : quelles plages choisir ?',s:'cancun',v:['cancun','playa','puerto'],
+ d:'Quand les algues arrivent, quelles plages sont protégées et comment ne pas gâcher son séjour.',
+ h:()=>`
+<p class="chapo">Les sargasses sont des algues brunes qui dérivent dans l’Atlantique et s’échouent sur la côte caraïbe. En pourrissant, elles sentent mauvais et colorent l’eau. Elles ne viennent pas tous les jours, ni sur toutes les plages.</p>
+<h2>La saison</h2>
+<p>D’avril à septembre environ, avec un maximum entre mai et août. De novembre à mars, les plages sont en général propres. Ce sont aussi les mois les plus secs et les plus chers.</p>
+${CAL('cancun')}
+<h2>Les plages les plus sûres</h2>
+<div class="tbl"><table><thead><tr><th>Lieu</th><th>Risque</th><th>Pourquoi</th></tr></thead><tbody>
+<tr><th>Playa Norte, Isla Mujeres</th><td>Faible</td><td>Elle est tournée vers le nord-ouest, à l’abri du courant</td></tr>
+<tr><th>Cozumel, côte ouest</th><td>Faible</td><td>L’île fait barrage</td></tr>
+<tr><th>Holbox</th><td>Faible</td><td>Au nord, face au golfe</td></tr>
+<tr><th>Cancún, nord de la zone hôtelière</th><td>Moyen</td><td>En partie protégé par Isla Mujeres</td></tr>
+<tr><th>Playa del Carmen</th><td>Fort</td><td>Côte ouverte vers l’est</td></tr>
+<tr><th>Tulum</th><td>Fort</td><td>Souvent la plus touchée</td></tr>
+</tbody></table></div>
+<h2>Que faire si elles sont là</h2>
+<ul><li>Allez nager dans un cénote : l’eau vient du sous-sol, il n’y a jamais d’algues.</li><li>Prenez le ferry pour Isla Mujeres ou Cozumel pour la journée.</li><li>Regardez les relevés du matin avant de choisir votre plage : cela change en une nuit.</li><li>Gardez la plage pour la fin et commencez par <a href="#/ville/merida">Mérida</a> et les ruines.</li></ul>
+<h2>Changer de côte</h2>
+<p>Si vous partez en juillet et voulez vous baigner tous les jours, regardez le Pacifique ou la mer de Cortés. Il y pleut davantage l’été, mais l’eau est sans algues à <a href="#/ville/puerto">Puerto Escondido</a> comme à <a href="#/ville/vallarta">Puerto Vallarta</a>.</p>
+${RESA('puerto')}
+<aside class="note"><h3>Avant de payer</h3><p>Méfiez-vous des photos d’hôtel : elles sont prises en hiver. Cherchez les avis publiés pendant le mois où vous partez.</p></aside>`,
+ so:[['Journey Mexico','https://journeymexico.com/blog/update-on-sargassum-seaweed-affecting-mexicos-beaches/'],['Bouger Voyager','https://www.bouger-voyager.com/sargasses-riviera-maya-comprendre-phenomene-prevoir-saison-adapter-sejour/'],['Mexico Travel and Leisure','https://www.mexicotravelandleisure.com/blog/sargassum-mexico-2026/'],['Riviera Maya News','https://www.rivieramayanews.mx/record-sargassum-season-blankets-mexicos-caribbean-coast/']]},
 'que-manger-au-mexique':{r:'Sur place',p:'2026-12-29',
  e:['Chaque région a son plat : on ne mange pas la même chose à Mérida et à Monterrey','La sauce se goûte avant de se verser','Un stand plein à l’heure du repas est le meilleur indice'],
  t:'Que manger au Mexique, ville par ville',s:'tacos',v:['mexico','oaxaca','guadalajara'],
@@ -224,10 +329,11 @@ ${CALTOUT()}
  som:[['s1','Le calendrier complet'],['s2','La saison des pluies'],['s3','Les ouragans'],['s4','Les semaines chargées']]}
 };
 const PREP=[
-['Faut-il un visa ?','Pour un séjour touristique de moins de 180 jours, les voyageurs français n’ont pas besoin de visa. Il faut un passeport valide. La durée exacte est accordée à l’arrivée : vérifiez ce qui est inscrit avant de quitter le comptoir.'],
+['Faut-il un visa ?','Pour un séjour touristique de moins de 180 jours, les voyageurs français n’ont pas besoin de visa. Il faut un passeport valide. La durée exacte est accordée à l’arrivée : vérifiez ce qui est inscrit avant de quitter le comptoir. Avec un enfant, emportez de quoi prouver votre lien de parenté : depuis novembre 2026, les hôtels peuvent le demander.'],
+['Y a-t-il des taxes à payer ?','L’État de Cancún, Playa del Carmen et Tulum demande une taxe aux visiteurs étrangers, la Visitax : 293 pesos par personne en 2026, à régler en ligne sur le site officiel. La taxe nationale de séjour est en général déjà comprise dans le billet d’avion.'],
 ['Est-ce que c’est sûr ?','Cela dépend de la région, et la situation change. Lisez les <a href="https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/mexique/" target="_blank" rel="noopener">conseils aux voyageurs du ministère des Affaires étrangères</a>, qui détaillent les zones déconseillées. Sur place, évitez de rouler de nuit entre les villes.'],
 ['Comment payer ?','En pesos. Si un terminal ou un distributeur propose de convertir en euros, refusez : le taux est presque toujours moins bon. Gardez des espèces pour les marchés, les minibus et les petits restaurants.'],
-['Comment circuler entre les villes ?','L’avion pour les grandes distances, le bus pour le reste. Les compagnies de première classe sont confortables et desservent très bien le Sud et le Yucatán. La voiture devient utile en Basse-Californie et autour de Mérida.'],
+['Comment circuler entre les villes ?','L’avion pour les grandes distances, le bus pour le reste. Les compagnies de première classe sont confortables et desservent très bien le Sud et le Yucatán. La voiture devient utile en Basse-Californie et autour de Mérida. Les durées sont dans <a href="#/article/se-deplacer-au-mexique">l’article sur les transports</a>.'],
 ['Peut-on boire l’eau du robinet ?','Non. Buvez de l’eau en bouteille ou filtrée ; beaucoup de logements mettent une bonbonne à disposition. Dans les restaurants, les glaçons proviennent en général d’eau purifiée.'],
 ['Comment avoir internet ?','Une eSIM achetée avant le départ évite de chercher une boutique à l’arrivée, si votre téléphone est compatible. Sinon, les cartes prépayées locales se trouvent partout.']
 ];

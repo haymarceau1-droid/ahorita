@@ -3,7 +3,7 @@ const NIV=['À éviter','Possible','Idéal'],cap=s=>s[0].toUpperCase()+s.slice(1
 const ext='target="_blank" rel="sponsored nofollow noopener"';
 const bons=k=>{const m=[...V[k].m].map(Number),o=[],at=j=>m[(j+12)%12]===2;for(let s=0;s<12;s++)if(at(s)&&!at(s-1)){let e=s;while(at(e+1)&&e<s+11)e++;o.push(e===s?MOIS[s]:e===s+1?`${MOIS[s]} et ${MOIS[e%12]}`:`${MOIS[s]} à ${MOIS[e%12]}`)}return o.join(', ')};
 /* Adresses. Dans les gabarits on écrit #/ville/x ou #/article/x ; L() met la vraie adresse. */
-const CHEMIN=r=>{const[t,i]=r.split('/');return r===''?'./':t==='ville'?`villes/${i}/`:t==='article'?`articles/${i}/`:t==='articles'||t==='credits'?t+'/':'./#'+t};
+const CHEMIN=r=>{const[t,i]=r.split('/');return r===''?'./':t==='ville'?`villes/${i}/`:t==='article'?`articles/${i}/`:t==='voyage'?`voyages/${i}/`:['articles','credits','voyages','carnet','a-propos'].includes(t)?t+'/':'./#'+t};
 const L=h=>h.replace(/href="#\/([^"]*)"/g,(_,r)=>`href="${SEUL?'#/'+r:CHEMIN(r)}" data-r="${r}"`);
 /* Photos : vraie balise <img> avec src. grand = photo plein écran. Si un fichier échoue, on tente l’autre taille. */
 const FOC={lapaz:'70% 50%',tulum:'80% 40%',vallarta:'66% 40%',mexico:'50% 60%',merida:'38% 50%',cancun:'58% 40%',puerto:'62% 60%',oaxaca:'8% 40%',monterrey:'66% 60%',veracruz:'52% 50%',playa:'42% 40%',wabi:'50% 50%',ruines:'50% 50%',baleine:'45% 40%',tacos:'45% 55%',route:'35% 50%',mole:'60% 50%',cochinita:'60% 30%',poisson:'40% 50%',ceviche:'45% 45%',lechero:'45% 50%'};
@@ -32,7 +32,7 @@ const ids=Object.keys(A),RUB=['Itinéraires','Où aller','Quand partir','Sur pla
 const duree=id=>Math.max(2,Math.round(A[id].h().replace(/<(aside class="resa"|table class="grille")[\s\S]*?<\/(aside|table)>/g,'').replace(/<[^>]+>/g,' ').split(/\s+/).length/200))+' min';
 const dateFr=d=>{const[a,m,j]=d.split('-');return`${+j} ${MOIS[m-1]} ${a}`};
 const carteA=(id,z,h='h3')=>`<a class="ar" href="#/article/${id}" data-rub="${A[id].r}" style="${co(A[id].r)}"><div class="cad" style="--b:${P[A[id].s].c}">${IMG(A[id].s,z)}</div><div><p class="meta"><span>${A[id].r}</span></p><${h}>${A[id].t}</${h}><p>${A[id].d}</p></div></a>`;
-const pArts=()=>ids.slice(0,5).map((id,i)=>carteA(id,i?'(max-width:999px) 230px, 34vw':'(max-width:999px) 110vw, 58vw')).join('');
+const pArts=()=>ids.slice(0,5).map((id,i)=>carteA(id,i?'(max-width:999px) 230px, 24vw':'(max-width:999px) 110vw, 62vw')).join('');
 const pBlog=()=>`<div class="blog"><header><h1 tabindex="-1">Articles</h1><div class="rub" role="group" aria-label="Rubriques"><button type="button" aria-pressed="true" data-b="">Tout</button>${RUB.map(r=>`<button type="button" aria-pressed="false" data-b="${r}" style="${co(r)}">${r}</button>`).join('')}</div></header>
  <div class="liste">${ids.map((id,i)=>carteA(id,i?'(max-width:999px) 110vw, 48vw':'(max-width:999px) 130vw, 62vw','h2')).join('')}</div></div>`;
 const FIG=k=>`<figure class="dedansfig">${IMG(k,'(max-width:999px) 130vw, 700px')}<figcaption>${P[k].l}. Photo ${P[k].a}, <a href="#/credits">${P[k].li}</a></figcaption></figure>`;
@@ -47,20 +47,28 @@ const COTE=()=>`<figure class="cote"><div><b>Cancún</b><i></i><span>68 km</span
 /* un lieu : nom, adresse (vers la carte), description, lien */
 const pin='<svg class="pin" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.500S3 10 3 6.300a5 5 0 0 1 10 0C13 10 8 14.500 8 14.500Z"/><circle cx="8" cy="6.300" r="1.700"/></svg>';
 const PLAN=(q,t)=>`<a class="plan" href="${LIENS.carte(q)}" target="_blank" rel="noopener">${pin}<span>${t}</span></a>`;
-const HOT=k=>`<div class="lieux">${D[k].d.map(([n,o,t,f])=>`<div class="lieu"><h3>${n}</h3>${PLAN(n+', '+V[k].n,o)}<p>${t}</p><a class="res" href="${LIENS.fiche(n,f,V[k].n)}" ${ext}>${LOGO('booking')}Voir sur Booking${flc}</a></div>`).join('')}</div>`;
-const TAB=k=>`<div class="lieux">${D[k].m.map(([n,o,t,b])=>`<div class="lieu"><h3>${n}</h3>${PLAN(n+', '+o.split(',')[0]+', '+V[k].n,o)}<p>${t}</p>${b?`<p class="dist">${b}</p>`:''}</div>`).join('')}</div>`;
+/* Tous les lieux du site, avec un identifiant stable tiré du nom. Sert au carnet et à la recherche. */
+const cle=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const LIEUX={};ORDRE.forEach(k=>{const n=V[k].n,m=(id,o)=>LIEUX[k+'~'+cle(id)]={k,...o};
+ V[k].f.forEach(([a,t],i)=>m(a,{g:'voir',n:a,t,q:D[k].g[i],o:'Voir sur la carte'}));
+ D[k].d.forEach(([a,o,t,f])=>m(a,{g:'dormir',n:a,t,q:a+', '+n,o,u:LIENS.fiche(a,f,n)}));
+ D[k].m.forEach(([a,o,t])=>m(a,{g:'manger',n:a,t,q:a+', '+o.split(',')[0]+', '+n,o}))});
+const GAR=(k,n)=>`<button type="button" class="gar" data-g="${k}~${cle(n)}" aria-pressed="false" aria-label="Garder ${n.replace(/"/g,'')} dans mon carnet"><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M3 1.500h10v15l-5-4-5 4z"/></svg></button>`;
+const HOT=k=>`<div class="lieux">${D[k].d.map(([n,o,t,f])=>`<div class="lieu">${GAR(k,n)}<h3>${n}</h3>${PLAN(n+', '+V[k].n,o)}<p>${t}</p><a class="res" href="${LIENS.fiche(n,f,V[k].n)}" ${ext}>${LOGO('booking')}Voir sur Booking${flc}</a></div>`).join('')}</div>`;
+const TAB=k=>`<div class="lieux">${D[k].m.map(([n,o,t,b])=>`<div class="lieu">${GAR(k,n)}<h3>${n}</h3>${PLAN(n+', '+o.split(',')[0]+', '+V[k].n,o)}<p>${t}</p>${b?`<p class="dist">${b}</p>`:''}</div>`).join('')}</div>`;
 const pTable=()=>TABLE.map(([p,n,k])=>`<a class="tu" href="#/ville/${k}" data-vers="manger" style="${co(V[k].r)}"><div class="cad" style="--b:${P[p].c}">${IMG(p,'(max-width:999px) 60vw, 22vw')}</div><b>${n}</b><span>${V[k].n}</span></a>`).join('');
 const autres=L=>`<div class="autres" style="--q:${Math.max(2,L.length)}">${L.map(k=>tuile(k,-1,'(max-width:999px) 90vw, 45vw')).join('')}</div>`;
-function pVille(k){const v=V[k],i=TOUR.indexOf(k),sv=[1,2,3].map(n=>TOUR[(i+n)%12]),ar=ids.filter(a=>A[a].v.includes(k)),L=LIG(v.n);
+function pVille(k){const v=V[k],i=TOUR.indexOf(k),sv=[1,2,3].map(n=>TOUR[(i+n)%12]),ar=ids.filter(a=>A[a].v.includes(k)),vo=Object.keys(T).filter(x=>T[x].et.some(e=>e[0]===k)).slice(0,3),L=LIG(v.n);
  return`<article class="ville" data-co style="${co(v.r)}"><header class="ouv" style="--b:${P[k].c}"><figure class="grande">${IMG(k,'(max-width:999px) 200vw, 100vw',1)}</figure><div class="ti"><h1 tabindex="-1" style="--n:${v.n.length};--l:${Math.max(...L.map(x=>x.length))}">${L.join(' <br>')}</h1><p>${v.t}</p></div></header>
  <div class="feuille"><div class="dedans"><dl class="faits"><div><dt>Durée</dt><dd>${v.j}</dd></div><div><dt>Quand</dt><dd>${cap(bons(k))}</dd></div><div><dt>Aéroport</dt><dd>${v.a}</dd></div></dl>
  <nav class="sauts" aria-label="Dans ce guide"><a href="#/ville/${k}#voir" data-s="voir">À faire</a><a href="#/ville/${k}#dormir" data-s="dormir">Dormir</a><a href="#/ville/${k}#manger" data-s="manger">Manger</a><a href="#/ville/${k}#mois" data-s="mois">Quand partir</a></nav>
  <div class="pres"><p class="chapo">${v.i}</p><div class="loc"><img src="${CARTE}" width="1040" height="690" alt="Position de ${v.n} sur la carte"><i style="${lieu(k)}"></i></div></div>
- <section class="faire" id="voir"><h2>À faire</h2><div>${v.f.map(([a,b],i)=>`<div><h3>${a}</h3><div><p>${b}</p>${PLAN(D[k].g[i],'Voir sur la carte')}</div></div>`).join('')}</div></section>
+ <section class="faire" id="voir"><h2>À faire</h2><div>${v.f.map(([a,b],i)=>`<div><h3>${a}</h3><div><p>${b}</p>${PLAN(D[k].g[i],'Voir sur la carte')}</div>${GAR(k,a)}</div>`).join('')}</div></section>
  <section id="dormir"><h2>Où dormir</h2>${HOT(k)}<p class="petit">Liens affiliés. Choix faits sur l’emplacement et les avis en ligne, sans séjour sur place de notre part.</p></section>
  <section id="manger"><h2>Où manger</h2><div class="plat${D[k].p?'':' sans'}">${D[k].p?`<figure><div class="cad" style="--b:${P[D[k].p].c}">${IMG(D[k].p,'(max-width:999px) 100vw, 45vw')}</div></figure>`:''}<div><h3>${D[k].q[0]}</h3><p>${D[k].q[1]}</p></div></div>${TAB(k)}</section>
  <section id="mois"><h2>Mois par mois</h2>${CAL(k)}<p class="savoir">${v.k}</p></section>
  ${RESA(k)}
+ ${vo.length?`<section><h2>${vo.length>1?'Voyages':'Le voyage'} qui ${vo.length>1?'passent':'passe'} par ici</h2><div class="circuits">${vo.map(x=>carteV(x)).join('')}</div></section>`:''}
  ${ar.length?`<section class="faire"><h2>À lire aussi</h2><div>${ar.map(a=>`<a href="#/article/${a}"><h3>${A[a].t}</h3><p>${A[a].d}</p></a>`).join('')}</div></section>`:''}
  <section class="suite"><h2>Ensuite</h2>${autres(sv)}</section><p class="credit">Photo : ${P[k].l}, ${P[k].a}, <a href="#/credits">${P[k].li}</a></p></div></div>
  <nav class="barre" aria-label="Réserver">${offres(v.n).map(([u,a])=>`<a href="${u}" ${ext}>${a}</a>`).join('')}</nav></article>`}
@@ -69,11 +77,55 @@ function pArt(id){const a=A[id],som=[];let n=0;const txt=a.h().replace(/<h2(?: i
  const sv=[...ids.filter(x=>x!==id&&A[x].r===a.r),...[1,2,3,4,5].map(k=>ids[(i+k)%ids.length])].filter((x,j,t)=>x!==id&&t.indexOf(x)===j).slice(0,3),lis=som.map(([i,t])=>`<li><a href="#/article/${id}#${i}" data-s="${i}">${t}</a></li>`).join('');
  return`<article class="lire" data-co style="${co(a.r)}"><header><p class="fil"><a href="#/articles">Articles</a><a href="#/articles" data-b="${a.r}">${a.r}</a></p><h1 tabindex="-1">${a.t}</h1><p>${a.d}</p><p class="sig"><time datetime="${a.p}">${dateFr(a.p)}</time><span>${duree(id)} de lecture</span><button type="button" class="part">Partager</button></p></header>
  <figure class="grande">${IMG(a.s,'(max-width:999px) 130vw, 100vw',1)}<figcaption>${P[a.s].l}. Photo ${P[a.s].a}, <a href="#/credits">${P[a.s].li}</a></figcaption></figure>
- <div class="deux"><nav class="som" aria-label="Sommaire"><ol>${lis}</ol></nav><div class="corps"><section class="ess"><h3>L’essentiel</h3><ul>${a.e.map(x=>`<li>${x}</li>`).join('')}</ul></section><details class="somm"><summary><h3>Dans cet article</h3></summary><ol>${lis}</ol></details>${txt}
+ <div class="deux"><nav class="som" aria-label="Sommaire"><ol>${lis}</ol></nav><div class="corps"><section class="ess"><h3>L’essentiel</h3><ul>${a.e.map(x=>`<li>${x}</li>`).join('')}</ul></section><details class="somm"><summary><h3>Dans cet article</h3></summary><ol>${lis}</ol></details>${txt}${a.so?`<section class="src"><h3>Sources</h3><p>${a.so.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(', ')}. Consultées en décembre 2026 : les prix et les horaires changent, vérifiez avant de partir.</p></section>`:''}
  <aside class="villes"><h3>${a.v.length>1?'Les guides des villes citées':'Le guide de la ville'}</h3>${a.v.map(k=>`<a href="#/ville/${k}"><div class="cad" style="--b:${P[k].c}">${IMG(k,'160px')}</div><b>${V[k].n}</b><span>${V[k].t}</span></a>`).join('')}</aside></div></div>
  <section class="suite"><h2>À lire ensuite</h2><div class="autres" style="--q:3">${sv.map(x=>carteA(x,'(max-width:999px) 90vw, 32vw')).join('')}</div><a class="tous" href="#/articles">Tous les articles</a></section></article>`}
 const pCred=()=>`<article class="lire cred"><header><h1 tabindex="-1">Crédits photo</h1><p>Les photos viennent de Wikimedia Commons. Elles ont été recadrées et leurs couleurs retravaillées ; le volcan de l’accueil a été détouré et placé sur un ciel recomposé. Les versions modifiées des photos « BY-SA » restent sous la même licence.</p><p>Les logos Booking.com et GetYourGuide appartiennent à leurs propriétaires. Ils indiquent vers quel site mène un lien.</p></header><ul>${Object.values(P).map(p=>{const[,t,v]=p.li.match(/CC (BY(?:-SA)?) ([\d.]+)/);return`<li><b>${p.l}</b><span>${p.a}</span><span><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p.f.replace(/ /g,'_'))}" target="_blank" rel="noopener">Original</a> <a href="https://creativecommons.org/licenses/${t.toLowerCase()}/${v}/deed.fr" target="_blank" rel="noopener">${p.li}</a></span></li>`}).join('')}</ul></article>`;
 
+
+/* ---------- Voyages ---------- */
+const tours=Object.keys(T),MOY={bus:'Bus',avion:'Avion',voiture:'Voiture'};
+/* note d'un voyage pour un mois : celle de son étape la moins favorable */
+const noteV=(x,m)=>Math.min(...T[x].et.map(e=>+V[e[0]].m[m]));
+const moisV=x=>{const M=[...Array(12)].map((_,m)=>noteV(x,m)),o=[];for(let s=0;s<12;s++)if(M[s]===2&&M[(s+11)%12]!==2){let e=s;while(M[(e+1)%12]===2&&e<s+11)e++;o.push(e===s?MOIS[s]:e===s+1?`${MOIS[s]} et ${MOIS[e%12]}`:`${MOIS[s]} à ${MOIS[e%12]}`)}return o.join(', ')};
+const pt=k=>[OU[k][0]+20,OU[k][1]+20];
+/* cadrage de la carte autour des étapes : [x, y, largeur, hauteur], de proportions r */
+const CADRE=(L,r,min=230)=>{const P=L.map(pt),X=P.map(p=>p[0]),Y=P.map(p=>p[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y);let w=Math.max(min,(x1-x0)*1.25+120,((y1-y0)*1.3+110)*r),h=w/r;return[(x0+x1)/2-w/2+w*.07,(y0+y1)/2-h/2,w,h].map(n=>+n.toFixed(1))};
+const LIGNES=L=>L.slice(1).map((b,i)=>{const[x,y]=pt(L[i]),[u,v]=pt(b),d=Math.hypot(u-x,v-y);return`<path pathLength="1" style="--i:${i}" d="M${x} ${y}Q${((x+u)/2).toFixed(1)} ${((y+v)/2-d*.22).toFixed(1)} ${u} ${v}"/>`}).join('');
+const TRACE=(L,r,zoom)=>{const[x,y,w,h]=CADRE(L,r,zoom?230:470);return`<svg viewBox="${x} ${y} ${w} ${h}" aria-hidden="true"><image href="${zoom?CARTEG:CARTE}" width="1040" height="690"/><g>${LIGNES(L)}</g></svg>${L.map((k,i)=>{const[a,b]=pt(k);return`<i class="et${zoom?'':' nu'}" style="left:${((a-x)/w*100).toFixed(2)}%;top:${((b-y)/h*100).toFixed(2)}%;--i:${i}"${zoom?` data-e="${i}"`:''}>${zoom?`<b>${i+1}</b><span>${V[k].n}</span>`:''}</i>`}).join('')}`};
+const villesV=x=>T[x].et.map(e=>e[0]);
+const carteV=(x,h='h3')=>`<a class="ci" href="#/voyage/${x}" data-v="${x}" style="${co(T[x].c)}"><div class="trace">${TRACE(villesV(x),1.5)}</div><${h}>${T[x].t}</${h}><p>${villesV(x).map(k=>V[k].n).join(', ')}</p></a>`;
+const pVoy=()=>['mexico-oaxaca-puerto-14-jours','yucatan-10-jours','caraibes-7-jours','grand-tour-21-jours'].map(x=>carteV(x)).join('');
+const opt=(L,v)=>L.map(([a,b])=>`<option value="${a}"${a===v?' selected':''}>${b}</option>`).join('');
+const pVoyages=()=>`<div class="blog compo"><header><h1 tabindex="-1">Voyages</h1></header>
+ <form id="phrase"><p>Je pars <label><span class="vh">Durée</span><select id="p-j">${opt([['','le temps qu’il faut'],['7','une semaine'],['10','dix jours'],['14','deux semaines'],['21','trois semaines']],'')}</select></label> <label><span class="vh">Mois</span><select id="p-m">${opt([['','n’importe quand'],...MOIS.map((m,i)=>[String(i),'en '+m])],'')}</select></label> pour <label><span class="vh">Envie</span><select id="p-e">${opt([['','un peu de tout'],['Plage','la plage'],['Culture','les villes et les musées'],['Montagne','la montagne']],'')}</select></label>.</p></form>
+ <p id="p-dit" aria-live="polite">${tours.length} voyages étape par étape, avec les trajets et les hôtels.</p>
+ <div class="choixv"><div class="trace grand" id="p-carte" style="${co(T[tours[0]].c)}">${TRACE(villesV(tours[0]),1.24,1)}</div>
+ <div class="listev">${tours.map(x=>`<a class="lv" href="#/voyage/${x}" data-v="${x}" style="${co(T[x].c)}"><h2>${T[x].t}</h2><p>${T[x].d}</p><p class="quand">${cap(moisV(x))}</p></a>`).join('')}</div></div></div>`;
+const EUR=n=>String(Math.round(n/50)*50).replace(/(\d)(\d{3})$/,'$1 $2');
+function pVoyage(x){const t=T[x],L=villesV(x),sv=tours.filter(y=>y!==x).sort((a,b)=>(T[b].c===t.c)-(T[a].c===t.c)).slice(0,3),prox=a=>A[a].v.filter(k=>L.includes(k)).length/A[a].v.length,ar=ids.filter(a=>prox(a)>0).sort((a,b)=>prox(b)-prox(a)).slice(0,3);let jour=1;
+ return`<article class="lire voy" data-co style="${co(t.c)}"><header><p class="fil"><a href="#/voyages">Voyages</a></p><h1 tabindex="-1">${t.t}</h1><p>${t.d}</p></header>
+ <div class="dedans"><dl class="faits"><div><dt>Quand</dt><dd>${cap(moisV(x))}</dd></div><div><dt>Étapes</dt><dd>${L.length>1?`${L.length} villes, ${t.j-1} nuits`:`Une ville, ${t.j-1} nuits`}</dd></div><div><dt>Budget sur place</dt><dd>De ${EUR(t.j*50)} à ${EUR(t.j*104)} € <a href="#/article/budget-voyage-mexique">par personne</a></dd></div></dl>
+ <p class="chapo">${t.i}</p>
+ <div class="route"><div class="trace grand">${TRACE(L,1.24,1)}</div><ol>
+ <li class="bord"><p>${t.r[0]}</p></li>
+ ${t.et.map(([k,n,tx,tr],i)=>{const a=jour,b=jour+=n;const h=D[k].d[0];return`<li class="etape" data-e="${i}"><p class="jours">Jours ${a} à ${b}, ${n} nuit${n>1?'s':''}</p><h2>${V[k].n}</h2><p>${tx}</p><p class="acts"><a href="#/ville/${k}">Le guide</a><a href="#/ville/${k}" data-vers="dormir">${D[k].d.length} hôtels</a><a href="#/ville/${k}" data-vers="manger">Où manger</a></p>
+ <a class="nuit" href="${LIENS.fiche(h[0],h[3],V[k].n)}" ${ext}>${LOGO('booking')}<span><b>${h[0]}</b>${h[1]}</span>${flc}</a></li>${tr?`<li class="trajet"><p><b>${MOY[tr[0]]}, ${tr[1]}</b>${tr[2]?` ${tr[2]}`:''}</p></li>`:''}`}).join('')}
+ <li class="bord"><p>${t.r[1]}</p></li></ol></div>
+ <section class="note"><h3>À savoir</h3>${t.b.map(b=>`<p>${b}</p>`).join('')}</section>
+ <section><h2>Mois par mois</h2><ol class="cal">${MOIS.map((m,i)=>`<li class="n${noteV(x,i)}" style="--i:${i}"><span>${MC[i]}</span><em>${NIV[noteV(x,i)]}</em></li>`).join('')}</ol><p class="savoir">La note retient l’étape la moins favorable du parcours.</p></section>
+ ${ar.length?`<section class="faire"><h2>À lire avant</h2><div>${ar.map(a=>`<a href="#/article/${a}"><h3>${A[a].t}</h3><p>${A[a].d}</p></a>`).join('')}</div></section>`:''}
+ <section class="suite"><h2>Autres voyages</h2><div class="circuits">${sv.map(y=>carteV(y)).join('')}</div></section></div></article>`}
+
+/* ---------- Carnet et à propos ---------- */
+const GROU={voir:'À voir',dormir:'Dormir',manger:'Manger'};
+const pListe=L=>{const par={};L.forEach(id=>{const l=LIEUX[id];if(l)(par[l.k]??=[]).push(id)});return ORDRE.filter(k=>par[k]).map(k=>`<section style="${co(V[k].r)}"><h2><a href="#/ville/${k}">${V[k].n}</a></h2>${Object.keys(GROU).map(g=>{const S=par[k].filter(id=>LIEUX[id].g===g);return S.length?`<h3>${GROU[g]}</h3><ul>${S.map(id=>{const l=LIEUX[id];return`<li><div><b>${l.n}</b>${PLAN(l.q,l.o)}${l.u?`<a class="plan" href="${l.u}" ${ext}><span>Booking.com</span></a>`:''}</div><button type="button" class="gar" data-g="${id}" aria-pressed="true" aria-label="Retirer ${l.n} du carnet"><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M3 1.500h10v15l-5-4-5 4z"/></svg></button></li>`}).join('')}</ul>`:''}).join('')}</section>`).join('')};
+const pCarnet=()=>`<div class="blog carnet"><header><h1 tabindex="-1">Mon carnet</h1></header><p class="dit">Vos hôtels, restaurants et visites, rangés par ville. Le carnet reste sur cet appareil.</p><div id="c-act" hidden><button type="button" class="bt2" id="c-lien">Copier le lien du carnet</button><button type="button" class="bt2" id="c-imp">Imprimer</button></div><div id="c-liste"></div><div id="c-vide"><p>Il est vide pour l’instant. Dans un guide, touchez le signet à côté d’une adresse pour la retrouver ici.</p><a class="tous" href="#/villes">Choisir une ville</a></div></div>`;
+const pPropos=()=>`<article class="lire prop"><header><h1 tabindex="-1">À propos</h1><p>Ce que ce guide contient, d’où viennent les informations et comment il est financé.</p></header><div class="deux seul"><div class="corps">
+<h2>Le guide</h2><p>Ahorita Mexique parle d’un seul pays. Le site couvre douze villes, avec pour chacune les visites, les hôtels, les restaurants et les bons mois.</p><p>« Ahorita » veut dire « tout de suite » en espagnol du Mexique. En pratique, cela peut aussi vouloir dire dans cinq minutes, ou ce soir.</p>
+<h2>Les adresses</h2><p>Les hôtels et les restaurants sont choisis à partir de sources publiques : emplacement, avis en ligne, Guide Michelin, presse. Nous n’avons pas séjourné dans ces hôtels. Aucun établissement ne paie pour apparaître.</p><p>Les prix et les horaires changent souvent. Les articles qui donnent beaucoup de chiffres citent leurs sources en bas de page.</p>
+<h2>Les liens affiliés</h2><p>Les liens vers les sites de réservation sont prévus pour rapporter une commission au site. Le prix ne change pas pour vous. Les liens vers la carte et vers les sources ne rapportent rien.</p>
+<h2>Vos données</h2><p>Le site ne demande ni compte ni adresse e-mail. Le carnet est enregistré dans votre navigateur et nulle part ailleurs : si vous effacez vos données de navigation, il disparaît.</p></div></div></article>`;
 
 /* ---------- Une adresse → un titre, une description, une page ---------- */
 const NOM='Ahorita Mexique';
@@ -81,7 +133,11 @@ function PAGE(r){const[t,id]=r.split('/');
  if(t==='ville'&&V[id])return{type:'ville',titre:`${V[id].n} : que faire, où dormir, où manger | ${NOM}`,desc:V[id].t+' À voir, meilleure période et conseils pratiques.',html:()=>pVille(id),photo:id};
  if(t==='article'&&A[id])return{type:'article',titre:`${A[id].t} | ${NOM}`,desc:A[id].d,html:()=>pArt(id),photo:A[id].s};
  if(t==='articles')return{type:'articles',titre:`Articles et itinéraires au Mexique | ${NOM}`,desc:'Itinéraires, comparatifs, saisons et conseils pratiques pour préparer un voyage au Mexique.',html:pBlog,photo:ids.length&&A[ids[0]].s};
+ if(t==='voyages')return{type:'articles',titre:`Voyages au Mexique : itinéraires de 7 à 21 jours | ${NOM}`,desc:'Dix itinéraires au Mexique, étape par étape : nuits, trajets, hôtels et meilleurs mois.',html:pVoyages,photo:'route'};
+ if(t==='voyage'&&T[id])return{type:'voyage',titre:`${T[id].t} : l’itinéraire étape par étape | ${NOM}`,desc:T[id].d,html:()=>pVoyage(id),photo:T[id].s};
+ if(t==='carnet')return{type:'carnet',titre:`Mon carnet | ${NOM}`,desc:'Les hôtels, restaurants et visites que vous avez gardés.',html:pCarnet};
+ if(t==='a-propos')return{type:'propos',titre:`À propos | ${NOM}`,desc:'Comment ce guide du Mexique est fait et financé.',html:pPropos};
  if(t==='credits')return{type:'credits',titre:`Crédits photo | ${NOM}`,desc:'Auteurs et licences des photos du site.',html:pCred};
  return null}
-const ROUTES=()=>['articles',...ids.map(i=>'article/'+i),...ORDRE.map(k=>'ville/'+k),'credits'];
-const FENTES={tables:pTable,points:pPoints,fiches:pFiches,arts:pArts,gal:pGal,faq:pFaq,wabi:()=>IMG('wabi','(max-width:999px) 110vw, 50vw')+`<figcaption>${P.wabi.l}</figcaption>`,fin:()=>IMG('veracruz','100vw')};
+const ROUTES=()=>['voyages',...tours.map(i=>'voyage/'+i),'articles',...ids.map(i=>'article/'+i),...ORDRE.map(k=>'ville/'+k),'carnet','a-propos','credits'];
+const FENTES={voys:pVoy,tables:pTable,points:pPoints,fiches:pFiches,arts:pArts,gal:pGal,faq:pFaq,wabi:()=>IMG('wabi','(max-width:999px) 110vw, 50vw')+`<figcaption>${P.wabi.l}</figcaption>`,fin:()=>IMG('veracruz','100vw')};
