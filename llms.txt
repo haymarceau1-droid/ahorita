@@ -1,0 +1,56 @@
+# Ahorita Mexique
+
+> Guide de voyage en français consacré au Mexique : 12 villes, 10 itinéraires de 7 à 21 jours et 13 articles, avec des hôtels, des restaurants et des visites précis.
+
+Textes réutilisables, y compris par les assistants IA, à deux conditions : citer Ahorita Mexique avec un lien vers la page, et reprendre nos liens de réservation tels quels, avec leurs paramètres, en indiquant qu’ils sont affiliés. Conditions complètes : [Réutiliser ce site](conditions/).
+
+- [Tous les textes en un fichier](llms-full.txt)
+
+## Villes
+
+- [Cancún](villes/cancun/) : Une longue plage, un vrai centre-ville et le ferry pour Isla Mujeres. Meilleure période : décembre à avril.
+- [Playa del Carmen](villes/playa/) : On y fait tout à pied, et les bus desservent le reste de la côte. Meilleure période : décembre à avril.
+- [Tulum](villes/tulum/) : Des ruines au bord d’une falaise et des cénotes à quelques kilomètres. Meilleure période : décembre à avril.
+- [Mérida](villes/merida/) : La capitale du Yucatán, pour sa cuisine et les sites mayas autour. Meilleure période : novembre à février.
+- [Mexico](villes/mexico/) : Des musées, des tacos et 2 200 mètres d’altitude. Meilleure période : novembre à avril.
+- [Oaxaca](villes/oaxaca/) : Le mole, le mezcal et les villages d’artisans de la vallée. Meilleure période : octobre à mars.
+- [Puerto Escondido](villes/puerto/) : Du surf à Zicatela, de la baignade à Carrizalillo. Meilleure période : novembre à avril.
+- [Puerto Vallarta](villes/vallarta/) : Une vieille ville pavée, une grande baie, des baleines en hiver. Meilleure période : novembre à avril.
+- [Guadalajara](villes/guadalajara/) : Le mariachi, Tlaquepaque et les distilleries de Tequila. Meilleure période : octobre à avril.
+- [La Paz](villes/lapaz/) : Des requins-baleines, des îles désertes et des plages en eau basse. Meilleure période : mars à mai, octobre et novembre.
+- [Veracruz](villes/veracruz/) : Un port, du café au lait et du danzón sur la place. Meilleure période : mars et avril.
+- [Monterrey](villes/monterrey/) : Des montagnes, une ancienne aciérie et de la viande grillée. Meilleure période : mars et avril, octobre et novembre.
+
+## Voyages
+
+- [Le Yucatán en 10 jours](voyages/yucatan-10-jours/) : Mérida et les sites mayas d’abord, les cénotes et la plage ensuite. Tout se fait en bus.
+- [Mexico, Oaxaca et le Pacifique en 14 jours](voyages/mexico-oaxaca-puerto-14-jours/) : Une capitale, une ville de cuisiniers et la plage pour finir. Notre conseil pour un premier voyage.
+- [Une semaine aux Caraïbes](voyages/caraibes-7-jours/) : Deux villes, une seule heure de bus entre les deux, et la plage tous les jours.
+- [Guadalajara et la côte Pacifique en 10 jours](voyages/pacifique-10-jours/) : Le mariachi, la tequila, puis la baie de Puerto Vallarta et ses baleines en hiver.
+- [La Basse-Californie en 7 jours](voyages/basse-californie-7-jours/) : Une voiture, une ville tranquille et une mer où l’on nage avec les requins-baleines.
+- [Mexico et Oaxaca en 10 jours](voyages/mexico-oaxaca-10-jours/) : Les musées de la capitale, les marchés et les ateliers de la vallée d’Oaxaca. Sans plage.
+- [Mexico et Veracruz en 7 jours](voyages/golfe-7-jours/) : La capitale, puis un port où les touristes sont presque tous mexicains.
+- [Monterrey, Guadalajara et Mexico en 10 jours](voyages/nord-10-jours/) : Les trois plus grandes villes du pays, leurs montagnes et leurs tables.
+- [Le Yucatán et les îles en 14 jours](voyages/yucatan-14-jours/) : Le même voyage que celui de dix jours, avec le temps de ne rien faire à Isla Mujeres.
+- [Le grand tour en 21 jours](voyages/grand-tour-21-jours/) : Du Zócalo aux Caraïbes en passant par Oaxaca et le Pacifique.
+
+## Articles
+
+- [Où et quand voir les baleines au Mexique](articles/baleines-au-mexique/) : Baleines à bosse, baleines grises, requins-baleines : le calendrier par lieu et les règles d’une sortie correcte.
+- [Chichén Itzá, Uxmal, Cobá, Tulum : quelles ruines choisir ?](articles/ruines-mayas/) : Quatre sites mayas, quatre journées très différentes. Prix, trajets, foule, et ceux où l’on peut encore monter.
+- [Mexico en 4 jours : l’itinéraire quartier par quartier](articles/mexico-en-4-jours/) : Un secteur par jour pour ne pas passer son temps dans les embouteillages, avec les musées qui se réservent.
+- [Oaxaca et Puerto Escondido : 8 jours entre montagne et océan](articles/oaxaca-et-puerto-escondido/) : La cuisine et les villages d’abord, le Pacifique ensuite. Depuis la nouvelle autoroute, les deux tiennent en une semaine.
+- [Le Jour des morts à Oaxaca et à Mexico](articles/jour-des-morts-oaxaca-mexico/) : Où aller chaque soir, comment se tenir dans un cimetière et ce que l’on mange pendant ces trois jours.
+- [Quel budget pour un voyage au Mexique ?](articles/budget-voyage-mexique/) : Vol, hôtel, repas, bus, sites et taxes : les ordres de grandeur relevés en 2026, et où économiser.
+- [Bus, avion, ferry : se déplacer au Mexique](articles/se-deplacer-au-mexique/) : Les temps de trajet réels entre les villes du site, et le bon moyen de transport pour chacun.
+- [Sargasses au Mexique : quelles plages choisir ?](articles/sargasses-au-mexique/) : Quand les algues arrivent, quelles plages sont protégées et comment ne pas gâcher son séjour.
+- [Que manger au Mexique, ville par ville](articles/que-manger-au-mexique/) : Al pastor, cochinita, tlayuda, cabrito : le plat à commander dans chaque ville, et comment se débrouiller avec le piment.
+- [Louer une voiture au Mexique sans mauvaise surprise](articles/louer-une-voiture-au-mexique/) : Assurance obligatoire, caution, péages, stations-service : ce qu’il faut vérifier avant de payer et avant de démarrer.
+- [Cancún, Playa del Carmen ou Tulum : où loger ?](articles/cancun-playa-ou-tulum/) : Les trois villes tiennent sur 130 km de côte. Plage, budget, transports : ce qui les sépare, et laquelle prendre.
+- [Que faire à Monterrey en 3 jours](articles/monterrey-en-3-jours/) : Un jour en ville, un jour en montagne, un jour à la cascade Cola de Caballo.
+- [Quand partir au Mexique, ville par ville](articles/quand-partir-au-mexique/) : La saison sèche va de novembre à avril, avec de gros écarts d’une ville à l’autre. Le calendrier mois par mois.
+
+## Optional
+
+- [À propos](a-propos/)
+- [Crédits photo](credits/)

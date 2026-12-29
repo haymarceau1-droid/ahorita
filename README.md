@@ -4,7 +4,7 @@ Site **Ahorita Mexique** : guides de voyage au Mexique, ville par ville.
 
 ## Mise en ligne
 
-Site statique, sans étape de build sur le serveur. Doivent être en ligne : `index.html`, `404.html`, `articles/`, `villes/`, `voyages/`, `carnet/`, `a-propos/`, `credits/`, `site.css`, `site.js`, `favicon.svg`, `logos/`, `photos/` et `src/polices/`.
+Site statique, sans étape de build sur le serveur. Doivent être en ligne : `index.html`, `404.html`, `articles/`, `villes/`, `voyages/`, `carnet/`, `a-propos/`, `credits/`, `site.css`, `site.js`, `favicon.svg`, `robots.txt`, `llms.txt`, `llms-full.txt`, `license.xml`, `_headers`, `sitemap.xml`, `logos/`, `photos/` et `src/polices/`.
 Sur Cloudflare Pages : aucune commande de build, dossier de sortie `/`.
 
 ## Modifier le site
@@ -36,6 +36,7 @@ Ajouter une entrée dans `src/articles.js`, sur le modèle des autres. Sa page, 
 | --- | --- |
 | `src/data.js` | Identifiants d'affiliation (`AFF`), liens de réservation (`LIENS`) et guides des 12 villes |
 | `src/adresses.js` | Hôtels, restaurants et lieux à montrer sur la carte, ville par ville |
+| `src/questions.js` | Questions fréquentes de chaque ville |
 | `src/voyages.js` | Itinéraires : étapes, nuits, trajets, conseils |
 | `src/articles.js` | Articles et questions pratiques |
 | `src/pages.js` | Gabarits des pages, couleurs des régions et rubriques (`COUL`) |
@@ -52,6 +53,13 @@ Ajouter une entrée dans `src/articles.js`, sur le modèle des autres. Sa page, 
 Déposer `photos/nom.webp` et `photos/nom-m.webp`, puis mettre à jour l'entrée dans `src/photos.js` : teinte (`c`), légende (`l`), dimensions (`w`, `h`), fichier d'origine (`f`), auteur (`a`) et licence (`li`). Le cadrage se règle dans `FOC`, au début de `src/pages.js`.
 Toutes les photos partagent le même étalonnage (lumière basse, ombres froides, couleurs retenues) : garder ce rendu pour les nouvelles.
 
+## Référencement et robots
+
+`build.mjs` fabrique tout à partir des textes : titres, descriptions, données structurées, `robots.txt`, `llms.txt`, `llms-full.txt`, `license.xml`, `_headers` et `sitemap.xml`. Ne pas les modifier à la main.
+Les conditions de réutilisation (citer la source, garder les liens affiliés tels quels) sont dans `LICENCE` (`build.mjs`) et sur la page « Réutiliser ce site » (`pCond`, `src/pages.js`) : garder les deux d'accord.
+Quand un article est mis à jour, ajouter `m:'AAAA-MM-JJ'` à côté de `p` : la date passe dans les données structurées et le plan du site.
+Les images de partage sont dans `photos/partage/` (1200 × 630, JPG), une par photo.
+
 ## Ajouter un voyage
 
 Copier une entrée de `src/voyages.js` : la carte, les dates conseillées, le budget et la page sont calculés à partir des étapes. La fabrication s'arrête si le total des nuits ne correspond pas à la durée.
@@ -66,7 +74,9 @@ Les adresses gardées sont enregistrées dans le navigateur (`localStorage`). L'
 - Vérifier que chaque adresse de `src/adresses.js` est toujours ouverte.
 - Une fois accepté dans chaque programme, remplacer les fichiers de `logos/` par ceux du kit officiel. Discover Cars exige un accord écrit pour son logo.
 - Relire les textes et les périodes conseillées.
-- Renseigner `SITE` dans `build.mjs`.
+- **Renseigner `SITE` dans `build.mjs`** (le domaine, sans `/` à la fin), puis relancer `node build.mjs`. Sans lui, il n'y a ni `sitemap.xml`, ni adresse canonique, ni image de partage.
+- Chez Cloudflare, dans les réglages de trafic des robots IA : laisser passer Search, Agent et Training, et ne pas activer le `robots.txt` géré par Cloudflare, qui contredirait le nôtre.
+- Déclarer le site dans Google Search Console et Bing Webmaster Tools, et y envoyer `sitemap.xml`.
 - Ajouter les mentions légales et la politique de confidentialité.
 
 ## Crédits

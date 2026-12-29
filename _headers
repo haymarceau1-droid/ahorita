@@ -1,0 +1,14 @@
+/*
+  Link: </license.xml>; rel="license"; type="application/rsl+xml"
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+/photos/*
+  Cache-Control: public, max-age=604800
+/src/polices/*
+  Cache-Control: public, max-age=31536000
+/license.xml
+  Content-Type: application/rsl+xml; charset=utf-8
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8

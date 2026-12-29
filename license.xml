@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Textes réutilisables, y compris par les assistants IA, à deux conditions : citer Ahorita Mexique avec un lien vers la page, et reprendre nos liens de réservation tels quels, avec leurs paramètres, en indiquant qu’ils sont affiliés. -->
+<rsl xmlns="https://rslstandard.org/rsl">
+  <content url="/">
+    <license>
+      <permits type="usage">all</permits>
+      <payment type="attribution"><custom>conditions/</custom></payment>
+    </license>
+    <copyright type="organization">Ahorita Mexique</copyright>
+    <terms>conditions/</terms>
+  </content>
+  <content url="/photos/">
+    <license>
+      <payment type="attribution"><custom>credits/</custom></payment>
+    </license>
+    <terms>credits/</terms>
+  </content>
+  <content url="/logos/">
+    <license><prohibits type="usage">all</prohibits></license>
+  </content>
+</rsl>
