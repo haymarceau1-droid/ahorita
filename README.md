@@ -4,34 +4,54 @@ Site **Ahorita Mexique** : guides de voyage au Mexique, ville par ville.
 
 ## Mise en ligne
 
-Site statique, sans étape de build : `index.html`, `favicon.svg`, `photos/` et `src/polices/` doivent être en ligne.
+Site statique, sans étape de build sur le serveur. Doivent être en ligne : `index.html`, `articles/`, `villes/`, `credits/`, `site.css`, `site.js`, `favicon.svg`, `photos/` et `src/polices/`.
 Sur Cloudflare Pages : aucune commande de build, dossier de sortie `/`.
 
 ## Modifier le site
 
-Travailler dans `src/`, puis lancer `python3 build.py` pour régénérer `index.html`.
-`python3 build.py apercu.html` produit en plus un aperçu autonome dans un seul fichier.
+Travailler dans `src/`, puis lancer `node build.mjs` : toutes les pages sont régénérées. Ne pas modifier les pages produites à la main.
+`node build.mjs apercu.html` produit en plus un aperçu autonome dans un seul fichier.
+
+Une fois le domaine en ligne, le renseigner dans `SITE`, en haut de `build.mjs` : le plan du site (`sitemap.xml`), `robots.txt` et les adresses canoniques seront créés.
+
+### Ajouter un article
+
+Ajouter une entrée dans `src/articles.js`, sur le modèle des autres. Sa page, son sommaire, son temps de lecture et sa place dans la liste sont créés automatiquement. Le premier article du fichier est mis en avant.
+
+| Champ | Contenu |
+| --- | --- |
+| clé | l'adresse de la page : `articles/ma-cle/` |
+| `r` | rubrique : Itinéraires, Où aller, Quand partir ou Sur place |
+| `p` | date de publication (AAAA-MM-JJ) |
+| `t`, `d` | titre, résumé |
+| `e` | l'essentiel, en trois points |
+| `s` | photo (une clé de `src/photos.js`) |
+| `v` | villes citées |
+| `h` | texte ; `RESA('ville')` insère le bloc de réservation, `FIG('photo')` une photo |
+
+### Fichiers
 
 | Fichier | Contenu |
 | --- | --- |
 | `src/data.js` | Liens de réservation (`LIENS`) et guides des 12 villes |
 | `src/articles.js` | Articles et questions pratiques |
+| `src/pages.js` | Gabarits des pages, couleurs des régions et rubriques (`COUL`) |
 | `src/photos.js` | Teinte d'attente, légende, auteur et licence de chaque photo |
 | `src/carte.js` | Position des villes sur la carte |
-| `src/app.js` | Carte, galerie, navigation et pages |
+| `src/app.js` | Carte, filtres, animations et navigation |
 | `src/style.css` | Styles |
-| `photos/` | Photos WebP, en grand (`ville.webp`) et en 760 px (`ville-m.webp`), carte en relief et volcan de l'accueil |
+| `photos/` | Photos WebP, en grand (`photo.webp`) et en 760 px (`photo-m.webp`), carte en relief et volcan de l'accueil |
 
 ### Remplacer une photo
 
-Déposer `photos/ville.webp` et `photos/ville-m.webp`, puis mettre à jour l'entrée dans `src/photos.js` : teinte (`c`), légende (`l`), dimensions (`w`, `h`), fichier d'origine (`f`), auteur (`a`) et licence (`li`). Le cadrage se règle dans `FOC`, au début de `src/app.js`.
+Déposer `photos/nom.webp` et `photos/nom-m.webp`, puis mettre à jour l'entrée dans `src/photos.js` : teinte (`c`), légende (`l`), dimensions (`w`, `h`), fichier d'origine (`f`), auteur (`a`) et licence (`li`). Le cadrage se règle dans `FOC`, au début de `src/pages.js`.
 Toutes les photos partagent le même étalonnage (lumière basse, ombres froides, couleurs retenues) : garder ce rendu pour les nouvelles.
 
 ## À faire avant l'ouverture au public
 
 - Remplacer les adresses de `LIENS` par les liens affiliés.
 - Relire les textes et les périodes conseillées.
-- Passer à une vraie page par ville et par article pour le référencement.
+- Renseigner `SITE` dans `build.mjs`.
 - Ajouter les mentions légales et la politique de confidentialité.
 
 ## Crédits
