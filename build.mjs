@@ -24,7 +24,7 @@ function page(r,seul){const G=gabarits(seul),p=PAGEde(G,r),l=n=>seul?uri(`photos
  const fente=(id,t)=>{h=h.replace(new RegExp(`(<[a-z]+ (?:id|class)="${id}"[^>]*>)(?=</)`),(_,o)=>o+t)};
  fente('vs',G.pMenu());if(!p&&!seul)for(const[k,f]of Object.entries(G.FENTES))fente(k,f());
  h=G.L(h);
- return h.replace('<!--TETE-->',()=>meta+(seul?`<style>${css(true)}</style>`:'<link rel="stylesheet" href="site.css">')).replace('<!--PIED-->',()=>seul?`<script>${tete(true)+DONNEES+'\n'+src('app.js')}</script>`:'<script src="site.js" defer></script>')}
+ return h.replace('<!--TETE-->',()=>meta+(seul?`<style>${css(true)}</style>`:'<link rel="stylesheet" href="site.css">')).replace('<!--PIED-->',()=>seul?`<script>${tete(true)+DONNEES+'\n'+src('app.js')+'\n'+src('fiesta.js')}</script>`:'<script src="site.js" defer></script>')}
 /* données structurées : fil d'Ariane et questions fréquentes */
 const ld=o=>`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org',...o}).replace(/</g,'\\u003c')}</script>`;
 function filAriane(G,r){if(r==='')return ld({'@type':'FAQPage',mainEntity:G.PREP.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a.replace(/<[^>]+>/g,'')}}))});
@@ -36,7 +36,7 @@ ecrire('index.html',page('',false));for(const r of routes)ecrire(G.CHEMIN(r)+'in
 for(const x in G.T){const n=G.T[x].et.reduce((a,e)=>a+e[1],0);if(n!==G.T[x].j-1)throw Error(`${x} : ${n} nuits pour ${G.T[x].j} jours`)}
 /* page introuvable : Cloudflare Pages sert 404.html pour toute adresse inconnue */
 ecrire('404.html',page('credits',false).replace('<base href="../">','<base href="/">').replace(/<title>[^<]*/,'<title>Page introuvable | '+G.NOM).replace('<head>','<head><meta name="robots" content="noindex">').replace('data-p="credits"','data-p="perdu"').replace(/(<div id="page">)[\s\S]*(<\/div><\/main>)/,(_,a,b)=>a+G.L('<div class="blog perdu"><header><h1>Perdu</h1></header><p class="dit">Cette page n’existe pas ou a changé d’adresse.</p><p><a class="tous" href="#/">Revenir à la carte</a></p></div>')+b));
-ecrire('site.css',css(false));ecrire('site.js',tete(false)+DONNEES+'\n'+src('app.js'));
+ecrire('site.css',css(false));ecrire('site.js',tete(false)+DONNEES+'\n'+src('app.js')+'\n'+src('fiesta.js'));
 if(SITE){ecrire('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['',...routes].map(r=>`<url><loc>${SITE}/${G.CHEMIN(r).replace('./','')}</loc></url>`).join('')+'</urlset>\n');ecrire('robots.txt',`User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`)}
 if(process.argv[2])writeFileSync(process.argv[2],page('',true));
 console.log(routes.length+1,'pages');

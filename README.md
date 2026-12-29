@@ -42,6 +42,7 @@ Ajouter une entrée dans `src/articles.js`, sur le modèle des autres. Sa page, 
 | `src/photos.js` | Teinte d'attente, légende, auteur et licence de chaque photo |
 | `src/carte.js` | Position des villes sur la carte |
 | `src/app.js` | Carte, filtres, animations et navigation |
+| `src/fiesta.js` | Clins d'œil : drapeaux, visiteurs du pied de page, mots secrets de la recherche (« taco », « fiesta », « viva mexico », « mezcal ») |
 | `src/style.css` | Styles |
 | `logos/` | Logos des partenaires : `booking.svg`, `getyourguide.svg`. Déposer `discovercars.svg` suffit pour l'afficher |
 | `photos/` | Photos WebP, en grand (`photo.webp`) et en 760 px (`photo-m.webp`), carte en relief, et pour l'ouverture `silla` (Cerro de la Silla détouré) et `nuages` |
