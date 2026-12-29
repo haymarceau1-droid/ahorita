@@ -65,8 +65,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('.rub button');if
 
 /* ---------- Menu ---------- */
 const menu=$('#menu'),bm=$('#bm');remplir($('#menu .vs'),pMenu);remplir($('.feux'),pFeux);
-const ouvrir=o=>{menu.hidden=!o;bm.setAttribute('aria-expanded',o);bm.textContent=o?'Fermer':'Menu';document.body.classList.toggle('ouvert',o);document.body.style.overflow=o?'hidden':'';if(o&&!CALME)menu.animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0)'}],{duration:480,easing:'cubic-bezier(.2,.75,.15,1)'})};
-bm.onclick=()=>ouvrir(menu.hidden);menu.addEventListener('click',e=>{if(e.target.closest('a'))ouvrir(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){ouvrir(false);bm.focus()}});
+let ferme;const ouvrir=(o,doux)=>{if(ferme){ferme.cancel();ferme=null}if(!o&&doux&&!CALME){ferme=menu.animate([{clipPath:'inset(0)'},{clipPath:'inset(0 0 100% 0)'}],{duration:320,easing:'cubic-bezier(.6,0,.7,.2)',fill:'forwards'});ferme.onfinish=()=>{menu.hidden=true;ferme.cancel();ferme=null}}else menu.hidden=!o;
+ if(o){menu.scrollTop=0;$$('a[data-r]',menu).forEach(a=>{const r=a.dataset.r,n=ici||'',m=r===n||(/s$/.test(r)&&n.startsWith(r.slice(0,-1)+'/'));m?a.setAttribute('aria-current',r===n?'page':'true'):a.removeAttribute('aria-current')});const c=$('.vs [aria-current]',menu),v=$('.vs',menu);v.scrollLeft=c?c.offsetLeft-v.offsetLeft-20:0}
+ $$('main,footer').forEach(e=>e.inert=o);bm.setAttribute('aria-expanded',o);bm.textContent=o?'Fermer':'Menu';document.body.classList.toggle('ouvert',o);document.body.style.overflow=o?'hidden':'';if(o&&!CALME)menu.animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0)'}],{duration:480,easing:'cubic-bezier(.2,.75,.15,1)'})};
+matchMedia('(min-width:1000px)').addEventListener('change',e=>{if(e.matches&&!menu.hidden)ouvrir(false)});bm.onclick=()=>ouvrir(menu.hidden||!!ferme,true);menu.addEventListener('click',e=>{if(e.target.closest('a'))ouvrir(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){ouvrir(false,true);bm.focus()}});
 
 /* ---------- Navigation ---------- */
 let viser='';const ANCRES=['carte','preparer'],memo={};let ici=null;history.scrollRestoration='manual';

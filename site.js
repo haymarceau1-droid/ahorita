@@ -866,7 +866,7 @@ const ORD=['lapaz','puerto','oaxaca','tulum','guadalajara','mexico','cancun','va
 const tuile=(k,m,z,leg)=>`<a class="tu" href="#/ville/${k}" data-k="${k}" style="${co(V[k].r)}"><div class="cad" style="--b:${P[k].c}">${IMG(k,z)}</div><b>${V[k].n}</b><span>${leg?leg:m<0?cap(bons(k)):NIV[V[k].m[m]]+' '+en(m)}</span></a>`;
 const pGal=()=>ORD.map(k=>tuile(k,-1,'(max-width:999px) 80vw, 40vw')).join('')+'<p class="vide" hidden></p>';
 const pFaq=()=>{const LF=suiviL([],8);return PREP.map(([q,r],i)=>`<details name="faq" style="${co(RUB[i%4])}"${i?'':' open'}><summary><h3>${q}</h3></summary><p>${MAILLE(r,LF,1)}</p></details>`).join('')};
-const pMenu=()=>ORDRE.slice().sort((a,b)=>V[a].n.localeCompare(V[b].n,'fr')).map((k,i)=>`<a href="#/ville/${k}" style="--i:${i};${co(V[k].r)}">${V[k].n}</a>`).join('');
+const pMenu=()=>ORDRE.slice().sort((a,b)=>V[a].n.localeCompare(V[b].n,'fr')).map((k,i)=>`<a href="#/ville/${k}" style="--i:${i};${co(V[k].r)}">${IMG(k,'(max-width:619px) 116px, 150px')}<span>${V[k].n}</span></a>`).join('');
 
 /* ---------- Le blog ---------- */
 const ids=Object.keys(A),RUB=['Itinéraires','Où aller','Quand partir','Sur place'];
@@ -1083,8 +1083,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('.rub button');if
 
 /* ---------- Menu ---------- */
 const menu=$('#menu'),bm=$('#bm');remplir($('#menu .vs'),pMenu);remplir($('.feux'),pFeux);
-const ouvrir=o=>{menu.hidden=!o;bm.setAttribute('aria-expanded',o);bm.textContent=o?'Fermer':'Menu';document.body.classList.toggle('ouvert',o);document.body.style.overflow=o?'hidden':'';if(o&&!CALME)menu.animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0)'}],{duration:480,easing:'cubic-bezier(.2,.75,.15,1)'})};
-bm.onclick=()=>ouvrir(menu.hidden);menu.addEventListener('click',e=>{if(e.target.closest('a'))ouvrir(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){ouvrir(false);bm.focus()}});
+let ferme;const ouvrir=(o,doux)=>{if(ferme){ferme.cancel();ferme=null}if(!o&&doux&&!CALME){ferme=menu.animate([{clipPath:'inset(0)'},{clipPath:'inset(0 0 100% 0)'}],{duration:320,easing:'cubic-bezier(.6,0,.7,.2)',fill:'forwards'});ferme.onfinish=()=>{menu.hidden=true;ferme.cancel();ferme=null}}else menu.hidden=!o;
+ if(o){menu.scrollTop=0;$$('a[data-r]',menu).forEach(a=>{const r=a.dataset.r,n=ici||'',m=r===n||(/s$/.test(r)&&n.startsWith(r.slice(0,-1)+'/'));m?a.setAttribute('aria-current',r===n?'page':'true'):a.removeAttribute('aria-current')});const c=$('.vs [aria-current]',menu),v=$('.vs',menu);v.scrollLeft=c?c.offsetLeft-v.offsetLeft-20:0}
+ $$('main,footer').forEach(e=>e.inert=o);bm.setAttribute('aria-expanded',o);bm.textContent=o?'Fermer':'Menu';document.body.classList.toggle('ouvert',o);document.body.style.overflow=o?'hidden':'';if(o&&!CALME)menu.animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0)'}],{duration:480,easing:'cubic-bezier(.2,.75,.15,1)'})};
+matchMedia('(min-width:1000px)').addEventListener('change',e=>{if(e.matches&&!menu.hidden)ouvrir(false)});bm.onclick=()=>ouvrir(menu.hidden||!!ferme,true);menu.addEventListener('click',e=>{if(e.target.closest('a'))ouvrir(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){ouvrir(false,true);bm.focus()}});
 
 /* ---------- Navigation ---------- */
 let viser='';const ANCRES=['carte','preparer'],memo={};let ici=null;history.scrollRestoration='manual';

@@ -25,7 +25,7 @@ const ORD=['lapaz','puerto','oaxaca','tulum','guadalajara','mexico','cancun','va
 const tuile=(k,m,z,leg)=>`<a class="tu" href="#/ville/${k}" data-k="${k}" style="${co(V[k].r)}"><div class="cad" style="--b:${P[k].c}">${IMG(k,z)}</div><b>${V[k].n}</b><span>${leg?leg:m<0?cap(bons(k)):NIV[V[k].m[m]]+' '+en(m)}</span></a>`;
 const pGal=()=>ORD.map(k=>tuile(k,-1,'(max-width:999px) 80vw, 40vw')).join('')+'<p class="vide" hidden></p>';
 const pFaq=()=>{const LF=suiviL([],8);return PREP.map(([q,r],i)=>`<details name="faq" style="${co(RUB[i%4])}"${i?'':' open'}><summary><h3>${q}</h3></summary><p>${MAILLE(r,LF,1)}</p></details>`).join('')};
-const pMenu=()=>ORDRE.slice().sort((a,b)=>V[a].n.localeCompare(V[b].n,'fr')).map((k,i)=>`<a href="#/ville/${k}" style="--i:${i};${co(V[k].r)}">${V[k].n}</a>`).join('');
+const pMenu=()=>ORDRE.slice().sort((a,b)=>V[a].n.localeCompare(V[b].n,'fr')).map((k,i)=>`<a href="#/ville/${k}" style="--i:${i};${co(V[k].r)}">${IMG(k,'(max-width:619px) 116px, 150px')}<span>${V[k].n}</span></a>`).join('');
 
 /* ---------- Le blog ---------- */
 const ids=Object.keys(A),RUB=['Itinéraires','Où aller','Quand partir','Sur place'];
