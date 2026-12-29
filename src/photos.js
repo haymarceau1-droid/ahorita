@@ -197,14 +197,5 @@ const P={
   "li": "CC BY-SA 4.0",
   "w": 660,
   "h": 740
- },
- "volcan": {
-  "l": "Le Popocatépetl, au sud-est de Mexico",
-  "f": "Mexico-Popocatepetl.jpg",
-  "a": "Jakub Hejtmánek",
-  "li": "CC BY-SA 3.0",
-  "w": 2000,
-  "h": 825,
-  "c": "#2a2d30"
  }
 };

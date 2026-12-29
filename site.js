@@ -350,15 +350,6 @@ const P={
   "li": "CC BY-SA 4.0",
   "w": 660,
   "h": 740
- },
- "volcan": {
-  "l": "Le Popocatépetl, au sud-est de Mexico",
-  "f": "Mexico-Popocatepetl.jpg",
-  "a": "Jakub Hejtmánek",
-  "li": "CC BY-SA 3.0",
-  "w": 2000,
-  "h": 825,
-  "c": "#2a2d30"
  }
 };
 
@@ -882,7 +873,7 @@ function pArt(id){const a=A[id],som=[];let n=0;const txt=a.h().replace(/<h2(?: i
  <div class="deux"><nav class="som" aria-label="Sommaire"><ol>${lis}</ol></nav><div class="corps"><section class="ess"><h3>L’essentiel</h3><ul>${a.e.map(x=>`<li>${x}</li>`).join('')}</ul></section><details class="somm"><summary><h3>Dans cet article</h3></summary><ol>${lis}</ol></details>${txt}${a.so?`<section class="src"><h3>Sources</h3><p>${a.so.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(', ')}. Consultées en décembre 2026 : les prix et les horaires changent, vérifiez avant de partir.</p></section>`:''}
  <aside class="villes"><h3>${a.v.length>1?'Les guides des villes citées':'Le guide de la ville'}</h3>${a.v.map(k=>`<a href="#/ville/${k}"><div class="cad" style="--b:${P[k].c}">${IMG(k,'160px')}</div><b>${V[k].n}</b><span>${V[k].t}</span></a>`).join('')}</aside></div></div>
  <section class="suite"><h2>À lire ensuite</h2><div class="autres" style="--q:3">${sv.map(x=>carteA(x,'(max-width:999px) 90vw, 32vw')).join('')}</div><a class="tous" href="#/articles">Tous les articles</a></section></article>`}
-const pCred=()=>`<article class="lire cred"><header><h1 tabindex="-1">Crédits photo</h1><p>Les photos viennent de Wikimedia Commons. Elles ont été recadrées et leurs couleurs retravaillées ; le volcan de l’accueil a été détouré et placé sur un ciel recomposé. Les versions modifiées des photos « BY-SA » restent sous la même licence.</p><p>Les logos Booking.com et GetYourGuide appartiennent à leurs propriétaires. Ils indiquent vers quel site mène un lien.</p></header><ul>${Object.values(P).map(p=>{const[,t,v]=p.li.match(/CC (BY(?:-SA)?) ([\d.]+)/);return`<li><b>${p.l}</b><span>${p.a}</span><span><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p.f.replace(/ /g,'_'))}" target="_blank" rel="noopener">Original</a> <a href="https://creativecommons.org/licenses/${t.toLowerCase()}/${v}/deed.fr" target="_blank" rel="noopener">${p.li}</a></span></li>`}).join('')}</ul></article>`;
+const pCred=()=>`<article class="lire cred"><header><h1 tabindex="-1">Crédits photo</h1><p>Les photos viennent de Wikimedia Commons. Elles ont été recadrées et leurs couleurs retravaillées ; le Cerro de la Silla de l’accueil, photographié par Enrique Vera, a été détouré, assombri et placé sur un ciel recomposé. Les versions modifiées des photos « BY-SA » restent sous la même licence.</p><p>Les logos Booking.com et GetYourGuide appartiennent à leurs propriétaires. Ils indiquent vers quel site mène un lien.</p></header><ul>${Object.values(P).map(p=>{const[,t,v]=p.li.match(/CC (BY(?:-SA)?) ([\d.]+)/);return`<li><b>${p.l}</b><span>${p.a}</span><span><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p.f.replace(/ /g,'_'))}" target="_blank" rel="noopener">Original</a> <a href="https://creativecommons.org/licenses/${t.toLowerCase()}/${v}/deed.fr" target="_blank" rel="noopener">${p.li}</a></span></li>`}).join('')}</ul></article>`;
 
 
 /* ---------- Voyages ---------- */
@@ -955,7 +946,7 @@ const remplir=(e,f)=>{if(e&&!e.firstElementChild)e.innerHTML=L(f())};
 
 /* ---------- Défilement ---------- */
 const mot=$('.mot');
-const defile=()=>{const y=scrollY;if(acc&&!acc.hidden&&y<innerHeight&&!CALME)mot.style.transform=`translateY(${y*.42}px)`;if(acc)$('.mont').classList.toggle('dort',y>innerHeight*.9);const f=$('.feuille',acc&&!acc.hidden?acc:page);tete.classList.toggle('plein',!f||f.getBoundingClientRect().top<tete.offsetHeight*.6);
+const defile=()=>{const y=scrollY;if(acc&&!acc.hidden&&y<innerHeight&&!CALME)mot.style.transform=`translateY(${y*.42}px)`;if(acc)$('#une').classList.toggle('dort',y>innerHeight*.9);const f=$('.feuille',acc&&!acc.hidden?acc:page);tete.classList.toggle('plein',!f||f.getBoundingClientRect().top<tete.offsetHeight*.6);
  if(!CALME&&acc&&!acc.hidden){const b=$('#fin').getBoundingClientRect();if(b.top<innerHeight)$('#fin img').style.transform=`translateY(${(Math.min(1,Math.max(0,(innerHeight-b.top)/(innerHeight+b.height)))*13-13).toFixed(2)}%)`}
  const c=$('.corps',page);if(c){const b=c.getBoundingClientRect();tete.style.setProperty('--lu',Math.min(1,Math.max(0,(innerHeight*.6-b.top)/b.height)).toFixed(4))}};
 addEventListener('scroll',()=>requestAnimationFrame(defile),{passive:true});

@@ -44,7 +44,7 @@ Ajouter une entrée dans `src/articles.js`, sur le modèle des autres. Sa page, 
 | `src/app.js` | Carte, filtres, animations et navigation |
 | `src/style.css` | Styles |
 | `logos/` | Logos des partenaires : `booking.svg`, `getyourguide.svg`. Déposer `discovercars.svg` suffit pour l'afficher |
-| `photos/` | Photos WebP, en grand (`photo.webp`) et en 760 px (`photo-m.webp`), carte en relief et volcan de l'accueil |
+| `photos/` | Photos WebP, en grand (`photo.webp`) et en 760 px (`photo-m.webp`), carte en relief, et pour l'ouverture `silla` (Cerro de la Silla détouré) et `nuages` |
 
 ### Remplacer une photo
 
