@@ -5,7 +5,7 @@ R = pathlib.Path(__file__).parent
 S = R / 'src'
 lire = lambda f: (S / f).read_text(encoding='utf8')
 uri = lambda p, t: f'data:{t};base64,' + base64.b64encode((R / p).read_bytes()).decode()
-HORS = ('carte', 'volcan')
+HORS = ('carte', 'volcan', 'fumee')
 photos = sorted(p.stem for p in (R / 'photos').glob('*.webp') if not p.stem.endswith('-m') and p.stem not in HORS)
 
 def page(seul):
@@ -16,7 +16,7 @@ def page(seul):
     js = 'const SEUL=%s,CARTE=%s,SRC=%s;\n' % (json.dumps(seul), json.dumps(ph('carte-m')), json.dumps(src)) + '\n'.join(lire(f) for f in ('data.js', 'photos.js', 'carte.js', 'articles.js', 'app.js'))
     r = {'/*FAVICON*/': lien('favicon.svg', 'image/svg+xml'), '/*VOLCAN-M*/': ph('volcan-m'), '/*VOLCAN*/': ph('volcan'),
          '/*CARTE*/': ph('carte-m'), '/*CARTE-SET*/': '' if seul else 'photos/carte-m.webp 1240w, photos/carte.webp 2496w',
-         '/*FONTS*/': fonts, '/*CSS*/': lire('style.css'), '/*JS*/': js}
+         '/*FONTS*/': fonts, '/*CSS*/': lire('style.css').replace('/*FUMEE*/', ph('fumee')), '/*JS*/': js}
     h = lire('index.src.html')
     for a, b in r.items():
         h = h.replace(a, b)

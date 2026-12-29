@@ -13,9 +13,11 @@ const lieu=k=>`left:${(OU[k][0]+20)/10.4}%;top:${(OU[k][1]+20)/6.9}%`;
 
 /* ---------- Ouverture : le nom se couche derrière le volcan quand on descend ---------- */
 const mot=$('.mot'),tete=$('#tete');
-const defile=()=>{const y=scrollY;if(!acc.hidden&&y<innerHeight&&!CALME)mot.style.transform=`translateY(${y*.42}px)`;const f=$('.feuille',acc.hidden?page:acc);tete.classList.toggle('plein',!f||f.getBoundingClientRect().top<tete.offsetHeight*.6)};
+const defile=()=>{const y=scrollY;if(!acc.hidden&&y<innerHeight&&!CALME)mot.style.transform=`translateY(${y*.42}px)`;$('.mont').classList.toggle('dort',y>innerHeight*.9);const f=$('.feuille',acc.hidden?page:acc);tete.classList.toggle('plein',!f||f.getBoundingClientRect().top<tete.offsetHeight*.6);
+ if(!CALME&&!acc.hidden){const b=$('#fin').getBoundingClientRect();if(b.top<innerHeight)$('#fin img').style.transform=`translateY(${(Math.min(1,Math.max(0,(innerHeight-b.top)/(innerHeight+b.height)))*13-13).toFixed(2)}%)`}
+ const c=$('.corps',page);if(c){const b=c.getBoundingClientRect();tete.style.setProperty('--lu',Math.min(1,Math.max(0,(innerHeight*.6-b.top)/b.height)).toFixed(4))}};
 addEventListener('scroll',()=>requestAnimationFrame(defile),{passive:true});
-const heure=()=>{const[h,m]=new Intl.DateTimeFormat('fr-FR',{timeZone:'America/Mexico_City',hour:'numeric',minute:'2-digit'}).format().split(':');$('#heure').textContent=`Il est ${+h} h ${m} à Mexico`};heure();setInterval(heure,15000);
+const heure=()=>{const[h,m]=new Intl.DateTimeFormat('fr-FR',{timeZone:'America/Mexico_City',hour:'numeric',minute:'2-digit'}).format().split(':');$('#heure').innerHTML=`Il est ${+h} <i>h</i> ${m} à Mexico`};heure();setInterval(heure,15000);
 
 /* ---------- Carte ---------- */
 const TOUR=['puerto','oaxaca','mexico','guadalajara','vallarta','lapaz','monterrey','veracruz','merida','cancun','playa','tulum'];
@@ -28,7 +30,12 @@ const fi=k=>$(`.fi[data-k=${k}]`);
 function choisir(k,glisse=true){if(k===cour)return;const av=cour;cour=k;
  $$('a',points).forEach(a=>a.classList.toggle('sel',a.dataset.k===k));
  $$('.fi').forEach(f=>{f.classList.toggle('sel',f.dataset.k===k);f.classList.toggle('sort',f.dataset.k===av);f.tabIndex=MOB.matches||f.dataset.k===k?0:-1});
+ if(av)voler(av,k);const n=TOUR.indexOf(k);$('#rang span').textContent=n+1;$('#rang').style.setProperty('--x',n/11);
  if(MOB.matches&&glisse){auto=Date.now()+1500;const f=fi(k);fiches.scrollTo({left:f.offsetLeft-(fiches.clientWidth-f.offsetWidth)/2,behavior:CALME||!av?'auto':'smooth'})}}
+/* un trait part de la ville quittée et rejoint la nouvelle */
+function voler(a,b){if(CALME||!points.offsetParent)return;const[x,y]=OU[a],[u,v]=OU[b],d=Math.hypot(u-x,v-y),c=$('#vol');
+ c.innerHTML=`<path pathLength="1" d="M${x+20} ${y+20}Q${(x+u)/2+20} ${(y+v)/2+20-d*.28} ${u+20} ${v+20}"/>`;
+ c.firstChild.animate([{strokeDashoffset:1},{strokeDashoffset:0,offset:.5},{strokeDashoffset:0,offset:.6},{strokeDashoffset:-1}],{duration:1250,easing:'cubic-bezier(.4,0,.2,1)',fill:'both'})}
 ['touchstart','scrollend'].forEach(t=>fiches.addEventListener(t,()=>auto=0,{passive:true}));
 fiches.addEventListener('scroll',()=>{if(Date.now()<auto)return;const c=fiches.scrollLeft+fiches.clientWidth/2;let m=1e9,q;$$('.fi').forEach(f=>{const d=Math.abs(f.offsetLeft+f.offsetWidth/2-c);if(d<m){m=d;q=f.dataset.k}});choisir(q,false)},{passive:true});
 const proche=(e,max)=>{const r=$('#relief').getBoundingClientRect();let m=max,q=null;for(const k in OU){const d=Math.hypot((OU[k][0]+20)/1040*r.width+r.left-e.clientX,(OU[k][1]+20)/690*r.height+r.top-e.clientY);if(d<m){m=d;q=k}}return q};
@@ -51,7 +58,8 @@ function filtrer(){const m=+$('#q-mois').value,e=$('#q-envie').value,ok=k=>(!e||
  const L=ORD.filter(ok);if(m>=0)L.sort((a,b)=>V[b].m[m]-V[a].m[m]);
  $$('.tu',gal).forEach(t=>{const k=t.dataset.k,i=L.indexOf(k);t.hidden=i<0;t.style.order=i;$('span',t).textContent=m<0?cap(bons(k)):NIV[V[k].m[m]]+' '+en(m)});
  $('.vide',gal).hidden=L.length>0;$('.vide',gal).textContent='Aucune ville ne convient. Essayez un autre mois ou une autre envie.';
- $('#compte').textContent=L.length===12&&m<0?'Et la meilleure période pour chacune.':L.length>1?`${L.length} villes conviennent.`:L.length?'Une ville convient.':''}
+ const q=$('#compte');if(!CALME&&q.textContent)q.animate([{transform:'translateY(8px)',opacity:0},{transform:'none',opacity:1}],{duration:380,easing:'cubic-bezier(.2,.75,.15,1)'});
+ q.textContent=L.length===12&&m<0?'Et la meilleure période pour chacune.':L.length>1?`${L.length} villes conviennent.`:L.length?'Une ville convient.':''}
 $('#choix').addEventListener('change',()=>{if(!document.startViewTransition||CALME)return filtrer();const T=$$('.tu',gal);T.forEach(t=>t.style.viewTransitionName='v-'+t.dataset.k);const tr=document.startViewTransition(filtrer);tr.ready.catch(()=>{});tr.finished.finally(()=>T.forEach(t=>t.style.viewTransitionName=''))});
 
 /* ---------- Articles, conseils ---------- */
@@ -64,8 +72,8 @@ $('#faq').innerHTML=PREP.map(([q,r],i)=>`<details name="faq"${i?'':' open'}><sum
 /* ---------- Blocs des guides ---------- */
 const offres=n=>[[LIENS.hotel(n),'Hôtels','Booking.com'],[LIENS.activite(n),'Excursions','GetYourGuide'],[LIENS.voiture(),'Voitures','Discover Cars']];
 const RESA=k=>`<aside class="resa"><h3>Réserver à ${V[k].n}</h3>${offres(V[k].n).map(([u,a,b])=>`<a href="${u}" ${ext}><b>${a}</b><span>${b}</span>${flc}</a>`).join('')}<p>Liens affiliés : si vous réservez, nous touchons une commission. Vous payez le même prix.</p></aside>`;
-const CAL=k=>`<ol class="cal">${MOIS.map((m,i)=>`<li class="n${V[k].m[i]}"><span>${MC[i]}</span><em>${NIV[V[k].m[i]]}</em></li>`).join('')}</ol>`;
-const CALTOUT=()=>`<div class="tbl"><table class="grille"><thead><tr><th>Ville</th>${MC.map(m=>`<th>${m}</th>`).join('')}</tr></thead><tbody>${ORDRE.map(k=>`<tr><th><a href="#/ville/${k}">${V[k].n}</a></th>${[...V[k].m].map(n=>`<td class="n${n}"><i></i><span class="vh">${NIV[n]}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="leg"><span class="n2"><i></i>Idéal</span><span class="n1"><i></i>Possible</span><span class="n0"><i></i>À éviter</span></p>`;
+const CAL=k=>`<ol class="cal">${MOIS.map((m,i)=>`<li class="n${V[k].m[i]}" style="--i:${i}"><span>${MC[i]}</span><em>${NIV[V[k].m[i]]}</em></li>`).join('')}</ol>`;
+const CALTOUT=()=>`<div class="tbl"><table class="grille"><thead><tr><th>Ville</th>${MC.map(m=>`<th>${m}</th>`).join('')}</tr></thead><tbody>${ORDRE.map(k=>`<tr><th><a href="#/ville/${k}">${V[k].n}</a></th>${[...V[k].m].map((n,i)=>`<td class="n${n}" style="--i:${i}"><i></i><span class="vh">${NIV[n]}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="leg"><span class="n2"><i></i>Idéal</span><span class="n1"><i></i>Possible</span><span class="n0"><i></i>À éviter</span></p>`;
 const COTE=()=>`<figure class="cote"><div><b>Cancún</b><i></i><span>68 km</span><i></i><b>Playa del Carmen</b><i></i><span>63 km</span><i></i><b>Tulum</b></div></figure>`;
 const autres=L=>`<div class="autres" style="--q:${Math.max(2,L.length)}">${L.map(k=>tuile(k,-1,'(max-width:999px) 90vw, 45vw')).join('')}</div>`;
 function pVille(k){const v=V[k],i=TOUR.indexOf(k),sv=[1,2,3].map(n=>TOUR[(i+n)%12]),ar=ids.filter(a=>A[a].v.includes(k)),L=LIG(v.n);
@@ -84,7 +92,7 @@ function pArt(id){const a=A[id];return`<article class="lire"><header><h1 tabinde
 const pCred=()=>`<article class="lire cred"><header><h1 tabindex="-1">Crédits photo</h1><p>Les photos viennent de Wikimedia Commons. Elles ont été recadrées et leurs couleurs retravaillées ; le volcan de l’accueil a été détouré et placé sur un ciel recomposé. Les versions modifiées des photos « BY-SA » restent sous la même licence.</p></header><ul>${Object.values(P).map(p=>{const[,t,v]=p.li.match(/CC (BY(?:-SA)?) ([\d.]+)/);return`<li><b>${p.l}</b><span>${p.a}</span><span><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p.f.replace(/ /g,'_'))}" target="_blank" rel="noopener">Original</a> <a href="https://creativecommons.org/licenses/${t.toLowerCase()}/${v}/deed.fr" target="_blank" rel="noopener">${p.li}</a></span></li>`}).join('')}</ul></article>`;
 
 /* ---------- Menu ---------- */
-const menu=$('#menu'),bm=$('#bm');$('#menu .vs').innerHTML=ORDRE.slice().sort((a,b)=>V[a].n.localeCompare(V[b].n,'fr')).map(k=>`<a href="#/ville/${k}">${V[k].n}</a>`).join('');
+const menu=$('#menu'),bm=$('#bm');$('#menu .vs').innerHTML=ORDRE.slice().sort((a,b)=>V[a].n.localeCompare(V[b].n,'fr')).map((k,i)=>`<a href="#/ville/${k}" style="--i:${i}">${V[k].n}</a>`).join('');
 const ouvrir=o=>{menu.hidden=!o;bm.setAttribute('aria-expanded',o);bm.textContent=o?'Fermer':'Menu';document.body.classList.toggle('ouvert',o);document.body.style.overflow=o?'hidden':'';if(o&&!CALME)menu.animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0)'}],{duration:480,easing:'cubic-bezier(.2,.75,.15,1)'})};
 bm.onclick=()=>ouvrir(menu.hidden);menu.addEventListener('click',e=>{if(e.target.closest('a'))ouvrir(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){ouvrir(false);bm.focus()}});
 
@@ -100,10 +108,14 @@ let so,bo;function suivre(){so&&so.disconnect();bo&&bo.disconnect();const l=$$('
 function rendre(){const[,t,id]=location.hash.split('/'),y=scrollY,p=t==='ville'&&V[id]?pVille(id):t==='article'&&A[id]?pArt(id):t==='credits'?pCred():'';
  const aller=()=>{if(avant==='accueil')ypos=y;document.body.dataset.p=p?t:'accueil';
   if(!p){acc.hidden=false;page.hidden=true;page.innerHTML='';document.title='Ahorita Mexique : le Mexique, ville par ville';if(ANCRES.includes(t))vers(document.getElementById(t));else scrollTo(0,ypos);ypos=0;avant='accueil';defile();return}
-  page.innerHTML=p;document.title=(t==='ville'?`${V[id].n} : que faire, quand partir`:t==='article'?A[id].t:'Crédits photo')+' | Ahorita Mexique';
-  page.classList.toggle('entre',!!avant);acc.hidden=true;page.hidden=false;avant='page';scrollTo(0,0);suivre();defile();$('h1',page).focus({preventScroll:true})};
+  page.innerHTML=p;animer(page);document.title=(t==='ville'?`${V[id].n} : que faire, quand partir`:t==='article'?A[id].t:'Crédits photo')+' | Ahorita Mexique';
+  page.classList.toggle('entre',!!avant);acc.hidden=true;page.hidden=false;avant='page';scrollTo(0,0);suivre();defile();tete.style.setProperty('--lu',0);$('h1',page).focus({preventScroll:true})};
  const c=clic;clic=null;
  if(document.startViewTransition&&!CALME&&avant){if(c)c.style.viewTransitionName='photo';
   const tr=document.startViewTransition(()=>{if(c)c.style.viewTransitionName='';aller();const g=!page.hidden&&$('.grande',page);if(g&&c)(g.closest('.lire')?$('img',g):g).style.viewTransitionName='photo'});tr.ready.catch(()=>{});tr.finished.finally(()=>$$('.grande,.grande img').forEach(g=>g.style.viewTransitionName=''))}
  else aller()}
-choisir('puerto');filtrer();addEventListener('hashchange',rendre);rendre();
+/* ---------- Petites animations à l’arrivée. Les photos restent toujours visibles : seul leur cadrage bouge. ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+const animer=r=>$$('h2,.tu .cad,.ar .cad,#wabi,.cal,.loc,.cote,.grille,.resa',r).forEach(e=>{if(e.tagName==='H2'&&!e.firstElementChild)e.innerHTML=`<span>${e.innerHTML}</span>`;CALME?e.classList.add('vu'):io.observe(e)});
+document.addEventListener('touchstart',()=>{},{passive:true});
+choisir('puerto');filtrer();animer(acc);addEventListener('hashchange',rendre);rendre();
