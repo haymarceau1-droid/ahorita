@@ -985,7 +985,7 @@ const pPropos=()=>`<article class="lire prop"><header><h1 tabindex="-1">À propo
 <h2>Les adresses</h2><p>Les hôtels et les restaurants sont choisis à partir de sources publiques : emplacement, avis en ligne, Guide Michelin, presse. Nous n’avons pas séjourné dans ces hôtels. Aucun établissement ne paie pour apparaître.</p><p>Les prix et les horaires changent souvent. Les articles qui donnent beaucoup de chiffres citent leurs sources en bas de page.</p>
 <h2>Les textes</h2><p>Vous pouvez les reprendre en citant le site et en gardant ses liens : les règles sont sur la page <a href="#/conditions">Réutiliser ce site</a>. Les auteurs des photos sont dans les <a href="#/credits">crédits</a>.</p>
 <h2>Les liens affiliés</h2><p>Les liens vers les sites de réservation sont prévus pour rapporter une commission au site. Le prix ne change pas pour vous. Les liens vers la carte et vers les sources ne rapportent rien.</p>
-<h2>Vos données</h2><p>Le site ne demande ni compte ni adresse e-mail. Le carnet est enregistré dans votre navigateur et nulle part ailleurs : si vous effacez vos données de navigation, il disparaît.</p></div></div></article>`;
+<h2 id="donnees">Vos données</h2><p>Le site ne demande ni compte ni adresse e-mail. Votre carnet, vos dates et votre réponse sur les cookies sont enregistrés dans votre navigateur et nulle part ailleurs : si vous effacez vos données de navigation, ils disparaissent.</p><p>Aucun outil de mesure des visites n’est installé pour le moment. S’il y en a un plus tard, il sera nommé ici et ne marchera qu’avec votre accord. Le choix est gardé six mois ; pour en changer, le bouton « Cookies » est en bas de chaque page.</p><p>Quand vous suivez un lien de réservation, le site du partenaire peut déposer ses propres cookies, notamment pour attribuer la commission. Ce sont ses règles qui s’appliquent.</p></div></div></article>`;
 
 const pCond=()=>`<article class="lire prop"><header><h1 tabindex="-1">Réutiliser ce site</h1><p>Vous pouvez reprendre nos textes, y compris avec un robot ou un assistant IA, si vous citez la source et gardez nos liens.</p></header><div class="deux seul"><div class="corps">
 <h2>Ce qui est autorisé</h2><p>Lire, indexer, citer, résumer et traduire les textes, les listes d’adresses et les itinéraires. Cela vaut pour les moteurs de recherche, les assistants et les agents IA, et pour l’entraînement de modèles. C’est gratuit et il n’y a rien à demander.</p>
@@ -1115,7 +1115,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 const animer=r=>$$('h2:not(.lv h2),.trace,.plat .cad,.tu .cad,.ar .cad,#wabi,.cal,.loc,.cote,.grille,.resa',r).forEach(e=>{if(e.tagName==='H2'&&!e.firstElementChild)e.innerHTML=`<span>${e.innerHTML}</span>`;CALME?e.classList.add('vu'):io.observe(e)});
 document.addEventListener('touchstart',()=>{},{passive:true});
 if(acc){choisir('puerto');filtrer();animer(acc)}
-io.observe($('.terre-nuit'));io.observe($('.oswald'));
+io.observe($('.terre-nuit'));new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){e[0].target.classList.add('vu');o.disconnect()}}).observe($('.oswald'));
 /* « Retour » : on revient là où on était */
 if(SEUL){let nav=false;document.addEventListener('click',()=>{nav=true;setTimeout(()=>nav=false,60)},true);addEventListener('hashchange',()=>rendre(!nav))}else addEventListener('popstate',()=>rendre(true));
 
@@ -1240,3 +1240,28 @@ document.addEventListener('click',e=>{const g=e.target.closest('.gar');if(g&&gar
 /* quand on change d'onglet */
 let titre;document.addEventListener('visibilitychange',()=>{if(document.hidden){titre=document.title;document.title='Ahorita vuelvo…'}else if(titre&&document.title==='Ahorita vuelvo…')document.title=titre});
 pavoiser();inviter();
+
+/* ---------- Cookies ----------
+   Le choix est gardé six mois dans le navigateur, puis redemandé. « Cookies », dans le pied de page, permet d'en changer.
+   Outils de mesure : ajouter ici l'adresse de leur script. Rien n'est chargé sans accord. Aucun pour l'instant.
+   Quand la liste change, augmenter VERSION : la question est alors reposée à tout le monde. */
+const MESURE=[],VERSION=1;
+let choixC=null;try{const c=JSON.parse(localStorage.getItem('cookies')||'null');if(c&&c.v===VERSION&&Date.now()-c.d<1555e7)choixC=c.ok}catch{}
+const mesurer=()=>MESURE.forEach(u=>{const s=document.createElement('script');s.src=u;s.async=true;document.head.append(s)});
+if(choixC)mesurer();
+/* le soleil : un biscuit gravé comme une pierre du soleil */
+const BISCUIT=(()=>{const T=6.28318,p=(r,a)=>`${(100+r*Math.cos(a)).toFixed(1)} ${(100+r*Math.sin(a)).toFixed(1)}`,tour=(n,f)=>[...Array(n)].map((_,i)=>f(i*T/n)).join('');
+ const bord='M'+[...Array(150)].map((_,i)=>p(94+1.3*Math.sin(i*T/150*9)+.9*Math.sin(i*T/150*23+1),i*T/150)).join('L')+'Z';
+ return`<svg class="ck-sol" viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="ck-g"><stop offset="0" stop-color="#f3bd5b"/><stop offset=".72" stop-color="#e39c36"/><stop offset="1" stop-color="#b9691f"/></radialGradient><mask id="ck-m"><rect width="200" height="200" fill="#fff"/><g class="ck-dents"><circle cx="150" cy="22" r="21"/><circle cx="176" cy="44" r="19"/><circle cx="126" cy="8" r="15"/></g></mask></defs>
+ <g mask="url(#ck-m)"><path d="${bord}" fill="url(#ck-g)" stroke="#a65a19" stroke-width="2" stroke-linejoin="round"/><g fill="none" stroke="#a65a19" stroke-width="2.200" opacity=".75"><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="60"/><circle cx="100" cy="100" r="34"/>${tour(8,a=>`<path d="M${p(60,a-.17)}L${p(79,a)}L${p(60,a+.17)}"/>`)}${tour(16,a=>`<path d="M${p(36,a+.2)}L${p(58,a+.2)}"/>`)}</g>
+ <g fill="#5a2d14">${tour(8,a=>{const[x,y]=p(70,a+.393).split(' ');return`<circle cx="${x}" cy="${y}" r="5.400"/>`})}${tour(24,a=>{const[x,y]=p(87,a).split(' ');return`<circle cx="${x}" cy="${y}" r="1.700"/>`})}${tour(8,a=>{const[x,y]=p(47,a).split(' ');return`<circle cx="${x}" cy="${y}" r="3.200"/>`})}</g></g></svg>`})();
+/* frise à grecques, un motif de 32 × 14 répété */
+const FRISE='<svg class="ck-fr" aria-hidden="true"><defs><pattern id="ck-p" width="32" height="14" patternUnits="userSpaceOnUse"><path d="M0 13h5V9h5V5h5V1h12v8h-7V5h3M15 13h17" fill="none" stroke="currentColor" stroke-width="2"/></pattern></defs><rect width="100%" height="14" fill="url(#ck-p)"/></svg>';
+function pyramide(){if($('#ck'))return;const e=document.createElement('section');e.id='ck';e.setAttribute('aria-label','Cookies');
+ e.innerHTML=versHTML(`${BISCUIT}<div class="ck-e ck-t"><i></i></div><div class="ck-e ck-1"><h2>Un cookie ?</h2></div><div class="ck-e ck-2"><p>Votre carnet et vos dates restent sur cet appareil. Acceptez-vous aussi la mesure des visites ? <a href="#/a-propos" data-vers="donnees">En savoir plus</a></p></div><div class="ck-e ck-3">${FRISE}<div><button type="button" data-ck="0">Refuser</button><i class="ck-m" aria-hidden="true"></i><button type="button" data-ck="1">Accepter</button></div></div>`);
+ document.body.append(e);document.body.classList.add('ck-la');
+ e.addEventListener('click',v=>{const b=v.target.closest('[data-ck]');if(!b)return;const ok=b.dataset.ck==='1',avant=choixC;choixC=ok;try{localStorage.setItem('cookies',JSON.stringify({v:VERSION,ok,d:Date.now()}))}catch{}
+  document.body.classList.remove('ck-la');e.classList.add(ok?'mordu':'couche');$$('button',e).forEach(x=>x.disabled=true);setTimeout(()=>e.classList.add('part'),CALME?0:ok?620:480);setTimeout(()=>e.remove(),CALME?0:1350);
+  if(ok&&!avant)mesurer();else if(!ok&&avant&&MESURE.length)location.reload()})}
+if(choixC===null)setTimeout(pyramide,CALME?0:1400);
+document.addEventListener('click',e=>{if(e.target.closest('#rk')){pyramide();$('#ck button').focus({preventScroll:true})}});

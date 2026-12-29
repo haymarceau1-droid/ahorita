@@ -90,3 +90,8 @@ Relief de la carte : Natural Earth, domaine public. Contour du Mexique : Datamap
 - « Où aller ensuite » reprend les trajets des voyages (`src/voyages.js`), avec leur durée.
 - `villes/` regroupe les villes, les voyages et les articles par région. Les textes des régions sont dans `REGIONS`.
 - Un nouvel article ou un nouveau voyage apparaît tout seul dans ces listes, selon ses villes.
+
+## Cookies
+
+- La pyramide (`src/cookies.js`) demande l'accord du visiteur. Le choix est gardé six mois ; « Cookies », dans le pied de page, la rouvre.
+- Aucun outil de mesure n'est installé. Pour en ajouter un : son adresse dans `MESURE`, `VERSION` + 1, et son nom dans « Vos données » (page À propos). Il ne se charge qu'après « Accepter ».
