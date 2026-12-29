@@ -28,13 +28,13 @@ Ajouter une entrée dans `src/articles.js`, sur le modèle des autres. Sa page, 
 | `s` | photo (une clé de `src/photos.js`) |
 | `v` | villes citées |
 | `so` | sources, facultatif : `[['nom','adresse']]`, affichées en bas de l'article |
-| `h` | texte ; `RESA('ville')` insère le bloc de réservation, `FIG('photo')` une photo, `HOT('ville')` les hôtels et `TAB('ville')` les restaurants d'une ville |
+| `h` | texte ; `RESA('ville')` insère le bloc de réservation (`RESA('ville',1)` met la voiture en premier), `FIG('photo')` une photo, `HOT('ville')` les hôtels et `TAB('ville')` les restaurants d'une ville |
 
 ### Fichiers
 
 | Fichier | Contenu |
 | --- | --- |
-| `src/data.js` | Liens de réservation (`LIENS`) et guides des 12 villes |
+| `src/data.js` | Identifiants d'affiliation (`AFF`), liens de réservation (`LIENS`) et guides des 12 villes |
 | `src/adresses.js` | Hôtels, restaurants et lieux à montrer sur la carte, ville par ville |
 | `src/voyages.js` | Itinéraires : étapes, nuits, trajets, conseils |
 | `src/articles.js` | Articles et questions pratiques |
@@ -61,10 +61,9 @@ Les adresses gardées sont enregistrées dans le navigateur (`localStorage`). L'
 
 ## À faire avant l'ouverture au public
 
-- Ajouter l'identifiant affilié Booking dans `LIENS.fiche` (`src/data.js`) : il s'applique à tous les hôtels.
+- Remplir `AFF` en haut de `src/data.js` avec tes identifiants Booking.com, GetYourGuide et Discover Cars : tous les liens du site suivent.
 - Vérifier que chaque adresse de `src/adresses.js` est toujours ouverte.
 - Une fois accepté dans chaque programme, remplacer les fichiers de `logos/` par ceux du kit officiel. Discover Cars exige un accord écrit pour son logo.
-- Remplacer les adresses de `LIENS` par les liens affiliés.
 - Relire les textes et les périodes conseillées.
 - Renseigner `SITE` dans `build.mjs`.
 - Ajouter les mentions légales et la politique de confidentialité.

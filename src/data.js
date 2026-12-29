@@ -1,11 +1,13 @@
 /* ---- Liens de réservation : remplacer chaque adresse par le lien affilié ---- */
+/* IDENTIFIANTS D'AFFILIATION : à remplir une fois, tous les liens du site suivent. */
+const AFF={booking:'',getyourguide:'',discovercars:''};
+const suivi=(u,p,v)=>v?u+(u.includes('?')?'&':'?')+p+'='+encodeURIComponent(v):u;
 const LIENS={
-  hotel:v=>'https://www.booking.com/searchresults.fr.html?ss='+encodeURIComponent(v+', Mexique'),
-  /* fiche d'un hôtel précis : ajouter ici l'identifiant affilié Booking (aid) */
-  fiche:(nom,f,v)=>f?`https://www.booking.com/hotel/mx/${f}.fr.html`:'https://www.booking.com/searchresults.fr.html?ss='+encodeURIComponent(nom+', '+v+', Mexique'),
-  carte:q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q),
-  activite:v=>'https://www.getyourguide.fr/s/?q='+encodeURIComponent(v),
-  voiture:()=>'https://www.discovercars.com/fr'
+  hotel:v=>suivi('https://www.booking.com/searchresults.fr.html?ss='+encodeURIComponent(v+', Mexique'),'aid',AFF.booking),
+  fiche:(nom,f,v)=>f?suivi(`https://www.booking.com/hotel/mx/${f}.fr.html`,'aid',AFF.booking):LIENS.hotel(nom+', '+v),
+  activite:q=>suivi('https://www.getyourguide.fr/s/?q='+encodeURIComponent(q),'partner_id',AFF.getyourguide),
+  voiture:()=>suivi('https://www.discovercars.com/fr','a_aid',AFF.discovercars),
+  carte:q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)
 };
 const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 const MC=['jan','fév','mar','avr','mai','juin','juil','août','sep','oct','nov','déc'];

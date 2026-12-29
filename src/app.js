@@ -81,14 +81,14 @@ document.addEventListener('click',e=>{const s=e.target.closest('[data-s]');if(s)
  aller(r)});
 let so,bo;function suivre(){so&&so.disconnect();bo&&bo.disconnect();const l=$$('.som a',page);
  if(l.length){so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)l.forEach(a=>a.classList.toggle('ici',a.dataset.s===e.target.id))}),{rootMargin:'-15% 0px -70% 0px'});l.forEach(a=>so.observe(document.getElementById(a.dataset.s)))}
- const b=$('.barre',page);if(b){const vu=new Set;bo=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vu.add(e.target):vu.delete(e.target));b.classList.toggle('la',!vu.size)});[$('.faits',page),$('#dormir',page),$('.resa',page),$('.suite',page),$('footer')].forEach(e=>bo.observe(e))}}
+ const b=$('.barre',page);if(b){const vu=new Set;bo=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vu.add(e.target):vu.delete(e.target));b.classList.toggle('la',!vu.size)});[$('.faits',page),$('#dormir',page),$('.suite',page),$('footer')].filter(Boolean).forEach(e=>bo.observe(e))}}
 function rendre(retour){const r=lireRoute(),p=PAGE(r);if(!p&&!acc){location.reload();return}
  const premier=ici===null,deja=premier&&p&&page.firstElementChild;
  const poser=()=>{document.body.dataset.p=p?p.type:'accueil';$$('#tete nav a').forEach(a=>a.toggleAttribute('aria-current',!!p&&(a.dataset.r==='articles'&&/^article/.test(r))||(a.dataset.r==='voyages'&&/^voyage/.test(r))));
   document.title=p?p.titre:'Ahorita Mexique : le Mexique, ville par ville';
   if(!p){acc.hidden=false;page.hidden=true;page.innerHTML='';ici=r;if(ANCRES.includes(r)&&retour!==true)vers(document.getElementById(r));else scrollTo(0,memo['']||memo[r]||0);ici='';defile();return}
   if(!deja)page.innerHTML=L(p.html());animer(page);if(p.type==='articles'&&rub)trier(rub);
-  page.classList.toggle('entre',!premier);if(acc)acc.hidden=true;page.hidden=false;ici=r;scrollTo(0,retour===true?memo[r]||0:0);if(viser&&document.getElementById(viser))vers(document.getElementById(viser));viser='';tete.style.setProperty('--lu',0);const cl=$('[data-co]',page);tete.style.setProperty('--co',cl?getComputedStyle(cl).getPropertyValue('--co'):'');suivre();voyager();carnet();defile();if(!premier)$('h1',page).focus({preventScroll:true})};
+  page.classList.toggle('entre',!premier);if(acc)acc.hidden=true;page.hidden=false;ici=r;scrollTo(0,retour===true?memo[r]||0:0);if(viser&&document.getElementById(viser))vers(document.getElementById(viser));viser='';tete.style.setProperty('--lu',0);const cl=$('[data-co]',page);tete.style.setProperty('--co',cl?getComputedStyle(cl).getPropertyValue('--co'):'');suivre();voyager();carnet();dater();defile();if(!premier)$('h1',page).focus({preventScroll:true})};
  const c=clic;clic=null;
  if(document.startViewTransition&&!CALME&&!premier){if(c)c.style.viewTransitionName='photo';
   const tr=document.startViewTransition(()=>{if(c)c.style.viewTransitionName='';poser();const g=!page.hidden&&$('.grande',page);if(g&&c)(g.closest('.lire')?$('img',g):g).style.viewTransitionName='photo'});tr.ready.catch(()=>{});tr.finished.finally(()=>$$('.grande,.grande img').forEach(g=>g.style.viewTransitionName=''))}
@@ -106,13 +106,27 @@ const versHTML=L;let garde=[];try{garde=JSON.parse(localStorage.getItem('carnet'
 const ecrit=()=>{try{localStorage.setItem('carnet',JSON.stringify(garde))}catch{}};
 const recu=()=>SEUL?[]:decodeURIComponent(location.hash.slice(1)).split(',').filter(i=>LIEUX[i]);
 function carnet(){$$('.gar').forEach(b=>b.setAttribute('aria-pressed',garde.includes(b.dataset.g)));const n=$('#bk span');n.hidden=!garde.length;n.textContent=garde.length;$('#bk').setAttribute('aria-label',garde.length?`Mon carnet, ${garde.length} adresse${garde.length>1?'s':''}`:'Mon carnet');
- const l=$('#c-liste',page);if(!l)return;const R=recu(),neuf=R.filter(i=>!garde.includes(i)),L=R.length?R:garde;l.innerHTML=(neuf.length?`<p class="recu"><span>On vous a envoyé ce carnet : ${R.length} adresse${R.length>1?'s':''}.</span><button type="button" class="bt2" id="c-plus">Tout ajouter au mien</button></p>`:'')+versHTML(pListe(L));$('#c-vide').hidden=L.length>0;$('#c-act').hidden=!garde.length;$('#c-lien').hidden=SEUL;$$('.gar',l).forEach(b=>b.setAttribute('aria-pressed',garde.includes(b.dataset.g)));$$('h2',l).forEach(h=>h.classList.add('vu'))}
+ const l=$('#c-liste',page);if(!l)return;const R=recu(),neuf=R.filter(i=>!garde.includes(i)),L=R.length?R:garde;l.innerHTML=(neuf.length?`<p class="recu"><span>On vous a envoyé ce carnet : ${R.length} adresse${R.length>1?'s':''}.</span><button type="button" class="bt2" id="c-plus">Tout ajouter au mien</button></p>`:'')+versHTML(pListe(L));$('#c-vide').hidden=L.length>0;$('#c-act').hidden=!garde.length;$('#c-lien').hidden=SEUL;$$('.gar',l).forEach(b=>b.setAttribute('aria-pressed',garde.includes(b.dataset.g)));$$('h2',l).forEach(h=>h.classList.add('vu'));dater()}
 document.addEventListener('click',e=>{const g=e.target.closest('.gar');if(g){const i=g.dataset.g;garde=garde.includes(i)?garde.filter(x=>x!==i):[...garde,i];ecrit();
   if(garde.includes(i)&&!CALME)g.animate([{transform:'scale(1)'},{transform:'scale(1.35)'},{transform:'scale(1)'}],{duration:380,easing:'cubic-bezier(.2,.75,.15,1)'});
   carnet();return}
  if(e.target.id==='c-plus'){garde=[...new Set([...garde,...recu()])];ecrit();history.replaceState(null,'',new URL(CHEMIN('carnet'),RACINE));carnet()}
  if(e.target.id==='c-imp')print();
  if(e.target.id==='c-lien'){const b=e.target,u=new URL(CHEMIN('carnet'),RACINE)+'#'+garde.join(','),dit=t=>{b.textContent=t;setTimeout(()=>b.textContent='Copier le lien du carnet',2200)};navigator.clipboard?navigator.clipboard.writeText(u).then(()=>dit('Lien copié'),()=>dit('Copie impossible')):dit('Copie impossible')}});
+
+/* ---------- Dates : choisies une fois, reportées sur tous les liens Booking ---------- */
+let S={v:2};try{S={v:2,...JSON.parse(localStorage.getItem('dates')||'{}')}}catch{}
+const iso=(d,n=0)=>{const x=new Date(d+'T12:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)},auj=()=>new Intl.DateTimeFormat('en-CA').format(new Date());
+if(S.a&&S.a<auj())S={v:S.v};
+const du=(a,d)=>{const[,m,j]=a.split('-').map(Number),[,n,l]=d.split('-').map(Number),J=x=>x===1?'1er':x;return m===n?`du ${J(j)} au ${J(l)} ${MOIS[m-1]}`:`du ${J(j)} ${MOIS[m-1]} au ${J(l)} ${MOIS[n-1]}`};
+function dater(){const ok=S.a&&S.d;
+ $$('[data-d]',page).forEach(c=>{const k=c.dataset.d;if(k==='v')c.value=S.v;else{c.value=S[k]||'';c.min=k==='d'&&S.a?iso(S.a,1):auj();c.parentNode.classList.toggle('nul',!S[k])}});
+ $$('a[data-b]').forEach(l=>{const u=new URL(l.href),n=+l.dataset.n,a=S.a&&(n?iso(S.a,+l.dataset.j):S.a),d=n?a&&iso(a,n):S.d;for(const[k,v]of[['checkin',a&&d&&a],['checkout',a&&d],['group_adults',a&&d&&S.v],['no_rooms',a&&d&&Math.ceil(S.v/2)]])v?u.searchParams.set(k,v):u.searchParams.delete(k);l.href=u});
+ $$('.px').forEach(p=>p.textContent=ok?'Voir les prix '+du(S.a,S.d):p.dataset.t);
+ $$('.jours[data-n]',page).forEach(p=>{p.dataset.t??=p.textContent;const n=+p.dataset.n,a=S.a&&iso(S.a,+p.dataset.j);p.textContent=a?cap(du(a,iso(a,n)))+`, ${n} nuit${n>1?'s':''}`:p.dataset.t});
+ const dv=$('.dv',page);if(dv)dv.textContent=S.a?'Les liens d’hôtels ouvrent Booking.com aux bonnes dates, étape par étape.':'Les dates de chaque étape et les prix des hôtels suivront.'}
+document.addEventListener('change',e=>{const c=e.target.closest('[data-d]');if(!c)return;const k=c.dataset.d;S[k]=k==='v'?+c.value:c.value;if(k!=='v'){if(S.a&&(!S.d||S.d<=S.a))S.d=iso(S.a,3);if(!S.a)delete S.d}try{localStorage.setItem('dates',JSON.stringify(S))}catch{}dater()});
+document.addEventListener('submit',e=>{if(e.target.matches('.dates'))e.preventDefault()});
 
 /* ---------- Voyages : la phrase, la liste et la carte ---------- */
 let oe;const REP={'7':[5,8],'10':[9,11],'14':[12,16],'21':[18,30]};

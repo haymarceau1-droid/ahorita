@@ -1,13 +1,15 @@
 const LOGOS={"booking":"logos/booking.svg","getyourguide":"logos/getyourguide.svg"};
 const SEUL=false,CARTE="photos/carte-m.webp",CARTEG="photos/carte.webp",SRC={"baleine":["photos/baleine.webp","photos/baleine-m.webp"],"cancun":["photos/cancun.webp","photos/cancun-m.webp"],"ceviche":["photos/ceviche.webp","photos/ceviche-m.webp"],"cochinita":["photos/cochinita.webp","photos/cochinita-m.webp"],"guadalajara":["photos/guadalajara.webp","photos/guadalajara-m.webp"],"lapaz":["photos/lapaz.webp","photos/lapaz-m.webp"],"lechero":["photos/lechero.webp","photos/lechero-m.webp"],"merida":["photos/merida.webp","photos/merida-m.webp"],"mexico":["photos/mexico.webp","photos/mexico-m.webp"],"mole":["photos/mole.webp","photos/mole-m.webp"],"monterrey":["photos/monterrey.webp","photos/monterrey-m.webp"],"oaxaca":["photos/oaxaca.webp","photos/oaxaca-m.webp"],"playa":["photos/playa.webp","photos/playa-m.webp"],"poisson":["photos/poisson.webp","photos/poisson-m.webp"],"puerto":["photos/puerto.webp","photos/puerto-m.webp"],"route":["photos/route.webp","photos/route-m.webp"],"ruines":["photos/ruines.webp","photos/ruines-m.webp"],"tacos":["photos/tacos.webp","photos/tacos-m.webp"],"tulum":["photos/tulum.webp","photos/tulum-m.webp"],"vallarta":["photos/vallarta.webp","photos/vallarta-m.webp"],"veracruz":["photos/veracruz.webp","photos/veracruz-m.webp"],"wabi":["photos/wabi.webp","photos/wabi-m.webp"]};
 /* ---- Liens de réservation : remplacer chaque adresse par le lien affilié ---- */
+/* IDENTIFIANTS D'AFFILIATION : à remplir une fois, tous les liens du site suivent. */
+const AFF={booking:'',getyourguide:'',discovercars:''};
+const suivi=(u,p,v)=>v?u+(u.includes('?')?'&':'?')+p+'='+encodeURIComponent(v):u;
 const LIENS={
-  hotel:v=>'https://www.booking.com/searchresults.fr.html?ss='+encodeURIComponent(v+', Mexique'),
-  /* fiche d'un hôtel précis : ajouter ici l'identifiant affilié Booking (aid) */
-  fiche:(nom,f,v)=>f?`https://www.booking.com/hotel/mx/${f}.fr.html`:'https://www.booking.com/searchresults.fr.html?ss='+encodeURIComponent(nom+', '+v+', Mexique'),
-  carte:q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q),
-  activite:v=>'https://www.getyourguide.fr/s/?q='+encodeURIComponent(v),
-  voiture:()=>'https://www.discovercars.com/fr'
+  hotel:v=>suivi('https://www.booking.com/searchresults.fr.html?ss='+encodeURIComponent(v+', Mexique'),'aid',AFF.booking),
+  fiche:(nom,f,v)=>f?suivi(`https://www.booking.com/hotel/mx/${f}.fr.html`,'aid',AFF.booking):LIENS.hotel(nom+', '+v),
+  activite:q=>suivi('https://www.getyourguide.fr/s/?q='+encodeURIComponent(q),'partner_id',AFF.getyourguide),
+  voiture:()=>suivi('https://www.discovercars.com/fr','a_aid',AFF.discovercars),
+  carte:q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)
 };
 const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 const MC=['jan','fév','mar','avr','mai','juin','juil','août','sep','oct','nov','déc'];
@@ -78,61 +80,76 @@ const ORDRE=['cancun','playa','tulum','merida','mexico','oaxaca','puerto','valla
 
 /* Adresses précises, ville par ville.
    g : lieu cherché sur la carte pour chacune des quatre visites de data.js, dans le même ordre
+   x : recherche GetYourGuide pour chacune de ces visites, vide s'il n'y a rien à réserver
    d : hôtels [nom, où, description, fiche Booking]. Sans fiche, le lien lance une recherche Booking au nom de l'hôtel
    p : photo du plat (clé de photos.js), q : [spécialité, explication]
    m : tables [nom, adresse, description, distinction] */
 const D={
 cancun:{g:['Playa Norte, Isla Mujeres','Museo Maya de Cancún','Playa Delfines, Cancún','Parque de las Palapas, Cancún'],
+ x:['Isla Mujeres','','','street food Cancún'],
  d:[['Hotel y Suites Nader','El Centro','Un hôtel simple et bien noté, à distance des grands complexes de la plage.'],['Ixum, Casa Hotel Boutique','El Centro','Une petite adresse avec piscine et jardin, au calme.'],['Florita 39','Isla Mujeres','À deux minutes à pied de Playa Norte, la plus belle plage de l’île.']],
  p:'ceviche',q:['Le ceviche et le poisson grillé','Du poisson ou des crevettes marinés au citron vert, servis sur une tostada croustillante.'],
  m:[['Kiosco Verde','Av. López Portillo, SM 84, Puerto Juárez','Une maison familiale de fruits de mer ouverte en 1974, près du ferry d’Isla Mujeres.','Guide Michelin'],['La Casa de las Mayoras','C. Miguel Hidalgo Donceles 28, SM 64','Une cuisine mexicaine traditionnelle, loin de la zone hôtelière.','Guide Michelin']]},
 playa:{g:['Ferry Cozumel, Playa del Carmen','Cenote Azul, Playa del Carmen','Playa Akumal','Calle 2 Norte, Playa del Carmen'],
+ x:['Cozumel snorkeling','cénotes Playa del Carmen','Akumal tortues',''],
  d:[['Hotel Lunata','Quinta Avenida','Un petit hôtel de style hacienda, à une rue de la plage.','lunata'],['Tukan Hotel','Quinta Avenida','Des chambres autour d’un jardin tropical, à quelques minutes de la mer.','el-tukan-beach-club'],['Senses Quinta Avenida','Quinta Avenida','Piscine à débordement et chambres avec jacuzzi. Réservé aux adultes.','artisan-the-handmade-collection']],
  p:'tacos',q:['Les tacos al pastor du soir','Du porc mariné, cuit à la broche. On y va tard, après la plage.'],
  m:[['El Fogón','Av. Constituyentes','La taquería où tout le monde fait la queue. Al pastor et bœuf grillé, service rapide.','Citée par le Guide Michelin'],['Axiote Cocina de México','C. 34 Norte 128, Gonzalo Guerrero','Une cuisine mexicaine plus travaillée, à prix raisonnable.','Bib Gourmand 2026']]},
 tulum:{g:['Zona Arqueológica de Tulum','Gran Cenote, Tulum','Reserva de la Biosfera Sian Ka’an, Tulum','Zona Arqueológica de Cobá'],
+ x:['ruines de Tulum','cénotes Tulum','Sian Ka’an','Cobá'],
  d:[['Posada 06','Tulum pueblo','Un petit hôtel moderne au village, pratique pour les cénotes et les bus.','posada-06-tulum'],['Una Vida','Tulum, côté jungle','Des logements avec balcon autour d’une piscine, au milieu des arbres.','una-vida'],['Cabañas Tulum','Zone hôtelière','Les pieds dans le sable, avec piscine. Le budget est celui du bord de mer.','cabanas-tulum']],
  p:'cochinita',q:['La cochinita pibil','Du porc à l’orange amère et au rocou, cuit lentement dans des feuilles de bananier. À manger le matin.'],
  m:[['Cetli','Carr. Tulum-Cobá km 2,5','Des moles et des recettes du centre du pays, à l’écart de la route de la plage.','Bib Gourmand 2026'],['Mestixa','Av. Satélite, Tulum pueblo','Une cantine du village qui mélange le Mexique et l’Asie.','Bib Gourmand 2026']]},
 merida:{g:['Paseo de Montejo, Mérida','Zona Arqueológica de Uxmal','Mercado Lucas de Gálvez, Mérida','Convento de San Antonio de Padua, Izamal'],
+ x:['Mérida visite à pied','Uxmal','Mérida visite gastronomique','Izamal'],
  d:[['Hotel Colonial de Mérida','Centro','À deux rues de la cathédrale, avec une cour et une petite piscine.','colonial-de-merida'],['Hotel Caribe','Centro','Un bâtiment ancien à trois minutes de la place, piscine à l’étage.','caribe-merida-yucatan'],['Hotel Luz en Yucatán','Centro','Piscine, jardin et terrasse en plein centre historique.']],
  p:'cochinita',q:['La cochinita pibil','Le plat du Yucatán : du porc mariné, cuit des heures, servi avec des oignons rouges au citron.'],
  m:[['Pancho Maíz','C. 59 437A, parc de la Mejorada','Tout part du maïs local, moulu sur place. Idéal le matin.','Bib Gourmand 2026'],['Taquerías Kisín','C. 30 301, San Ramón Norte','Des tacos soignés, dans le nord de la ville.','Bib Gourmand 2026'],['La Barra de Huniik','C. 60 417, parc de Santa Ana','Le grand repas du voyage, au comptoir. Réservez bien avant.','Une étoile Michelin']]},
 mexico:{g:['Museo Nacional de Antropología, Ciudad de México','Zona Arqueológica de Teotihuacán','Museo Frida Kahlo, Coyoacán','Embarcadero Nuevo Nativitas, Xochimilco'],
+ x:['musée d’Anthropologie Mexico','Teotihuacán','Casa Azul Frida Kahlo','Xochimilco'],
  d:[['Hostal Roma Condesa','Citlaltépetl 58, Condesa','Une auberge rénovée avec chambres privées, terrasse et cuisine commune.','hosteria-condesa'],['Hotel Villa Condesa','La Condesa','Un petit hôtel dans une maison ancienne. On prête des vélos.','villa-condesa'],['Andaz Condesa','La Condesa','Un grand hôtel confortable, à pied de Roma et de ses restaurants.','andaz-mexico-city-condesa']],
  p:'tacos',q:['Les tacos al pastor','Du porc mariné taillé à la broche, avec un peu d’ananas, d’oignon et de coriandre.'],
  m:[['Taquería Los Cocuyos','Simón Bolívar 67, Centro','Une taquería du centre ouverte en 1980, avec ses viandes qui mijotent devant vous.','Bib Gourmand 2026'],['Taquería El Jarocho','Tapachula 94, Roma Norte','Des tacos garnis de plats mijotés, dans le quartier de Roma.','Bib Gourmand 2026'],['Contramar','Durango 200, Roma Norte','Le grand déjeuner de poisson de la capitale. Réservez.','Bib Gourmand']]},
 oaxaca:{g:['Zona Arqueológica de Monte Albán','Mercado 20 de Noviembre, Oaxaca','Teotitlán del Valle, Oaxaca','Hierve el Agua, Oaxaca'],
+ x:['Monte Albán','Oaxaca visite gastronomique','Teotitlán del Valle','Hierve el Agua'],
  d:[['El Diablo y la Sandía','Libres 205, Centro','Une maison coloniale transformée en chambres d’hôtes. Petit-déjeuner en terrasse.','el-diablo-y-la-sandia'],['Hotel Azul de Oaxaca','Abasolo 313, Centro','À 300 mètres de Santo Domingo, avec des chambres dessinées par des artistes d’ici.','azul-de-oaxaca'],['Casa Antonieta','Centro','Un petit hôtel dans un ancien couvent, avec terrasse et bar. Le choix haut de gamme.']],
  p:'mole',q:['Le mole negro','Une sauce de piments grillés, d’épices et de cacao, servie sur du poulet ou de la dinde.'],
  m:[['Las Quince Letras','Mariano Abasolo 300, Centro','Les moles de la cheffe Celia Florián. Une bonne première adresse.','Bib Gourmand 2026'],['La Olla','Reforma 402, Centro','Le mole negro de Pilar Cabrera, avec banane plantain et patate douce.','Guide Michelin'],['Xaok','División Oriente 227A, Ex-Marquesado','Une cuisine d’Oaxaca à prix doux, un peu à l’écart du centre.','Bib Gourmand 2026']]},
 puerto:{g:['Playa Carrizalillo, Puerto Escondido','Playa Zicatela, Puerto Escondido','Laguna de Manialtepec','Punta Cometa, Mazunte'],
+ x:['surf Puerto Escondido','','bioluminescence Puerto Escondido','Mazunte'],
  d:[['La Punta Rooms','La Punta, Brisas de Zicatela','À quelques pas du sable, avec piscine, yoga et brunch.','la-punta-rooms-brisas-de-zicatela'],['Punta Zicatela Hotel','C. Oaxaca et Hidalgo, La Punta','Face à la plage, avec piscine et balcons sur la mer. Réservé aux adultes.','punta-zicatela']],
  p:'ceviche',q:['Le poisson du jour','En ceviche sur une tostada ou grillé, le midi sur la plage.'],
  m:[['Almoraduz','Benito Juárez 11 et 12, Rinconada','Une table ambitieuse et connue de longue date : menu dégustation ou à la carte, avec les produits de la côte.','Guide Michelin'],['Atarraya','Guerrero 633, La Punta','Du poisson travaillé, dans le quartier des surfeurs.','']]},
 vallarta:{g:['Marina Vallarta','Malecón de Puerto Vallarta','Yelapa, Jalisco','Sayulita, Nayarit'],
+ x:['baleines Puerto Vallarta','','Yelapa','Sayulita'],
  d:[['Los Muertos Hostal','Manuel M. Diéguez 138, Zona Romántica','Une auberge calme et propre, à deux pas de la plage.','los-muertos-hostal-puerto-vallarta12'],['Joint Boutique Hotel','Zona Romántica','Au bord de la rivière, avec salon commun et salle de sport.','joint-coworking'],['Casa María','Zona Romántica','Hôtel et galerie à deux minutes de Los Muertos, avec piscine. Réservé aux adultes.','casa-maria-amp-gallery']],
  p:'poisson',q:['Le poisson, en taco ou zarandeado','Pané dans une tortilla, ou ouvert en deux, mariné et grillé au bois.'],
  m:[['Pancho’s Takos','Basilio Badillo 162, Zona Romántica','L’al pastor le plus connu de la ville. Ouvre à 16 h : arrivez un peu avant.','Guide Michelin'],['ICÚ','Venustiano Carranza 210, Zona Romántica','Une cuisine mexicaine actuelle, à prix doux.','Bib Gourmand 2026']]},
 lapaz:{g:['Bahía de La Paz, Baja California Sur','Isla Espíritu Santo','Playa Balandra, La Paz','Todos Santos, Baja California Sur'],
+ x:['requin-baleine La Paz','Espíritu Santo La Paz','Balandra La Paz','Todos Santos'],
  d:[['Hotel Catedral La Paz','Centro','Au centre, avec une piscine et une terrasse sur les toits.','catedral-la-paz'],['Hotel Casa Coronel','La Paz','Jardin, piscine et parking, à un quart d’heure à pied du malecón.','casa-coronel'],['Hotel HBlue Malecón','Malecón','Piscine sur le toit et chambres avec vue sur la mer.','hblue-malecon-la-paz']],
  p:'poisson',q:['Les tacos de poisson','Du poisson frit, du chou, une sauce crémeuse et du citron vert.'],
  m:[['Taco Fish','Márquez de León et Héroes de Independencia','L’adresse des tacos de poisson et de crevettes depuis 1992. Plutôt le midi.',''],['Mariscos El Toro Güero','Mariano Abasolo, Pueblo Nuevo','Une grande salle populaire pour les ceviches et les palourdes chocolatas.',''],['NEMI','Francisco I. Madero 565, Esterito','Un menu dégustation autour des produits de la région. Réservez.','Guide Michelin']]},
 guadalajara:{g:['Museo Cabañas, Guadalajara','San Pedro Tlaquepaque','Tequila, Jalisco','Mercado Libertad San Juan de Dios, Guadalajara'],
+ x:['Guadalajara centre historique','Tlaquepaque','Tequila Guadalajara','Guadalajara visite gastronomique'],
  d:[['Hotel Morales','Centre historique','Un grand hôtel ancien, pratique pour visiter le centre à pied.','morales-historical-colonial'],['La Villa del Ensueño','Tlaquepaque','Deux piscines et un vrai petit-déjeuner, à dix minutes à pied des galeries.','la-villa-del-ensueno-boutique'],['Villa Ganz','Près de l’avenue Chapultepec','Des suites dans une villa restaurée, avec jardin.','villa-ganz-boutique']],
  p:'',q:['La torta ahogada et la birria','Un sandwich au porc noyé dans la sauce tomate, et un ragoût de chèvre servi dans son bouillon.'],
  m:[['Birriería David','Mercado Alcalde','Un comptoir de marché pour la birria. Allez-y le matin.','Guide Michelin'],['PalReal','Lope de Vega 113, Arcos Vallarta','Café et cuisine du matin à l’après-midi, avec une mini torta ahogada.','Bib Gourmand 2026'],['Xokol','Ignacio Herrera y Cairo 1375, Santa Tere','Tout autour du maïs, sur une longue table commune. Réservez.','Une étoile Michelin']]},
 veracruz:{g:['Gran Café de la Parroquia, Malecón, Veracruz','San Juan de Ulúa, Veracruz','Zócalo de Veracruz','Zona Arqueológica El Tajín'],
+ x:['','San Juan de Ulúa','','El Tajín'],
  d:[['Hostal de Cortés','Playa Villa del Mar','Un hôtel avec piscine face à la plage, malgré son nom d’auberge.','hostal-de-cortez'],['Gran Hotel Diligencias','Independencia 1115, Centro','L’hôtel classique du centre, avec une piscine au-dessus de la place.'],['Emporio Veracruz','Paseo del Malecón 244','Trois piscines et la vue sur le port et la forteresse.']],
  p:'lechero',q:['Le lechero et les picadas','Le café au lait versé de très haut, avec des galettes de maïs garnies.'],
  m:[['Gran Café de la Parroquia','Insurgentes Veracruzanos 340, Malecón','Le café de tout le monde, face aux bateaux. On appelle le serveur en tapant sur son verre.',''],['Villa Rica','Calz. Mocambo 527, Boca del Río','Poisson, crabe et poulpe en plein air, au bord de l’eau.',''],['Mardel','Blvd. Ávila Camacho 2632','Une cuisine de la mer plus contemporaine, avec la pêche locale.','']]},
 monterrey:{g:['Parque Fundidora, Monterrey','Parque Ecológico Chipinque','La Huasteca, Santa Catarina, Nuevo León','Cascada Cola de Caballo, Santiago, Nuevo León'],
+ x:['','','La Huasteca Monterrey','Cola de Caballo Monterrey'],
  d:[['Holiday Inn Express Fundidora','Centro','À douze minutes à pied du parc Fundidora, avec parking.'],['Galería Plaza Monterrey','Centro','Un hôtel confortable et très bien noté, au centre.'],['Novotel Monterrey Valle','San Pedro Garza García','Dans le quartier des restaurants, plus près des montagnes.']],
  p:'',q:['Le cabrito et la carne asada','Le chevreau grillé à la braise, et le bœuf du week-end, avec des tortillas de blé.'],
  m:[['Tacos Doña Mary La Gritona','Av. Francisco I. Madero Ote, Centro','Des tacos du matin, avec tortillas faites sur place. Fermé l’après-midi.','Bib Gourmand 2026'],['Fonda San Francisco','Gómez Morín 323, San Pedro','Une cuisine mexicaine sans chichis, à San Pedro.','Guide Michelin'],['Pangea','Av. del Roble 660, San Pedro','La grande table de la ville, à la carte ou en menu dégustation.','Une étoile Michelin']]}
 };
 /* À table, sur l'accueil : [photo, plat, ville] */
 const TABLE=[['mole','Le mole negro','oaxaca'],['tacos','L’al pastor','mexico'],['cochinita','La cochinita pibil','merida'],['poisson','Le taco de poisson','lapaz'],['ceviche','La tostada de ceviche','puerto'],['lechero','Le lechero','veracruz']];
+/* Villes où louer une voiture a du sens, et pourquoi */
+const VOIT={lapaz:'Presque indispensable pour rejoindre les plages.',merida:'Pratique pour enchaîner ruines et cénotes.',tulum:'Utile pour Cobá et les cénotes, pas pour la plage.',monterrey:'Pour enchaîner Santiago et La Huasteca.'};
 
 /* Photos : teinte d’attente (c), légende, fichier Wikimedia Commons, auteur, licence, dimensions */
 const P={
@@ -684,7 +701,7 @@ ${FIG('poisson')}
 <h2>L’assurance</h2>
 <p>La loi impose une assurance pour les dommages causés aux autres. Au comptoir, on l’appelle TPL, SLI ou « responsabilidad civil ». Certaines agences l’incluent, d’autres l’ajoutent à l’arrivée, et la facture double.</p>
 <p>Avant de réserver, cherchez « third party liability » dans les conditions. Si la ligne n’y est pas, considérez qu’elle n’est pas comprise. L’assurance de votre carte bancaire couvre en général la voiture louée, pas les tiers.</p>
-${RESA('lapaz')}
+${RESA('lapaz',1)}
 <h2>La caution</h2>
 <p>L’agence bloque une somme sur votre carte, souvent plus de 1 000 dollars si vous refusez son assurance complète. Il faut une carte de crédit au nom du conducteur, avec un plafond suffisant.</p>
 <h2>Avant de démarrer</h2>
@@ -814,9 +831,18 @@ const pBlog=()=>`<div class="blog"><header><h1 tabindex="-1">Articles</h1><div c
 const FIG=k=>`<figure class="dedansfig">${IMG(k,'(max-width:999px) 130vw, 700px')}<figcaption>${P[k].l}. Photo ${P[k].a}, <a href="#/credits">${P[k].li}</a></figcaption></figure>`;
 
 /* ---------- Blocs des guides ---------- */
-const LOGO=(id,nom='')=>LOGOS[id]?`<i class="marque"><img src="${LOGOS[id]}" alt="${nom}"></i>`:nom;
-const offres=n=>[[LIENS.hotel(n),'Hôtels','Booking.com','booking'],[LIENS.activite(n),'Excursions','GetYourGuide','getyourguide'],[LIENS.voiture(),'Voitures','Discover Cars','discovercars']];
-const RESA=k=>`<aside class="resa" style="${co(V[k].r)}"><h3>Réserver à ${V[k].n}</h3>${offres(V[k].n).map(([u,a,b,l])=>`<a href="${u}" ${ext}><b>${a}</b><span>${LOGO(l,b)}</span>${flc}</a>`).join('')}<p>Liens affiliés : si vous réservez, nous touchons une commission. Vous payez le même prix.</p></aside>`;
+/* Partenaires : une signature par bloc. Le logo de GetYourGuide contient déjà son nom, celui de Booking.com est suivi du sien. */
+const NOMP={booking:'Booking.com',getyourguide:'GetYourGuide',discovercars:'Discover Cars'};
+const SIG=id=>`<span class="sign">${LOGOS[id]?`<img class="m-${id}" src="${LOGOS[id]}" alt="${id==='getyourguide'?NOMP[id]:''}" height="22">`:''}${LOGOS[id]&&id==='getyourguide'?'':NOMP[id]}</span>`;
+/* data-b : lien Booking, complété par les dates choisies. data-j et data-n : décalage et nuits d'une étape de voyage */
+const PONT=(u,t,s,id)=>`<a class="pont" href="${u}" ${ext}${id==='booking'?' data-b':''}><span class="pt"><b>${t}</b><span>${s}</span></span>${SIG(id)}<i class="ro">${flc}</i></a>`;
+const hotels=k=>PONT(LIENS.hotel(V[k].n),`Hôtels à ${V[k].n}`,'<span class="px" data-t="Choisir ses dates et comparer les prix">Choisir ses dates et comparer les prix</span>','booking');
+const visites=k=>PONT(LIENS.activite(V[k].n),`Visites et excursions à ${V[k].n}`,'Avec un guide, un transport ou un billet d’entrée','getyourguide');
+const louer=k=>PONT(LIENS.voiture(),'Louer une voiture',VOIT[k]||'Comparer les agences','discovercars');
+const RESA=(k,v)=>`<aside class="resa" style="${co(V[k].r)}"><h3>Préparer ${V[k].n}</h3>${v?louer(k):''}${hotels(k)}${visites(k)}${!v&&VOIT[k]?louer(k):''}<p class="petit">Liens affiliés : si vous réservez, nous touchons une commission. Vous payez le même prix.</p></aside>`;
+const VOYAGEURS='<label class="ch"><span>Voyageurs</span><select data-d="v">'+[1,2,3,4,5,6].map(n=>`<option${n===2?' selected':''}>${n}</option>`).join('')+'</select></label>';
+const DATE=(d,t)=>`<label class="ch nul"><span>${t}</span><input type="date" data-d="${d}"></label>`;
+const DATES=k=>`<form class="dates">${DATE('a','Arrivée')}${DATE('d','Départ')}${VOYAGEURS}<a class="tousb" href="${LIENS.hotel(V[k].n)}" ${ext} data-b>Voir tous les hôtels${flc}</a><p>${SIG('booking')}<span>Lien affilié, au même prix pour vous.</span></p></form>`;
 const CAL=k=>`<ol class="cal" style="${co(V[k].r)}">${MOIS.map((m,i)=>`<li class="n${V[k].m[i]}" style="--i:${i}"><span>${MC[i]}</span><em>${NIV[V[k].m[i]]}</em></li>`).join('')}</ol>`;
 const CALTOUT=()=>`<div class="tbl"><table class="grille"><thead><tr><th>Ville</th>${MC.map(m=>`<th>${m}</th>`).join('')}</tr></thead><tbody>${ORDRE.map(k=>`<tr style="${co(V[k].r)}"><th><a href="#/ville/${k}">${V[k].n}</a></th>${[...V[k].m].map((n,i)=>`<td class="n${n}" style="--i:${i}"><i></i><span class="vh">${NIV[n]}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="leg"><span class="n2"><i></i>Idéal</span><span class="n1"><i></i>Possible</span><span class="n0"><i></i>À éviter</span></p>`;
 const COTE=()=>`<figure class="cote"><div><b>Cancún</b><i></i><span>68 km</span><i></i><b>Playa del Carmen</b><i></i><span>63 km</span><i></i><b>Tulum</b></div></figure>`;
@@ -830,7 +856,7 @@ const LIEUX={};ORDRE.forEach(k=>{const n=V[k].n,m=(id,o)=>LIEUX[k+'~'+cle(id)]={
  D[k].d.forEach(([a,o,t,f])=>m(a,{g:'dormir',n:a,t,q:a+', '+n,o,u:LIENS.fiche(a,f,n)}));
  D[k].m.forEach(([a,o,t])=>m(a,{g:'manger',n:a,t,q:a+', '+o.split(',')[0]+', '+n,o}))});
 const GAR=(k,n)=>`<button type="button" class="gar" data-g="${k}~${cle(n)}" aria-pressed="false" aria-label="Garder ${n.replace(/"/g,'')} dans mon carnet"><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M3 1.500h10v15l-5-4-5 4z"/></svg></button>`;
-const HOT=k=>`<div class="lieux">${D[k].d.map(([n,o,t,f])=>`<div class="lieu">${GAR(k,n)}<h3>${n}</h3>${PLAN(n+', '+V[k].n,o)}<p>${t}</p><a class="res" href="${LIENS.fiche(n,f,V[k].n)}" ${ext}>${LOGO('booking')}Voir sur Booking${flc}</a></div>`).join('')}</div>`;
+const HOT=(k,nu)=>`<div class="lieux">${D[k].d.map(([n,o,t,f])=>`<div class="lieu hotel">${GAR(k,n)}<h3>${n}</h3>${PLAN(n+', '+V[k].n,o)}<p>${t}</p><a class="res" href="${LIENS.fiche(n,f,V[k].n)}" ${ext} data-b aria-label="Voir les prix de ${n} sur Booking.com"><span class="px" data-t="Voir les prix">Voir les prix</span>${flc}</a></div>`).join('')}</div>${nu?'':`<p class="petit aff">${SIG('booking')}<span>Liens affiliés, au même prix pour vous.</span></p>`}`;
 const TAB=k=>`<div class="lieux">${D[k].m.map(([n,o,t,b])=>`<div class="lieu">${GAR(k,n)}<h3>${n}</h3>${PLAN(n+', '+o.split(',')[0]+', '+V[k].n,o)}<p>${t}</p>${b?`<p class="dist">${b}</p>`:''}</div>`).join('')}</div>`;
 const pTable=()=>TABLE.map(([p,n,k])=>`<a class="tu" href="#/ville/${k}" data-vers="manger" style="${co(V[k].r)}"><div class="cad" style="--b:${P[p].c}">${IMG(p,'(max-width:999px) 60vw, 22vw')}</div><b>${n}</b><span>${V[k].n}</span></a>`).join('');
 const autres=L=>`<div class="autres" style="--q:${Math.max(2,L.length)}">${L.map(k=>tuile(k,-1,'(max-width:999px) 90vw, 45vw')).join('')}</div>`;
@@ -839,15 +865,15 @@ function pVille(k){const v=V[k],i=TOUR.indexOf(k),sv=[1,2,3].map(n=>TOUR[(i+n)%1
  <div class="feuille"><div class="dedans"><dl class="faits"><div><dt>Durée</dt><dd>${v.j}</dd></div><div><dt>Quand</dt><dd>${cap(bons(k))}</dd></div><div><dt>Aéroport</dt><dd>${v.a}</dd></div></dl>
  <nav class="sauts" aria-label="Dans ce guide"><a href="#/ville/${k}#voir" data-s="voir">À faire</a><a href="#/ville/${k}#dormir" data-s="dormir">Dormir</a><a href="#/ville/${k}#manger" data-s="manger">Manger</a><a href="#/ville/${k}#mois" data-s="mois">Quand partir</a></nav>
  <div class="pres"><p class="chapo">${v.i}</p><div class="loc"><img src="${CARTE}" width="1040" height="690" alt="Position de ${v.n} sur la carte"><i style="${lieu(k)}"></i></div></div>
- <section class="faire" id="voir"><h2>À faire</h2><div>${v.f.map(([a,b],i)=>`<div><h3>${a}</h3><div><p>${b}</p>${PLAN(D[k].g[i],'Voir sur la carte')}</div>${GAR(k,a)}</div>`).join('')}</div></section>
- <section id="dormir"><h2>Où dormir</h2>${HOT(k)}<p class="petit">Liens affiliés. Choix faits sur l’emplacement et les avis en ligne, sans séjour sur place de notre part.</p></section>
+ <section class="faire" id="voir"><h2>À faire</h2><div>${v.f.map(([a,b],i)=>`<div><h3>${a}</h3><div><p>${b}</p><p class="liens">${PLAN(D[k].g[i],'Voir sur la carte')}${D[k].x[i]?`<a class="vis" href="${LIENS.activite(D[k].x[i])}" ${ext}>Trouver une visite${flc}</a>`:''}</p></div>${GAR(k,a)}</div>`).join('')}</div>${visites(k)}<p class="petit">Liens de visite affiliés, au même prix pour vous.</p></section>
+ <section id="dormir"><h2>Où dormir</h2>${DATES(k)}${HOT(k,1)}<p class="petit">Choix faits sur l’emplacement et les avis en ligne, sans séjour sur place de notre part.</p></section>
  <section id="manger"><h2>Où manger</h2><div class="plat${D[k].p?'':' sans'}">${D[k].p?`<figure><div class="cad" style="--b:${P[D[k].p].c}">${IMG(D[k].p,'(max-width:999px) 100vw, 45vw')}</div></figure>`:''}<div><h3>${D[k].q[0]}</h3><p>${D[k].q[1]}</p></div></div>${TAB(k)}</section>
  <section id="mois"><h2>Mois par mois</h2>${CAL(k)}<p class="savoir">${v.k}</p></section>
- ${RESA(k)}
+ ${VOIT[k]?louer(k)+'<p class="petit">Lien affilié, au même prix pour vous.</p>':''}
  ${vo.length?`<section><h2>${vo.length>1?'Voyages':'Le voyage'} qui ${vo.length>1?'passent':'passe'} par ici</h2><div class="circuits">${vo.map(x=>carteV(x)).join('')}</div></section>`:''}
  ${ar.length?`<section class="faire"><h2>À lire aussi</h2><div>${ar.map(a=>`<a href="#/article/${a}"><h3>${A[a].t}</h3><p>${A[a].d}</p></a>`).join('')}</div></section>`:''}
  <section class="suite"><h2>Ensuite</h2>${autres(sv)}</section><p class="credit">Photo : ${P[k].l}, ${P[k].a}, <a href="#/credits">${P[k].li}</a></p></div></div>
- <nav class="barre" aria-label="Réserver">${offres(v.n).map(([u,a])=>`<a href="${u}" ${ext}>${a}</a>`).join('')}</nav></article>`}
+ <nav class="barre" aria-label="Réserver"><a href="${LIENS.hotel(v.n)}" ${ext} data-b>Voir les hôtels</a><a href="${LIENS.activite(v.n)}" ${ext}>Excursions</a></nav></article>`}
 /* le sommaire vient des <h2> du texte */
 function pArt(id){const a=A[id],som=[];let n=0;const txt=a.h().replace(/<h2(?: id="[^"]*")?>(.*?)<\/h2>/g,(_,t)=>{som.push(['s'+ ++n,t]);return`<h2 id="s${n}">${t}</h2>`}),i=ids.indexOf(id);
  const sv=[...ids.filter(x=>x!==id&&A[x].r===a.r),...[1,2,3,4,5].map(k=>ids[(i+k)%ids.length])].filter((x,j,t)=>x!==id&&t.indexOf(x)===j).slice(0,3),lis=som.map(([i,t])=>`<li><a href="#/article/${id}#${i}" data-s="${i}">${t}</a></li>`).join('');
@@ -883,10 +909,11 @@ function pVoyage(x){const t=T[x],L=villesV(x),sv=tours.filter(y=>y!==x).sort((a,
  return`<article class="lire voy" data-co style="${co(t.c)}"><header><p class="fil"><a href="#/voyages">Voyages</a></p><h1 tabindex="-1">${t.t}</h1><p>${t.d}</p></header>
  <div class="dedans"><dl class="faits"><div><dt>Quand</dt><dd>${cap(moisV(x))}</dd></div><div><dt>Étapes</dt><dd>${L.length>1?`${L.length} villes, ${t.j-1} nuits`:`Une ville, ${t.j-1} nuits`}</dd></div><div><dt>Budget sur place</dt><dd>De ${EUR(t.j*50)} à ${EUR(t.j*104)} € <a href="#/article/budget-voyage-mexique">par personne</a></dd></div></dl>
  <p class="chapo">${t.i}</p>
+ <form class="dates voyd">${DATE('a','Je pars le')}${VOYAGEURS}<p><span class="dv">Les dates de chaque étape et les prix des hôtels suivront.</span><span class="voa">${SIG('booking')}<small>Liens affiliés</small></span></p></form>
  <div class="route"><div class="trace grand">${TRACE(L,1.24,1)}</div><ol>
  <li class="bord"><p>${t.r[0]}</p></li>
- ${t.et.map(([k,n,tx,tr],i)=>{const a=jour,b=jour+=n;const h=D[k].d[0];return`<li class="etape" data-e="${i}"><p class="jours">Jours ${a} à ${b}, ${n} nuit${n>1?'s':''}</p><h2>${V[k].n}</h2><p>${tx}</p><p class="acts"><a href="#/ville/${k}">Le guide</a><a href="#/ville/${k}" data-vers="dormir">${D[k].d.length} hôtels</a><a href="#/ville/${k}" data-vers="manger">Où manger</a></p>
- <a class="nuit" href="${LIENS.fiche(h[0],h[3],V[k].n)}" ${ext}>${LOGO('booking')}<span><b>${h[0]}</b>${h[1]}</span>${flc}</a></li>${tr?`<li class="trajet"><p><b>${MOY[tr[0]]}, ${tr[1]}</b>${tr[2]?` ${tr[2]}`:''}</p></li>`:''}`}).join('')}
+ ${t.et.map(([k,n,tx,tr],i)=>{const a=jour,b=jour+=n;const h=D[k].d[0];return`<li class="etape" data-e="${i}"><p class="jours" data-j="${a-1}" data-n="${n}">Jours ${a} à ${b}, ${n} nuit${n>1?'s':''}</p><h2>${V[k].n}</h2><p>${tx}</p><p class="acts"><a href="#/ville/${k}">Le guide</a><a href="#/ville/${k}" data-vers="dormir">${D[k].d.length} hôtels</a><a href="#/ville/${k}" data-vers="manger">Où manger</a></p>
+ <a class="nuit" href="${LIENS.fiche(h[0],h[3],V[k].n)}" ${ext} data-b data-j="${a-1}" data-n="${n}"><span><b>${h[0]}</b>${h[1]}</span><em>Voir les prix${flc}</em></a></li>${tr?`<li class="trajet"><p><b>${MOY[tr[0]]}, ${tr[1]}</b>${tr[2]?` ${tr[2]}`:''}</p></li>`:''}`}).join('')}
  <li class="bord"><p>${t.r[1]}</p></li></ol></div>
  <section class="note"><h3>À savoir</h3>${t.b.map(b=>`<p>${b}</p>`).join('')}</section>
  <section><h2>Mois par mois</h2><ol class="cal">${MOIS.map((m,i)=>`<li class="n${noteV(x,i)}" style="--i:${i}"><span>${MC[i]}</span><em>${NIV[noteV(x,i)]}</em></li>`).join('')}</ol><p class="savoir">La note retient l’étape la moins favorable du parcours.</p></section>
@@ -895,7 +922,7 @@ function pVoyage(x){const t=T[x],L=villesV(x),sv=tours.filter(y=>y!==x).sort((a,
 
 /* ---------- Carnet et à propos ---------- */
 const GROU={voir:'À voir',dormir:'Dormir',manger:'Manger'};
-const pListe=L=>{const par={};L.forEach(id=>{const l=LIEUX[id];if(l)(par[l.k]??=[]).push(id)});return ORDRE.filter(k=>par[k]).map(k=>`<section style="${co(V[k].r)}"><h2><a href="#/ville/${k}">${V[k].n}</a></h2>${Object.keys(GROU).map(g=>{const S=par[k].filter(id=>LIEUX[id].g===g);return S.length?`<h3>${GROU[g]}</h3><ul>${S.map(id=>{const l=LIEUX[id];return`<li><div><b>${l.n}</b>${PLAN(l.q,l.o)}${l.u?`<a class="plan" href="${l.u}" ${ext}><span>Booking.com</span></a>`:''}</div><button type="button" class="gar" data-g="${id}" aria-pressed="true" aria-label="Retirer ${l.n} du carnet"><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M3 1.500h10v15l-5-4-5 4z"/></svg></button></li>`}).join('')}</ul>`:''}).join('')}</section>`).join('')};
+const pListe=L=>{const par={};L.forEach(id=>{const l=LIEUX[id];if(l)(par[l.k]??=[]).push(id)});return ORDRE.filter(k=>par[k]).map(k=>`<section style="${co(V[k].r)}"><h2><a href="#/ville/${k}">${V[k].n}</a></h2>${Object.keys(GROU).map(g=>{const S=par[k].filter(id=>LIEUX[id].g===g);return S.length?`<h3>${GROU[g]}</h3><ul>${S.map(id=>{const l=LIEUX[id];return`<li><div><b>${l.n}</b>${PLAN(l.q,l.o)}${l.u?`<a class="vis" href="${l.u}" ${ext} data-b>Voir les prix${flc}</a>`:''}</div><button type="button" class="gar" data-g="${id}" aria-pressed="true" aria-label="Retirer ${l.n} du carnet"><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M3 1.500h10v15l-5-4-5 4z"/></svg></button></li>`}).join('')}</ul>`:''}).join('')}</section>`).join('')};
 const pCarnet=()=>`<div class="blog carnet"><header><h1 tabindex="-1">Mon carnet</h1></header><p class="dit">Vos hôtels, restaurants et visites, rangés par ville. Le carnet reste sur cet appareil.</p><div id="c-act" hidden><button type="button" class="bt2" id="c-lien">Copier le lien du carnet</button><button type="button" class="bt2" id="c-imp">Imprimer</button></div><div id="c-liste"></div><div id="c-vide"><p>Il est vide pour l’instant. Dans un guide, touchez le signet à côté d’une adresse pour la retrouver ici.</p><a class="tous" href="#/villes">Choisir une ville</a></div></div>`;
 const pPropos=()=>`<article class="lire prop"><header><h1 tabindex="-1">À propos</h1><p>Ce que ce guide contient, d’où viennent les informations et comment il est financé.</p></header><div class="deux seul"><div class="corps">
 <h2>Le guide</h2><p>Ahorita Mexique parle d’un seul pays. Le site couvre douze villes, avec pour chacune les visites, les hôtels, les restaurants et les bons mois.</p><p>« Ahorita » veut dire « tout de suite » en espagnol du Mexique. En pratique, cela peut aussi vouloir dire dans cinq minutes, ou ce soir.</p>
@@ -1001,14 +1028,14 @@ document.addEventListener('click',e=>{const s=e.target.closest('[data-s]');if(s)
  aller(r)});
 let so,bo;function suivre(){so&&so.disconnect();bo&&bo.disconnect();const l=$$('.som a',page);
  if(l.length){so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)l.forEach(a=>a.classList.toggle('ici',a.dataset.s===e.target.id))}),{rootMargin:'-15% 0px -70% 0px'});l.forEach(a=>so.observe(document.getElementById(a.dataset.s)))}
- const b=$('.barre',page);if(b){const vu=new Set;bo=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vu.add(e.target):vu.delete(e.target));b.classList.toggle('la',!vu.size)});[$('.faits',page),$('#dormir',page),$('.resa',page),$('.suite',page),$('footer')].forEach(e=>bo.observe(e))}}
+ const b=$('.barre',page);if(b){const vu=new Set;bo=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vu.add(e.target):vu.delete(e.target));b.classList.toggle('la',!vu.size)});[$('.faits',page),$('#dormir',page),$('.suite',page),$('footer')].filter(Boolean).forEach(e=>bo.observe(e))}}
 function rendre(retour){const r=lireRoute(),p=PAGE(r);if(!p&&!acc){location.reload();return}
  const premier=ici===null,deja=premier&&p&&page.firstElementChild;
  const poser=()=>{document.body.dataset.p=p?p.type:'accueil';$$('#tete nav a').forEach(a=>a.toggleAttribute('aria-current',!!p&&(a.dataset.r==='articles'&&/^article/.test(r))||(a.dataset.r==='voyages'&&/^voyage/.test(r))));
   document.title=p?p.titre:'Ahorita Mexique : le Mexique, ville par ville';
   if(!p){acc.hidden=false;page.hidden=true;page.innerHTML='';ici=r;if(ANCRES.includes(r)&&retour!==true)vers(document.getElementById(r));else scrollTo(0,memo['']||memo[r]||0);ici='';defile();return}
   if(!deja)page.innerHTML=L(p.html());animer(page);if(p.type==='articles'&&rub)trier(rub);
-  page.classList.toggle('entre',!premier);if(acc)acc.hidden=true;page.hidden=false;ici=r;scrollTo(0,retour===true?memo[r]||0:0);if(viser&&document.getElementById(viser))vers(document.getElementById(viser));viser='';tete.style.setProperty('--lu',0);const cl=$('[data-co]',page);tete.style.setProperty('--co',cl?getComputedStyle(cl).getPropertyValue('--co'):'');suivre();voyager();carnet();defile();if(!premier)$('h1',page).focus({preventScroll:true})};
+  page.classList.toggle('entre',!premier);if(acc)acc.hidden=true;page.hidden=false;ici=r;scrollTo(0,retour===true?memo[r]||0:0);if(viser&&document.getElementById(viser))vers(document.getElementById(viser));viser='';tete.style.setProperty('--lu',0);const cl=$('[data-co]',page);tete.style.setProperty('--co',cl?getComputedStyle(cl).getPropertyValue('--co'):'');suivre();voyager();carnet();dater();defile();if(!premier)$('h1',page).focus({preventScroll:true})};
  const c=clic;clic=null;
  if(document.startViewTransition&&!CALME&&!premier){if(c)c.style.viewTransitionName='photo';
   const tr=document.startViewTransition(()=>{if(c)c.style.viewTransitionName='';poser();const g=!page.hidden&&$('.grande',page);if(g&&c)(g.closest('.lire')?$('img',g):g).style.viewTransitionName='photo'});tr.ready.catch(()=>{});tr.finished.finally(()=>$$('.grande,.grande img').forEach(g=>g.style.viewTransitionName=''))}
@@ -1026,13 +1053,27 @@ const versHTML=L;let garde=[];try{garde=JSON.parse(localStorage.getItem('carnet'
 const ecrit=()=>{try{localStorage.setItem('carnet',JSON.stringify(garde))}catch{}};
 const recu=()=>SEUL?[]:decodeURIComponent(location.hash.slice(1)).split(',').filter(i=>LIEUX[i]);
 function carnet(){$$('.gar').forEach(b=>b.setAttribute('aria-pressed',garde.includes(b.dataset.g)));const n=$('#bk span');n.hidden=!garde.length;n.textContent=garde.length;$('#bk').setAttribute('aria-label',garde.length?`Mon carnet, ${garde.length} adresse${garde.length>1?'s':''}`:'Mon carnet');
- const l=$('#c-liste',page);if(!l)return;const R=recu(),neuf=R.filter(i=>!garde.includes(i)),L=R.length?R:garde;l.innerHTML=(neuf.length?`<p class="recu"><span>On vous a envoyé ce carnet : ${R.length} adresse${R.length>1?'s':''}.</span><button type="button" class="bt2" id="c-plus">Tout ajouter au mien</button></p>`:'')+versHTML(pListe(L));$('#c-vide').hidden=L.length>0;$('#c-act').hidden=!garde.length;$('#c-lien').hidden=SEUL;$$('.gar',l).forEach(b=>b.setAttribute('aria-pressed',garde.includes(b.dataset.g)));$$('h2',l).forEach(h=>h.classList.add('vu'))}
+ const l=$('#c-liste',page);if(!l)return;const R=recu(),neuf=R.filter(i=>!garde.includes(i)),L=R.length?R:garde;l.innerHTML=(neuf.length?`<p class="recu"><span>On vous a envoyé ce carnet : ${R.length} adresse${R.length>1?'s':''}.</span><button type="button" class="bt2" id="c-plus">Tout ajouter au mien</button></p>`:'')+versHTML(pListe(L));$('#c-vide').hidden=L.length>0;$('#c-act').hidden=!garde.length;$('#c-lien').hidden=SEUL;$$('.gar',l).forEach(b=>b.setAttribute('aria-pressed',garde.includes(b.dataset.g)));$$('h2',l).forEach(h=>h.classList.add('vu'));dater()}
 document.addEventListener('click',e=>{const g=e.target.closest('.gar');if(g){const i=g.dataset.g;garde=garde.includes(i)?garde.filter(x=>x!==i):[...garde,i];ecrit();
   if(garde.includes(i)&&!CALME)g.animate([{transform:'scale(1)'},{transform:'scale(1.35)'},{transform:'scale(1)'}],{duration:380,easing:'cubic-bezier(.2,.75,.15,1)'});
   carnet();return}
  if(e.target.id==='c-plus'){garde=[...new Set([...garde,...recu()])];ecrit();history.replaceState(null,'',new URL(CHEMIN('carnet'),RACINE));carnet()}
  if(e.target.id==='c-imp')print();
  if(e.target.id==='c-lien'){const b=e.target,u=new URL(CHEMIN('carnet'),RACINE)+'#'+garde.join(','),dit=t=>{b.textContent=t;setTimeout(()=>b.textContent='Copier le lien du carnet',2200)};navigator.clipboard?navigator.clipboard.writeText(u).then(()=>dit('Lien copié'),()=>dit('Copie impossible')):dit('Copie impossible')}});
+
+/* ---------- Dates : choisies une fois, reportées sur tous les liens Booking ---------- */
+let S={v:2};try{S={v:2,...JSON.parse(localStorage.getItem('dates')||'{}')}}catch{}
+const iso=(d,n=0)=>{const x=new Date(d+'T12:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)},auj=()=>new Intl.DateTimeFormat('en-CA').format(new Date());
+if(S.a&&S.a<auj())S={v:S.v};
+const du=(a,d)=>{const[,m,j]=a.split('-').map(Number),[,n,l]=d.split('-').map(Number),J=x=>x===1?'1er':x;return m===n?`du ${J(j)} au ${J(l)} ${MOIS[m-1]}`:`du ${J(j)} ${MOIS[m-1]} au ${J(l)} ${MOIS[n-1]}`};
+function dater(){const ok=S.a&&S.d;
+ $$('[data-d]',page).forEach(c=>{const k=c.dataset.d;if(k==='v')c.value=S.v;else{c.value=S[k]||'';c.min=k==='d'&&S.a?iso(S.a,1):auj();c.parentNode.classList.toggle('nul',!S[k])}});
+ $$('a[data-b]').forEach(l=>{const u=new URL(l.href),n=+l.dataset.n,a=S.a&&(n?iso(S.a,+l.dataset.j):S.a),d=n?a&&iso(a,n):S.d;for(const[k,v]of[['checkin',a&&d&&a],['checkout',a&&d],['group_adults',a&&d&&S.v],['no_rooms',a&&d&&Math.ceil(S.v/2)]])v?u.searchParams.set(k,v):u.searchParams.delete(k);l.href=u});
+ $$('.px').forEach(p=>p.textContent=ok?'Voir les prix '+du(S.a,S.d):p.dataset.t);
+ $$('.jours[data-n]',page).forEach(p=>{p.dataset.t??=p.textContent;const n=+p.dataset.n,a=S.a&&iso(S.a,+p.dataset.j);p.textContent=a?cap(du(a,iso(a,n)))+`, ${n} nuit${n>1?'s':''}`:p.dataset.t});
+ const dv=$('.dv',page);if(dv)dv.textContent=S.a?'Les liens d’hôtels ouvrent Booking.com aux bonnes dates, étape par étape.':'Les dates de chaque étape et les prix des hôtels suivront.'}
+document.addEventListener('change',e=>{const c=e.target.closest('[data-d]');if(!c)return;const k=c.dataset.d;S[k]=k==='v'?+c.value:c.value;if(k!=='v'){if(S.a&&(!S.d||S.d<=S.a))S.d=iso(S.a,3);if(!S.a)delete S.d}try{localStorage.setItem('dates',JSON.stringify(S))}catch{}dater()});
+document.addEventListener('submit',e=>{if(e.target.matches('.dates'))e.preventDefault()});
 
 /* ---------- Voyages : la phrase, la liste et la carte ---------- */
 let oe;const REP={'7':[5,8],'10':[9,11],'14':[12,16],'21':[18,30]};

@@ -248,7 +248,7 @@ ${FIG('poisson')}
 <h2>L’assurance</h2>
 <p>La loi impose une assurance pour les dommages causés aux autres. Au comptoir, on l’appelle TPL, SLI ou « responsabilidad civil ». Certaines agences l’incluent, d’autres l’ajoutent à l’arrivée, et la facture double.</p>
 <p>Avant de réserver, cherchez « third party liability » dans les conditions. Si la ligne n’y est pas, considérez qu’elle n’est pas comprise. L’assurance de votre carte bancaire couvre en général la voiture louée, pas les tiers.</p>
-${RESA('lapaz')}
+${RESA('lapaz',1)}
 <h2>La caution</h2>
 <p>L’agence bloque une somme sur votre carte, souvent plus de 1 000 dollars si vous refusez son assurance complète. Il faut une carte de crédit au nom du conducteur, avec un plafond suffisant.</p>
 <h2>Avant de démarrer</h2>
