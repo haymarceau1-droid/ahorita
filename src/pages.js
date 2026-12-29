@@ -6,7 +6,7 @@ const bons=k=>{const m=[...V[k].m].map(Number),o=[],at=j=>m[(j+12)%12]===2;for(l
 const CHEMIN=r=>{const[t,i]=r.split('/');return r===''?'./':t==='ville'?`villes/${i}/`:t==='article'?`articles/${i}/`:t==='articles'||t==='credits'?t+'/':'./#'+t};
 const L=h=>h.replace(/href="#\/([^"]*)"/g,(_,r)=>`href="${SEUL?'#/'+r:CHEMIN(r)}" data-r="${r}"`);
 /* Photos : vraie balise <img> avec src. grand = photo plein écran. Si un fichier échoue, on tente l’autre taille. */
-const FOC={lapaz:'70% 50%',tulum:'80% 40%',vallarta:'66% 40%',mexico:'50% 60%',merida:'38% 50%',cancun:'58% 40%',puerto:'62% 60%',oaxaca:'8% 40%',monterrey:'66% 60%',veracruz:'52% 50%',playa:'42% 40%',wabi:'50% 50%',ruines:'50% 50%',baleine:'45% 40%',tacos:'45% 55%',route:'35% 50%'};
+const FOC={lapaz:'70% 50%',tulum:'80% 40%',vallarta:'66% 40%',mexico:'50% 60%',merida:'38% 50%',cancun:'58% 40%',puerto:'62% 60%',oaxaca:'8% 40%',monterrey:'66% 60%',veracruz:'52% 50%',playa:'42% 40%',wabi:'50% 50%',ruines:'50% 50%',baleine:'45% 40%',tacos:'45% 55%',route:'35% 50%',mole:'60% 50%',cochinita:'60% 30%',poisson:'40% 50%',ceviche:'45% 45%',lechero:'45% 50%'};
 const IMG=(k,z='100vw',grand)=>{const p=P[k],[a,b]=SRC[k];return`<img src="${grand&&SEUL?a:b}"${SEUL?'':` srcset="${b} 760w, ${a} ${p.w}w" sizes="${z}"`} width="${p.w}" height="${p.h}" alt="${p.l}" style="object-position:${FOC[k]};--b:${p.c}"${grand||SEUL?'':' loading="lazy"'} data-i="${k}">`};
 const LIG=n=>n==='La Paz'?[n]:n==='Playa del Carmen'?['Playa del','Carmen']:n.split(' ');
 const flc='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6.500 4H16v9.500"/></svg>';
@@ -43,13 +43,22 @@ const RESA=k=>`<aside class="resa" style="${co(V[k].r)}"><h3>Réserver à ${V[k]
 const CAL=k=>`<ol class="cal" style="${co(V[k].r)}">${MOIS.map((m,i)=>`<li class="n${V[k].m[i]}" style="--i:${i}"><span>${MC[i]}</span><em>${NIV[V[k].m[i]]}</em></li>`).join('')}</ol>`;
 const CALTOUT=()=>`<div class="tbl"><table class="grille"><thead><tr><th>Ville</th>${MC.map(m=>`<th>${m}</th>`).join('')}</tr></thead><tbody>${ORDRE.map(k=>`<tr style="${co(V[k].r)}"><th><a href="#/ville/${k}">${V[k].n}</a></th>${[...V[k].m].map((n,i)=>`<td class="n${n}" style="--i:${i}"><i></i><span class="vh">${NIV[n]}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="leg"><span class="n2"><i></i>Idéal</span><span class="n1"><i></i>Possible</span><span class="n0"><i></i>À éviter</span></p>`;
 const COTE=()=>`<figure class="cote"><div><b>Cancún</b><i></i><span>68 km</span><i></i><b>Playa del Carmen</b><i></i><span>63 km</span><i></i><b>Tulum</b></div></figure>`;
+/* un lieu : nom, adresse (vers la carte), description, lien */
+const pin='<svg class="pin" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.500S3 10 3 6.300a5 5 0 0 1 10 0C13 10 8 14.500 8 14.500Z"/><circle cx="8" cy="6.300" r="1.700"/></svg>';
+const PLAN=(q,t)=>`<a class="plan" href="${LIENS.carte(q)}" target="_blank" rel="noopener">${pin}<span>${t}</span></a>`;
+const HOT=k=>`<div class="lieux">${D[k].d.map(([n,o,t,f])=>`<div class="lieu"><h3>${n}</h3>${PLAN(n+', '+V[k].n,o)}<p>${t}</p><a class="res" href="${LIENS.fiche(n,f,V[k].n)}" ${ext}>Voir sur Booking${flc}</a></div>`).join('')}</div>`;
+const TAB=k=>`<div class="lieux">${D[k].m.map(([n,o,t,b])=>`<div class="lieu"><h3>${n}</h3>${PLAN(n+', '+o.split(',')[0]+', '+V[k].n,o)}<p>${t}</p>${b?`<p class="dist">${b}</p>`:''}</div>`).join('')}</div>`;
+const pTable=()=>TABLE.map(([p,n,k])=>`<a class="tu" href="#/ville/${k}" data-vers="manger" style="${co(V[k].r)}"><div class="cad" style="--b:${P[p].c}">${IMG(p,'(max-width:999px) 60vw, 22vw')}</div><b>${n}</b><span>${V[k].n}</span></a>`).join('');
 const autres=L=>`<div class="autres" style="--q:${Math.max(2,L.length)}">${L.map(k=>tuile(k,-1,'(max-width:999px) 90vw, 45vw')).join('')}</div>`;
 function pVille(k){const v=V[k],i=TOUR.indexOf(k),sv=[1,2,3].map(n=>TOUR[(i+n)%12]),ar=ids.filter(a=>A[a].v.includes(k)),L=LIG(v.n);
  return`<article class="ville" data-co style="${co(v.r)}"><header class="ouv" style="--b:${P[k].c}"><figure class="grande">${IMG(k,'(max-width:999px) 200vw, 100vw',1)}</figure><div class="ti"><h1 tabindex="-1" style="--n:${v.n.length};--l:${Math.max(...L.map(x=>x.length))}">${L.join(' <br>')}</h1><p>${v.t}</p></div></header>
  <div class="feuille"><div class="dedans"><dl class="faits"><div><dt>Durée</dt><dd>${v.j}</dd></div><div><dt>Quand</dt><dd>${cap(bons(k))}</dd></div><div><dt>Aéroport</dt><dd>${v.a}</dd></div></dl>
+ <nav class="sauts" aria-label="Dans ce guide"><a href="#/ville/${k}#voir" data-s="voir">À faire</a><a href="#/ville/${k}#dormir" data-s="dormir">Dormir</a><a href="#/ville/${k}#manger" data-s="manger">Manger</a><a href="#/ville/${k}#mois" data-s="mois">Quand partir</a></nav>
  <div class="pres"><p class="chapo">${v.i}</p><div class="loc"><img src="${CARTE}" width="1040" height="690" alt="Position de ${v.n} sur la carte"><i style="${lieu(k)}"></i></div></div>
- <section class="faire"><h2>À faire</h2><div>${v.f.map(([a,b])=>`<div><h3>${a}</h3><p>${b}</p></div>`).join('')}</div></section>
- <section><h2>Mois par mois</h2>${CAL(k)}<p class="savoir">${v.k}</p></section>
+ <section class="faire" id="voir"><h2>À faire</h2><div>${v.f.map(([a,b],i)=>`<div><h3>${a}</h3><div><p>${b}</p>${PLAN(D[k].g[i],'Voir sur la carte')}</div></div>`).join('')}</div></section>
+ <section id="dormir"><h2>Où dormir</h2>${HOT(k)}<p class="petit">Liens affiliés. Choix faits sur l’emplacement et les avis en ligne, sans séjour sur place de notre part.</p></section>
+ <section id="manger"><h2>Où manger</h2><div class="plat${D[k].p?'':' sans'}">${D[k].p?`<figure><div class="cad" style="--b:${P[D[k].p].c}">${IMG(D[k].p,'(max-width:999px) 100vw, 45vw')}</div></figure>`:''}<div><h3>${D[k].q[0]}</h3><p>${D[k].q[1]}</p></div></div>${TAB(k)}</section>
+ <section id="mois"><h2>Mois par mois</h2>${CAL(k)}<p class="savoir">${v.k}</p></section>
  ${RESA(k)}
  ${ar.length?`<section class="faire"><h2>À lire aussi</h2><div>${ar.map(a=>`<a href="#/article/${a}"><h3>${A[a].t}</h3><p>${A[a].d}</p></a>`).join('')}</div></section>`:''}
  <section class="suite"><h2>Ensuite</h2>${autres(sv)}</section><p class="credit">Photo : ${P[k].l}, ${P[k].a}, <a href="#/credits">${P[k].li}</a></p></div></div>
@@ -68,10 +77,10 @@ const pCred=()=>`<article class="lire cred"><header><h1 tabindex="-1">Crédits p
 /* ---------- Une adresse → un titre, une description, une page ---------- */
 const NOM='Ahorita Mexique';
 function PAGE(r){const[t,id]=r.split('/');
- if(t==='ville'&&V[id])return{type:'ville',titre:`${V[id].n} : que faire, quand partir | ${NOM}`,desc:V[id].t+' À voir, meilleure période et conseils pratiques.',html:()=>pVille(id),photo:id};
+ if(t==='ville'&&V[id])return{type:'ville',titre:`${V[id].n} : que faire, où dormir, où manger | ${NOM}`,desc:V[id].t+' À voir, meilleure période et conseils pratiques.',html:()=>pVille(id),photo:id};
  if(t==='article'&&A[id])return{type:'article',titre:`${A[id].t} | ${NOM}`,desc:A[id].d,html:()=>pArt(id),photo:A[id].s};
  if(t==='articles')return{type:'articles',titre:`Articles et itinéraires au Mexique | ${NOM}`,desc:'Itinéraires, comparatifs, saisons et conseils pratiques pour préparer un voyage au Mexique.',html:pBlog,photo:ids.length&&A[ids[0]].s};
  if(t==='credits')return{type:'credits',titre:`Crédits photo | ${NOM}`,desc:'Auteurs et licences des photos du site.',html:pCred};
  return null}
 const ROUTES=()=>['articles',...ids.map(i=>'article/'+i),...ORDRE.map(k=>'ville/'+k),'credits'];
-const FENTES={points:pPoints,fiches:pFiches,arts:pArts,gal:pGal,faq:pFaq,wabi:()=>IMG('wabi','(max-width:999px) 110vw, 50vw')+`<figcaption>${P.wabi.l}</figcaption>`,fin:()=>IMG('veracruz','100vw')};
+const FENTES={tables:pTable,points:pPoints,fiches:pFiches,arts:pArts,gal:pGal,faq:pFaq,wabi:()=>IMG('wabi','(max-width:999px) 110vw, 50vw')+`<figcaption>${P.wabi.l}</figcaption>`,fin:()=>IMG('veracruz','100vw')};

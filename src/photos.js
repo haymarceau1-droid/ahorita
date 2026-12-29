@@ -153,6 +153,51 @@ const P={
   "w": 1502,
   "h": 719
  },
+ "mole": {
+  "c": "#a68155",
+  "l": "Un mole negro et son riz",
+  "f": "Mole negro mexicano con arroz.jpg",
+  "a": "Kjkszpj123",
+  "li": "CC BY-SA 4.0",
+  "w": 788,
+  "h": 720
+ },
+ "cochinita": {
+  "c": "#9a643e",
+  "l": "Cochinita pibil, haricots et oignons rouges",
+  "f": "Cochinita pibil yucateca.jpg",
+  "a": "Wotancito",
+  "li": "CC BY-SA 4.0",
+  "w": 642,
+  "h": 660
+ },
+ "poisson": {
+  "c": "#8d7273",
+  "l": "Tacos de poisson de Basse-Californie",
+  "f": "Tacos de pescado estilo Ensenada.jpg",
+  "a": "Alejandra Mendoza Santillan",
+  "li": "CC BY-SA 4.0",
+  "w": 1188,
+  "h": 888
+ },
+ "ceviche": {
+  "c": "#806a54",
+  "l": "Tostada de ceviche de crevettes à la mangue",
+  "f": "Tostada de ceviche de camarón con mango.jpg",
+  "a": "Pequeño mar",
+  "li": "CC BY-SA 4.0",
+  "w": 1188,
+  "h": 888
+ },
+ "lechero": {
+  "c": "#948e82",
+  "l": "Un lechero au Gran Café de la Parroquia",
+  "f": "Gran café de la Parroquia 04.jpg",
+  "a": "WendyAvilesR",
+  "li": "CC BY-SA 4.0",
+  "w": 660,
+  "h": 740
+ },
  "volcan": {
   "l": "Le Popocatépetl, au sud-est de Mexico",
   "f": "Mexico-Popocatepetl.jpg",

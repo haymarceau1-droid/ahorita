@@ -1,6 +1,9 @@
 /* ---- Liens de réservation : remplacer chaque adresse par le lien affilié ---- */
 const LIENS={
   hotel:v=>'https://www.booking.com/searchresults.fr.html?ss='+encodeURIComponent(v+', Mexique'),
+  /* fiche d'un hôtel précis : ajouter ici l'identifiant affilié Booking (aid) */
+  fiche:(nom,f,v)=>f?`https://www.booking.com/hotel/mx/${f}.fr.html`:'https://www.booking.com/searchresults.fr.html?ss='+encodeURIComponent(nom+', '+v+', Mexique'),
+  carte:q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q),
   activite:v=>'https://www.getyourguide.fr/s/?q='+encodeURIComponent(v),
   voiture:()=>'https://www.discovercars.com/fr'
 };

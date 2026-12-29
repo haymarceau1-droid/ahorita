@@ -27,13 +27,14 @@ Ajouter une entrée dans `src/articles.js`, sur le modèle des autres. Sa page, 
 | `e` | l'essentiel, en trois points |
 | `s` | photo (une clé de `src/photos.js`) |
 | `v` | villes citées |
-| `h` | texte ; `RESA('ville')` insère le bloc de réservation, `FIG('photo')` une photo |
+| `h` | texte ; `RESA('ville')` insère le bloc de réservation, `FIG('photo')` une photo, `HOT('ville')` les hôtels et `TAB('ville')` les restaurants d'une ville |
 
 ### Fichiers
 
 | Fichier | Contenu |
 | --- | --- |
 | `src/data.js` | Liens de réservation (`LIENS`) et guides des 12 villes |
+| `src/adresses.js` | Hôtels, restaurants et lieux à montrer sur la carte, ville par ville |
 | `src/articles.js` | Articles et questions pratiques |
 | `src/pages.js` | Gabarits des pages, couleurs des régions et rubriques (`COUL`) |
 | `src/photos.js` | Teinte d'attente, légende, auteur et licence de chaque photo |
@@ -49,6 +50,8 @@ Toutes les photos partagent le même étalonnage (lumière basse, ombres froides
 
 ## À faire avant l'ouverture au public
 
+- Ajouter l'identifiant affilié Booking dans `LIENS.fiche` (`src/data.js`) : il s'applique à tous les hôtels.
+- Vérifier que chaque adresse de `src/adresses.js` est toujours ouverte.
 - Remplacer les adresses de `LIENS` par les liens affiliés.
 - Relire les textes et les périodes conseillées.
 - Renseigner `SITE` dans `build.mjs`.

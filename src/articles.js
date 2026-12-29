@@ -109,18 +109,25 @@ ${FIG('puerto')}
 <p class="chapo">La cuisine mexicaine change tous les 300 kilomètres. Voici ce qu’il faut commander là où vous êtes, plutôt que des tacos au poulet partout.</p>
 <h2>Mexico</h2>
 <p>Les <strong>tacos al pastor</strong> : du porc mariné, cuit à la broche verticale et servi avec un peu d’ananas. La technique vient des immigrés libanais et de leur chawarma. On les mange plutôt le soir. Le matin, essayez les <strong>tlacoyos</strong>, des galettes de maïs bleu fourrées aux fèves.</p>
+${TAB('mexico')}
 <h2>Oaxaca</h2>
 <p>Le <strong>mole negro</strong>, une sauce au cacao et aux piments grillés qui demande une journée de travail. La <strong>tlayuda</strong>, une grande galette croustillante garnie de haricots, de fromage filé et de viande. Et si vous êtes curieux, les <strong>chapulines</strong>, des sauterelles grillées au citron et au piment.</p>
-${FIG('oaxaca')}
+${FIG('mole')}
+${TAB('oaxaca')}
 <h2>Mérida et le Yucatán</h2>
 <p>La <strong>cochinita pibil</strong>, du porc à l’orange amère cuit plusieurs heures dans des feuilles de bananier. On la trouve surtout le matin. Les <strong>papadzules</strong>, des tortillas à l’œuf nappées d’une sauce aux graines de courge, se mangent toute la journée.</p>
 <p>Attention à la sauce au habanero : elle est posée sur la table, elle est claire, et c’est la plus forte du pays.</p>
+${TAB('merida')}
 <h2>Guadalajara</h2>
 <p>La <strong>torta ahogada</strong>, un sandwich au porc noyé dans la sauce tomate. La <strong>birria</strong>, un ragoût de chèvre ou de bœuf servi dans son bouillon.</p>
+${TAB('guadalajara')}
 <h2>Monterrey</h2>
 <p>Le <strong>cabrito</strong>, du chevreau grillé entier à la braise, et la <strong>carne asada</strong> du week-end, avec des tortillas de blé.</p>
+${TAB('monterrey')}
 <h2>Sur les côtes</h2>
 <ul><li><strong>Veracruz</strong> : le poisson à la veracruzana, avec tomates, olives et câpres.</li><li><strong>La Paz</strong> : les tacos de poisson panés, et les grosses palourdes appelées almejas chocolatas.</li><li><strong>Puerto Vallarta</strong> : le pescado zarandeado, ouvert en deux, mariné et grillé.</li><li><strong>Cancún et Playa</strong> : quittez le front de mer, les taquerías du centre sont meilleures et moins chères.</li></ul>
+${FIG('poisson')}
+<p>Les adresses précises sont dans les guides de <a href="#/ville/veracruz">Veracruz</a>, <a href="#/ville/lapaz">La Paz</a>, <a href="#/ville/vallarta">Puerto Vallarta</a>, <a href="#/ville/puerto">Puerto Escondido</a> et <a href="#/ville/cancun">Cancún</a>.</p>
 <h2>Le piment et l’estomac</h2>
 <p>Presque tout est servi sans piment : c’est vous qui ajoutez la sauce. Goûtez-en une goutte d’abord. Pour demander si ça pique : « ¿Pica mucho? »</p>
 <p>Pour la nourriture de rue, choisissez un stand où les gens font la queue et où la viande est cuite devant vous. Buvez de l’eau en bouteille ou filtrée.</p>
@@ -165,11 +172,13 @@ ${COTE()}
 </tbody></table></div>
 <h2 id="s3">Cancún</h2>
 <p>L’aéroport est à une demi-heure de la plage. C’est là que se trouvent la plupart des hôtels tout compris. La zone hôtelière ressemble à beaucoup d’autres stations balnéaires : passez au moins une soirée au centre et une journée à <a href="#/ville/cancun">Isla Mujeres</a>.</p>
-${RESA('cancun')}
+${HOT('cancun')}
 <h2 id="s4">Playa del Carmen</h2>
 <p>Le ferry de Cozumel part du centre et les minibus collectifs longent la côte toute la journée. On rentre dîner à pied. La plage est plus étroite qu’à Cancún, et la Quinta Avenida est très touristique.</p>
+${HOT('playa')}
 <h2 id="s5">Tulum</h2>
 <p>Dormez-y pour arriver aux ruines et aux cénotes avant les groupes. Les hôtels du bord de mer sont chers, et la route de la plage est souvent embouteillée. Deux ou trois nuits suffisent.</p>
+${HOT('tulum')}
 <aside class="note"><h3>Vérifiez les sargasses avant de réserver « vue mer »</h3><p>Ces algues brunes touchent surtout la côte entre le printemps et la fin de l’été. Si vous partez à cette période, prenez un logement avec piscine.</p></aside>
 <h2 id="s6">Pour dix jours</h2>
 <p>Une nuit à Cancún si votre vol arrive tard, cinq à Playa, trois à Tulum. Vous ne changez d’hôtel que deux fois.</p>`,

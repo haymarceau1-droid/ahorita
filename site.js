@@ -1,7 +1,10 @@
-const SEUL=false,CARTE="photos/carte-m.webp",SRC={"baleine":["photos/baleine.webp","photos/baleine-m.webp"],"cancun":["photos/cancun.webp","photos/cancun-m.webp"],"guadalajara":["photos/guadalajara.webp","photos/guadalajara-m.webp"],"lapaz":["photos/lapaz.webp","photos/lapaz-m.webp"],"merida":["photos/merida.webp","photos/merida-m.webp"],"mexico":["photos/mexico.webp","photos/mexico-m.webp"],"monterrey":["photos/monterrey.webp","photos/monterrey-m.webp"],"oaxaca":["photos/oaxaca.webp","photos/oaxaca-m.webp"],"playa":["photos/playa.webp","photos/playa-m.webp"],"puerto":["photos/puerto.webp","photos/puerto-m.webp"],"route":["photos/route.webp","photos/route-m.webp"],"ruines":["photos/ruines.webp","photos/ruines-m.webp"],"tacos":["photos/tacos.webp","photos/tacos-m.webp"],"tulum":["photos/tulum.webp","photos/tulum-m.webp"],"vallarta":["photos/vallarta.webp","photos/vallarta-m.webp"],"veracruz":["photos/veracruz.webp","photos/veracruz-m.webp"],"wabi":["photos/wabi.webp","photos/wabi-m.webp"]};
+const SEUL=false,CARTE="photos/carte-m.webp",SRC={"baleine":["photos/baleine.webp","photos/baleine-m.webp"],"cancun":["photos/cancun.webp","photos/cancun-m.webp"],"ceviche":["photos/ceviche.webp","photos/ceviche-m.webp"],"cochinita":["photos/cochinita.webp","photos/cochinita-m.webp"],"guadalajara":["photos/guadalajara.webp","photos/guadalajara-m.webp"],"lapaz":["photos/lapaz.webp","photos/lapaz-m.webp"],"lechero":["photos/lechero.webp","photos/lechero-m.webp"],"merida":["photos/merida.webp","photos/merida-m.webp"],"mexico":["photos/mexico.webp","photos/mexico-m.webp"],"mole":["photos/mole.webp","photos/mole-m.webp"],"monterrey":["photos/monterrey.webp","photos/monterrey-m.webp"],"oaxaca":["photos/oaxaca.webp","photos/oaxaca-m.webp"],"playa":["photos/playa.webp","photos/playa-m.webp"],"poisson":["photos/poisson.webp","photos/poisson-m.webp"],"puerto":["photos/puerto.webp","photos/puerto-m.webp"],"route":["photos/route.webp","photos/route-m.webp"],"ruines":["photos/ruines.webp","photos/ruines-m.webp"],"tacos":["photos/tacos.webp","photos/tacos-m.webp"],"tulum":["photos/tulum.webp","photos/tulum-m.webp"],"vallarta":["photos/vallarta.webp","photos/vallarta-m.webp"],"veracruz":["photos/veracruz.webp","photos/veracruz-m.webp"],"wabi":["photos/wabi.webp","photos/wabi-m.webp"]};
 /* ---- Liens de réservation : remplacer chaque adresse par le lien affilié ---- */
 const LIENS={
   hotel:v=>'https://www.booking.com/searchresults.fr.html?ss='+encodeURIComponent(v+', Mexique'),
+  /* fiche d'un hôtel précis : ajouter ici l'identifiant affilié Booking (aid) */
+  fiche:(nom,f,v)=>f?`https://www.booking.com/hotel/mx/${f}.fr.html`:'https://www.booking.com/searchresults.fr.html?ss='+encodeURIComponent(nom+', '+v+', Mexique'),
+  carte:q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q),
   activite:v=>'https://www.getyourguide.fr/s/?q='+encodeURIComponent(v),
   voiture:()=>'https://www.discovercars.com/fr'
 };
@@ -71,6 +74,64 @@ monterrey:{n:"Monterrey",r:"Nord",e:["Montagne","Culture"],g:[-100.31,25.67],m:"
  k:"De juin à août, il fait souvent plus de 35 °C. Marchez tôt le matin ou venez à une autre saison."}
 };
 const ORDRE=['cancun','playa','tulum','merida','mexico','oaxaca','puerto','vallarta','guadalajara','lapaz','veracruz','monterrey'];
+
+/* Adresses précises, ville par ville.
+   g : lieu cherché sur la carte pour chacune des quatre visites de data.js, dans le même ordre
+   d : hôtels [nom, où, description, fiche Booking]. Sans fiche, le lien lance une recherche Booking au nom de l'hôtel
+   p : photo du plat (clé de photos.js), q : [spécialité, explication]
+   m : tables [nom, adresse, description, distinction] */
+const D={
+cancun:{g:['Playa Norte, Isla Mujeres','Museo Maya de Cancún','Playa Delfines, Cancún','Parque de las Palapas, Cancún'],
+ d:[['Hotel y Suites Nader','El Centro','Un hôtel simple et bien noté, à distance des grands complexes de la plage.'],['Ixum, Casa Hotel Boutique','El Centro','Une petite adresse avec piscine et jardin, au calme.'],['Florita 39','Isla Mujeres','À deux minutes à pied de Playa Norte, la plus belle plage de l’île.']],
+ p:'ceviche',q:['Le ceviche et le poisson grillé','Du poisson ou des crevettes marinés au citron vert, servis sur une tostada croustillante.'],
+ m:[['Kiosco Verde','Av. López Portillo, SM 84, Puerto Juárez','Une maison familiale de fruits de mer ouverte en 1974, près du ferry d’Isla Mujeres.','Guide Michelin'],['La Casa de las Mayoras','C. Miguel Hidalgo Donceles 28, SM 64','Une cuisine mexicaine traditionnelle, loin de la zone hôtelière.','Guide Michelin']]},
+playa:{g:['Ferry Cozumel, Playa del Carmen','Cenote Azul, Playa del Carmen','Playa Akumal','Calle 2 Norte, Playa del Carmen'],
+ d:[['Hotel Lunata','Quinta Avenida','Un petit hôtel de style hacienda, à une rue de la plage.','lunata'],['Tukan Hotel','Quinta Avenida','Des chambres autour d’un jardin tropical, à quelques minutes de la mer.','el-tukan-beach-club'],['Senses Quinta Avenida','Quinta Avenida','Piscine à débordement et chambres avec jacuzzi. Réservé aux adultes.','artisan-the-handmade-collection']],
+ p:'tacos',q:['Les tacos al pastor du soir','Du porc mariné, cuit à la broche. On y va tard, après la plage.'],
+ m:[['El Fogón','Av. Constituyentes','La taquería où tout le monde fait la queue. Al pastor et bœuf grillé, service rapide.','Citée par le Guide Michelin'],['Axiote Cocina de México','C. 34 Norte 128, Gonzalo Guerrero','Une cuisine mexicaine plus travaillée, à prix raisonnable.','Bib Gourmand 2026']]},
+tulum:{g:['Zona Arqueológica de Tulum','Gran Cenote, Tulum','Reserva de la Biosfera Sian Ka’an, Tulum','Zona Arqueológica de Cobá'],
+ d:[['Posada 06','Tulum pueblo','Un petit hôtel moderne au village, pratique pour les cénotes et les bus.','posada-06-tulum'],['Una Vida','Tulum, côté jungle','Des logements avec balcon autour d’une piscine, au milieu des arbres.','una-vida'],['Cabañas Tulum','Zone hôtelière','Les pieds dans le sable, avec piscine. Le budget est celui du bord de mer.','cabanas-tulum']],
+ p:'cochinita',q:['La cochinita pibil','Du porc à l’orange amère et au rocou, cuit lentement dans des feuilles de bananier. À manger le matin.'],
+ m:[['Cetli','Carr. Tulum-Cobá km 2,5','Des moles et des recettes du centre du pays, à l’écart de la route de la plage.','Bib Gourmand 2026'],['Mestixa','Av. Satélite, Tulum pueblo','Une cantine du village qui mélange le Mexique et l’Asie.','Bib Gourmand 2026']]},
+merida:{g:['Paseo de Montejo, Mérida','Zona Arqueológica de Uxmal','Mercado Lucas de Gálvez, Mérida','Convento de San Antonio de Padua, Izamal'],
+ d:[['Hotel Colonial de Mérida','Centro','À deux rues de la cathédrale, avec une cour et une petite piscine.','colonial-de-merida'],['Hotel Caribe','Centro','Un bâtiment ancien à trois minutes de la place, piscine à l’étage.','caribe-merida-yucatan'],['Hotel Luz en Yucatán','Centro','Piscine, jardin et terrasse en plein centre historique.']],
+ p:'cochinita',q:['La cochinita pibil','Le plat du Yucatán : du porc mariné, cuit des heures, servi avec des oignons rouges au citron.'],
+ m:[['Pancho Maíz','C. 59 437A, parc de la Mejorada','Tout part du maïs local, moulu sur place. Idéal le matin.','Bib Gourmand 2026'],['Taquerías Kisín','C. 30 301, San Ramón Norte','Des tacos soignés, dans le nord de la ville.','Bib Gourmand 2026'],['La Barra de Huniik','C. 60 417, parc de Santa Ana','Le grand repas du voyage, au comptoir. Réservez bien avant.','Une étoile Michelin']]},
+mexico:{g:['Museo Nacional de Antropología, Ciudad de México','Zona Arqueológica de Teotihuacán','Museo Frida Kahlo, Coyoacán','Embarcadero Nuevo Nativitas, Xochimilco'],
+ d:[['Hostal Roma Condesa','Citlaltépetl 58, Condesa','Une auberge rénovée avec chambres privées, terrasse et cuisine commune.','hosteria-condesa'],['Hotel Villa Condesa','La Condesa','Un petit hôtel dans une maison ancienne. On prête des vélos.','villa-condesa'],['Andaz Condesa','La Condesa','Un grand hôtel confortable, à pied de Roma et de ses restaurants.','andaz-mexico-city-condesa']],
+ p:'tacos',q:['Les tacos al pastor','Du porc mariné taillé à la broche, avec un peu d’ananas, d’oignon et de coriandre.'],
+ m:[['Taquería Los Cocuyos','Simón Bolívar 67, Centro','Une taquería du centre ouverte en 1980, avec ses viandes qui mijotent devant vous.','Bib Gourmand 2026'],['Taquería El Jarocho','Tapachula 94, Roma Norte','Des tacos garnis de plats mijotés, dans le quartier de Roma.','Bib Gourmand 2026'],['Contramar','Durango 200, Roma Norte','Le grand déjeuner de poisson de la capitale. Réservez.','Bib Gourmand']]},
+oaxaca:{g:['Zona Arqueológica de Monte Albán','Mercado 20 de Noviembre, Oaxaca','Teotitlán del Valle, Oaxaca','Hierve el Agua, Oaxaca'],
+ d:[['El Diablo y la Sandía','Libres 205, Centro','Une maison coloniale transformée en chambres d’hôtes. Petit-déjeuner en terrasse.','el-diablo-y-la-sandia'],['Hotel Azul de Oaxaca','Abasolo 313, Centro','À 300 mètres de Santo Domingo, avec des chambres dessinées par des artistes d’ici.','azul-de-oaxaca'],['Casa Antonieta','Centro','Un petit hôtel dans un ancien couvent, avec terrasse et bar. Le choix haut de gamme.']],
+ p:'mole',q:['Le mole negro','Une sauce de piments grillés, d’épices et de cacao, servie sur du poulet ou de la dinde.'],
+ m:[['Las Quince Letras','Mariano Abasolo 300, Centro','Les moles de la cheffe Celia Florián. Une bonne première adresse.','Bib Gourmand 2026'],['La Olla','Reforma 402, Centro','Le mole negro de Pilar Cabrera, avec banane plantain et patate douce.','Guide Michelin'],['Xaok','División Oriente 227A, Ex-Marquesado','Une cuisine d’Oaxaca à prix doux, un peu à l’écart du centre.','Bib Gourmand 2026']]},
+puerto:{g:['Playa Carrizalillo, Puerto Escondido','Playa Zicatela, Puerto Escondido','Laguna de Manialtepec','Punta Cometa, Mazunte'],
+ d:[['La Punta Rooms','La Punta, Brisas de Zicatela','À quelques pas du sable, avec piscine, yoga et brunch.','la-punta-rooms-brisas-de-zicatela'],['Punta Zicatela Hotel','C. Oaxaca et Hidalgo, La Punta','Face à la plage, avec piscine et balcons sur la mer. Réservé aux adultes.','punta-zicatela']],
+ p:'ceviche',q:['Le poisson du jour','En ceviche sur une tostada ou grillé, le midi sur la plage.'],
+ m:[['Almoraduz','Benito Juárez 11 et 12, Rinconada','Une table ambitieuse et connue de longue date : menu dégustation ou à la carte, avec les produits de la côte.','Guide Michelin'],['Atarraya','Guerrero 633, La Punta','Du poisson travaillé, dans le quartier des surfeurs.','']]},
+vallarta:{g:['Marina Vallarta','Malecón de Puerto Vallarta','Yelapa, Jalisco','Sayulita, Nayarit'],
+ d:[['Los Muertos Hostal','Manuel M. Diéguez 138, Zona Romántica','Une auberge calme et propre, à deux pas de la plage.','los-muertos-hostal-puerto-vallarta12'],['Joint Boutique Hotel','Zona Romántica','Au bord de la rivière, avec salon commun et salle de sport.','joint-coworking'],['Casa María','Zona Romántica','Hôtel et galerie à deux minutes de Los Muertos, avec piscine. Réservé aux adultes.','casa-maria-amp-gallery']],
+ p:'poisson',q:['Le poisson, en taco ou zarandeado','Pané dans une tortilla, ou ouvert en deux, mariné et grillé au bois.'],
+ m:[['Pancho’s Takos','Basilio Badillo 162, Zona Romántica','L’al pastor le plus connu de la ville. Ouvre à 16 h : arrivez un peu avant.','Guide Michelin'],['ICÚ','Venustiano Carranza 210, Zona Romántica','Une cuisine mexicaine actuelle, à prix doux.','Bib Gourmand 2026']]},
+lapaz:{g:['Bahía de La Paz, Baja California Sur','Isla Espíritu Santo','Playa Balandra, La Paz','Todos Santos, Baja California Sur'],
+ d:[['Hotel Catedral La Paz','Centro','Au centre, avec une piscine et une terrasse sur les toits.','catedral-la-paz'],['Hotel Casa Coronel','La Paz','Jardin, piscine et parking, à un quart d’heure à pied du malecón.','casa-coronel'],['Hotel HBlue Malecón','Malecón','Piscine sur le toit et chambres avec vue sur la mer.','hblue-malecon-la-paz']],
+ p:'poisson',q:['Les tacos de poisson','Du poisson frit, du chou, une sauce crémeuse et du citron vert.'],
+ m:[['Taco Fish','Márquez de León et Héroes de Independencia','L’adresse des tacos de poisson et de crevettes depuis 1992. Plutôt le midi.',''],['Mariscos El Toro Güero','Mariano Abasolo, Pueblo Nuevo','Une grande salle populaire pour les ceviches et les palourdes chocolatas.',''],['NEMI','Francisco I. Madero 565, Esterito','Un menu dégustation autour des produits de la région. Réservez.','Guide Michelin']]},
+guadalajara:{g:['Museo Cabañas, Guadalajara','San Pedro Tlaquepaque','Tequila, Jalisco','Mercado Libertad San Juan de Dios, Guadalajara'],
+ d:[['Hotel Morales','Centre historique','Un grand hôtel ancien, pratique pour visiter le centre à pied.','morales-historical-colonial'],['La Villa del Ensueño','Tlaquepaque','Deux piscines et un vrai petit-déjeuner, à dix minutes à pied des galeries.','la-villa-del-ensueno-boutique'],['Villa Ganz','Près de l’avenue Chapultepec','Des suites dans une villa restaurée, avec jardin.','villa-ganz-boutique']],
+ p:'',q:['La torta ahogada et la birria','Un sandwich au porc noyé dans la sauce tomate, et un ragoût de chèvre servi dans son bouillon.'],
+ m:[['Birriería David','Mercado Alcalde','Un comptoir de marché pour la birria. Allez-y le matin.','Guide Michelin'],['PalReal','Lope de Vega 113, Arcos Vallarta','Café et cuisine du matin à l’après-midi, avec une mini torta ahogada.','Bib Gourmand 2026'],['Xokol','Ignacio Herrera y Cairo 1375, Santa Tere','Tout autour du maïs, sur une longue table commune. Réservez.','Une étoile Michelin']]},
+veracruz:{g:['Gran Café de la Parroquia, Malecón, Veracruz','San Juan de Ulúa, Veracruz','Zócalo de Veracruz','Zona Arqueológica El Tajín'],
+ d:[['Hostal de Cortés','Playa Villa del Mar','Un hôtel avec piscine face à la plage, malgré son nom d’auberge.','hostal-de-cortez'],['Gran Hotel Diligencias','Independencia 1115, Centro','L’hôtel classique du centre, avec une piscine au-dessus de la place.'],['Emporio Veracruz','Paseo del Malecón 244','Trois piscines et la vue sur le port et la forteresse.']],
+ p:'lechero',q:['Le lechero et les picadas','Le café au lait versé de très haut, avec des galettes de maïs garnies.'],
+ m:[['Gran Café de la Parroquia','Insurgentes Veracruzanos 340, Malecón','Le café de tout le monde, face aux bateaux. On appelle le serveur en tapant sur son verre.',''],['Villa Rica','Calz. Mocambo 527, Boca del Río','Poisson, crabe et poulpe en plein air, au bord de l’eau.',''],['Mardel','Blvd. Ávila Camacho 2632','Une cuisine de la mer plus contemporaine, avec la pêche locale.','']]},
+monterrey:{g:['Parque Fundidora, Monterrey','Parque Ecológico Chipinque','La Huasteca, Santa Catarina, Nuevo León','Cascada Cola de Caballo, Santiago, Nuevo León'],
+ d:[['Holiday Inn Express Fundidora','Centro','À douze minutes à pied du parc Fundidora, avec parking.'],['Galería Plaza Monterrey','Centro','Un hôtel confortable et très bien noté, au centre.'],['Novotel Monterrey Valle','San Pedro Garza García','Dans le quartier des restaurants, plus près des montagnes.']],
+ p:'',q:['Le cabrito et la carne asada','Le chevreau grillé à la braise, et le bœuf du week-end, avec des tortillas de blé.'],
+ m:[['Tacos Doña Mary La Gritona','Av. Francisco I. Madero Ote, Centro','Des tacos du matin, avec tortillas faites sur place. Fermé l’après-midi.','Bib Gourmand 2026'],['Fonda San Francisco','Gómez Morín 323, San Pedro','Une cuisine mexicaine sans chichis, à San Pedro.','Guide Michelin'],['Pangea','Av. del Roble 660, San Pedro','La grande table de la ville, à la carte ou en menu dégustation.','Une étoile Michelin']]}
+};
+/* À table, sur l'accueil : [photo, plat, ville] */
+const TABLE=[['mole','Le mole negro','oaxaca'],['tacos','L’al pastor','mexico'],['cochinita','La cochinita pibil','merida'],['poisson','Le taco de poisson','lapaz'],['ceviche','La tostada de ceviche','puerto'],['lechero','Le lechero','veracruz']];
 
 /* Photos : teinte d’attente (c), légende, fichier Wikimedia Commons, auteur, licence, dimensions */
 const P={
@@ -227,6 +288,51 @@ const P={
   "w": 1502,
   "h": 719
  },
+ "mole": {
+  "c": "#a68155",
+  "l": "Un mole negro et son riz",
+  "f": "Mole negro mexicano con arroz.jpg",
+  "a": "Kjkszpj123",
+  "li": "CC BY-SA 4.0",
+  "w": 788,
+  "h": 720
+ },
+ "cochinita": {
+  "c": "#9a643e",
+  "l": "Cochinita pibil, haricots et oignons rouges",
+  "f": "Cochinita pibil yucateca.jpg",
+  "a": "Wotancito",
+  "li": "CC BY-SA 4.0",
+  "w": 642,
+  "h": 660
+ },
+ "poisson": {
+  "c": "#8d7273",
+  "l": "Tacos de poisson de Basse-Californie",
+  "f": "Tacos de pescado estilo Ensenada.jpg",
+  "a": "Alejandra Mendoza Santillan",
+  "li": "CC BY-SA 4.0",
+  "w": 1188,
+  "h": 888
+ },
+ "ceviche": {
+  "c": "#806a54",
+  "l": "Tostada de ceviche de crevettes à la mangue",
+  "f": "Tostada de ceviche de camarón con mango.jpg",
+  "a": "Pequeño mar",
+  "li": "CC BY-SA 4.0",
+  "w": 1188,
+  "h": 888
+ },
+ "lechero": {
+  "c": "#948e82",
+  "l": "Un lechero au Gran Café de la Parroquia",
+  "f": "Gran café de la Parroquia 04.jpg",
+  "a": "WendyAvilesR",
+  "li": "CC BY-SA 4.0",
+  "w": 660,
+  "h": 740
+ },
  "volcan": {
   "l": "Le Popocatépetl, au sud-est de Mexico",
   "f": "Mexico-Popocatepetl.jpg",
@@ -352,18 +458,25 @@ ${FIG('puerto')}
 <p class="chapo">La cuisine mexicaine change tous les 300 kilomètres. Voici ce qu’il faut commander là où vous êtes, plutôt que des tacos au poulet partout.</p>
 <h2>Mexico</h2>
 <p>Les <strong>tacos al pastor</strong> : du porc mariné, cuit à la broche verticale et servi avec un peu d’ananas. La technique vient des immigrés libanais et de leur chawarma. On les mange plutôt le soir. Le matin, essayez les <strong>tlacoyos</strong>, des galettes de maïs bleu fourrées aux fèves.</p>
+${TAB('mexico')}
 <h2>Oaxaca</h2>
 <p>Le <strong>mole negro</strong>, une sauce au cacao et aux piments grillés qui demande une journée de travail. La <strong>tlayuda</strong>, une grande galette croustillante garnie de haricots, de fromage filé et de viande. Et si vous êtes curieux, les <strong>chapulines</strong>, des sauterelles grillées au citron et au piment.</p>
-${FIG('oaxaca')}
+${FIG('mole')}
+${TAB('oaxaca')}
 <h2>Mérida et le Yucatán</h2>
 <p>La <strong>cochinita pibil</strong>, du porc à l’orange amère cuit plusieurs heures dans des feuilles de bananier. On la trouve surtout le matin. Les <strong>papadzules</strong>, des tortillas à l’œuf nappées d’une sauce aux graines de courge, se mangent toute la journée.</p>
 <p>Attention à la sauce au habanero : elle est posée sur la table, elle est claire, et c’est la plus forte du pays.</p>
+${TAB('merida')}
 <h2>Guadalajara</h2>
 <p>La <strong>torta ahogada</strong>, un sandwich au porc noyé dans la sauce tomate. La <strong>birria</strong>, un ragoût de chèvre ou de bœuf servi dans son bouillon.</p>
+${TAB('guadalajara')}
 <h2>Monterrey</h2>
 <p>Le <strong>cabrito</strong>, du chevreau grillé entier à la braise, et la <strong>carne asada</strong> du week-end, avec des tortillas de blé.</p>
+${TAB('monterrey')}
 <h2>Sur les côtes</h2>
 <ul><li><strong>Veracruz</strong> : le poisson à la veracruzana, avec tomates, olives et câpres.</li><li><strong>La Paz</strong> : les tacos de poisson panés, et les grosses palourdes appelées almejas chocolatas.</li><li><strong>Puerto Vallarta</strong> : le pescado zarandeado, ouvert en deux, mariné et grillé.</li><li><strong>Cancún et Playa</strong> : quittez le front de mer, les taquerías du centre sont meilleures et moins chères.</li></ul>
+${FIG('poisson')}
+<p>Les adresses précises sont dans les guides de <a href="#/ville/veracruz">Veracruz</a>, <a href="#/ville/lapaz">La Paz</a>, <a href="#/ville/vallarta">Puerto Vallarta</a>, <a href="#/ville/puerto">Puerto Escondido</a> et <a href="#/ville/cancun">Cancún</a>.</p>
 <h2>Le piment et l’estomac</h2>
 <p>Presque tout est servi sans piment : c’est vous qui ajoutez la sauce. Goûtez-en une goutte d’abord. Pour demander si ça pique : « ¿Pica mucho? »</p>
 <p>Pour la nourriture de rue, choisissez un stand où les gens font la queue et où la viande est cuite devant vous. Buvez de l’eau en bouteille ou filtrée.</p>
@@ -408,11 +521,13 @@ ${COTE()}
 </tbody></table></div>
 <h2 id="s3">Cancún</h2>
 <p>L’aéroport est à une demi-heure de la plage. C’est là que se trouvent la plupart des hôtels tout compris. La zone hôtelière ressemble à beaucoup d’autres stations balnéaires : passez au moins une soirée au centre et une journée à <a href="#/ville/cancun">Isla Mujeres</a>.</p>
-${RESA('cancun')}
+${HOT('cancun')}
 <h2 id="s4">Playa del Carmen</h2>
 <p>Le ferry de Cozumel part du centre et les minibus collectifs longent la côte toute la journée. On rentre dîner à pied. La plage est plus étroite qu’à Cancún, et la Quinta Avenida est très touristique.</p>
+${HOT('playa')}
 <h2 id="s5">Tulum</h2>
 <p>Dormez-y pour arriver aux ruines et aux cénotes avant les groupes. Les hôtels du bord de mer sont chers, et la route de la plage est souvent embouteillée. Deux ou trois nuits suffisent.</p>
+${HOT('tulum')}
 <aside class="note"><h3>Vérifiez les sargasses avant de réserver « vue mer »</h3><p>Ces algues brunes touchent surtout la côte entre le printemps et la fin de l’été. Si vous partez à cette période, prenez un logement avec piscine.</p></aside>
 <h2 id="s6">Pour dix jours</h2>
 <p>Une nuit à Cancún si votre vol arrive tard, cinq à Playa, trois à Tulum. Vous ne changez d’hôtel que deux fois.</p>`,
@@ -474,7 +589,7 @@ const bons=k=>{const m=[...V[k].m].map(Number),o=[],at=j=>m[(j+12)%12]===2;for(l
 const CHEMIN=r=>{const[t,i]=r.split('/');return r===''?'./':t==='ville'?`villes/${i}/`:t==='article'?`articles/${i}/`:t==='articles'||t==='credits'?t+'/':'./#'+t};
 const L=h=>h.replace(/href="#\/([^"]*)"/g,(_,r)=>`href="${SEUL?'#/'+r:CHEMIN(r)}" data-r="${r}"`);
 /* Photos : vraie balise <img> avec src. grand = photo plein écran. Si un fichier échoue, on tente l’autre taille. */
-const FOC={lapaz:'70% 50%',tulum:'80% 40%',vallarta:'66% 40%',mexico:'50% 60%',merida:'38% 50%',cancun:'58% 40%',puerto:'62% 60%',oaxaca:'8% 40%',monterrey:'66% 60%',veracruz:'52% 50%',playa:'42% 40%',wabi:'50% 50%',ruines:'50% 50%',baleine:'45% 40%',tacos:'45% 55%',route:'35% 50%'};
+const FOC={lapaz:'70% 50%',tulum:'80% 40%',vallarta:'66% 40%',mexico:'50% 60%',merida:'38% 50%',cancun:'58% 40%',puerto:'62% 60%',oaxaca:'8% 40%',monterrey:'66% 60%',veracruz:'52% 50%',playa:'42% 40%',wabi:'50% 50%',ruines:'50% 50%',baleine:'45% 40%',tacos:'45% 55%',route:'35% 50%',mole:'60% 50%',cochinita:'60% 30%',poisson:'40% 50%',ceviche:'45% 45%',lechero:'45% 50%'};
 const IMG=(k,z='100vw',grand)=>{const p=P[k],[a,b]=SRC[k];return`<img src="${grand&&SEUL?a:b}"${SEUL?'':` srcset="${b} 760w, ${a} ${p.w}w" sizes="${z}"`} width="${p.w}" height="${p.h}" alt="${p.l}" style="object-position:${FOC[k]};--b:${p.c}"${grand||SEUL?'':' loading="lazy"'} data-i="${k}">`};
 const LIG=n=>n==='La Paz'?[n]:n==='Playa del Carmen'?['Playa del','Carmen']:n.split(' ');
 const flc='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6.500 4H16v9.500"/></svg>';
@@ -511,13 +626,22 @@ const RESA=k=>`<aside class="resa" style="${co(V[k].r)}"><h3>Réserver à ${V[k]
 const CAL=k=>`<ol class="cal" style="${co(V[k].r)}">${MOIS.map((m,i)=>`<li class="n${V[k].m[i]}" style="--i:${i}"><span>${MC[i]}</span><em>${NIV[V[k].m[i]]}</em></li>`).join('')}</ol>`;
 const CALTOUT=()=>`<div class="tbl"><table class="grille"><thead><tr><th>Ville</th>${MC.map(m=>`<th>${m}</th>`).join('')}</tr></thead><tbody>${ORDRE.map(k=>`<tr style="${co(V[k].r)}"><th><a href="#/ville/${k}">${V[k].n}</a></th>${[...V[k].m].map((n,i)=>`<td class="n${n}" style="--i:${i}"><i></i><span class="vh">${NIV[n]}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="leg"><span class="n2"><i></i>Idéal</span><span class="n1"><i></i>Possible</span><span class="n0"><i></i>À éviter</span></p>`;
 const COTE=()=>`<figure class="cote"><div><b>Cancún</b><i></i><span>68 km</span><i></i><b>Playa del Carmen</b><i></i><span>63 km</span><i></i><b>Tulum</b></div></figure>`;
+/* un lieu : nom, adresse (vers la carte), description, lien */
+const pin='<svg class="pin" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.500S3 10 3 6.300a5 5 0 0 1 10 0C13 10 8 14.500 8 14.500Z"/><circle cx="8" cy="6.300" r="1.700"/></svg>';
+const PLAN=(q,t)=>`<a class="plan" href="${LIENS.carte(q)}" target="_blank" rel="noopener">${pin}<span>${t}</span></a>`;
+const HOT=k=>`<div class="lieux">${D[k].d.map(([n,o,t,f])=>`<div class="lieu"><h3>${n}</h3>${PLAN(n+', '+V[k].n,o)}<p>${t}</p><a class="res" href="${LIENS.fiche(n,f,V[k].n)}" ${ext}>Voir sur Booking${flc}</a></div>`).join('')}</div>`;
+const TAB=k=>`<div class="lieux">${D[k].m.map(([n,o,t,b])=>`<div class="lieu"><h3>${n}</h3>${PLAN(n+', '+o.split(',')[0]+', '+V[k].n,o)}<p>${t}</p>${b?`<p class="dist">${b}</p>`:''}</div>`).join('')}</div>`;
+const pTable=()=>TABLE.map(([p,n,k])=>`<a class="tu" href="#/ville/${k}" data-vers="manger" style="${co(V[k].r)}"><div class="cad" style="--b:${P[p].c}">${IMG(p,'(max-width:999px) 60vw, 22vw')}</div><b>${n}</b><span>${V[k].n}</span></a>`).join('');
 const autres=L=>`<div class="autres" style="--q:${Math.max(2,L.length)}">${L.map(k=>tuile(k,-1,'(max-width:999px) 90vw, 45vw')).join('')}</div>`;
 function pVille(k){const v=V[k],i=TOUR.indexOf(k),sv=[1,2,3].map(n=>TOUR[(i+n)%12]),ar=ids.filter(a=>A[a].v.includes(k)),L=LIG(v.n);
  return`<article class="ville" data-co style="${co(v.r)}"><header class="ouv" style="--b:${P[k].c}"><figure class="grande">${IMG(k,'(max-width:999px) 200vw, 100vw',1)}</figure><div class="ti"><h1 tabindex="-1" style="--n:${v.n.length};--l:${Math.max(...L.map(x=>x.length))}">${L.join(' <br>')}</h1><p>${v.t}</p></div></header>
  <div class="feuille"><div class="dedans"><dl class="faits"><div><dt>Durée</dt><dd>${v.j}</dd></div><div><dt>Quand</dt><dd>${cap(bons(k))}</dd></div><div><dt>Aéroport</dt><dd>${v.a}</dd></div></dl>
+ <nav class="sauts" aria-label="Dans ce guide"><a href="#/ville/${k}#voir" data-s="voir">À faire</a><a href="#/ville/${k}#dormir" data-s="dormir">Dormir</a><a href="#/ville/${k}#manger" data-s="manger">Manger</a><a href="#/ville/${k}#mois" data-s="mois">Quand partir</a></nav>
  <div class="pres"><p class="chapo">${v.i}</p><div class="loc"><img src="${CARTE}" width="1040" height="690" alt="Position de ${v.n} sur la carte"><i style="${lieu(k)}"></i></div></div>
- <section class="faire"><h2>À faire</h2><div>${v.f.map(([a,b])=>`<div><h3>${a}</h3><p>${b}</p></div>`).join('')}</div></section>
- <section><h2>Mois par mois</h2>${CAL(k)}<p class="savoir">${v.k}</p></section>
+ <section class="faire" id="voir"><h2>À faire</h2><div>${v.f.map(([a,b],i)=>`<div><h3>${a}</h3><div><p>${b}</p>${PLAN(D[k].g[i],'Voir sur la carte')}</div></div>`).join('')}</div></section>
+ <section id="dormir"><h2>Où dormir</h2>${HOT(k)}<p class="petit">Liens affiliés. Choix faits sur l’emplacement et les avis en ligne, sans séjour sur place de notre part.</p></section>
+ <section id="manger"><h2>Où manger</h2><div class="plat${D[k].p?'':' sans'}">${D[k].p?`<figure><div class="cad" style="--b:${P[D[k].p].c}">${IMG(D[k].p,'(max-width:999px) 100vw, 45vw')}</div></figure>`:''}<div><h3>${D[k].q[0]}</h3><p>${D[k].q[1]}</p></div></div>${TAB(k)}</section>
+ <section id="mois"><h2>Mois par mois</h2>${CAL(k)}<p class="savoir">${v.k}</p></section>
  ${RESA(k)}
  ${ar.length?`<section class="faire"><h2>À lire aussi</h2><div>${ar.map(a=>`<a href="#/article/${a}"><h3>${A[a].t}</h3><p>${A[a].d}</p></a>`).join('')}</div></section>`:''}
  <section class="suite"><h2>Ensuite</h2>${autres(sv)}</section><p class="credit">Photo : ${P[k].l}, ${P[k].a}, <a href="#/credits">${P[k].li}</a></p></div></div>
@@ -536,13 +660,13 @@ const pCred=()=>`<article class="lire cred"><header><h1 tabindex="-1">Crédits p
 /* ---------- Une adresse → un titre, une description, une page ---------- */
 const NOM='Ahorita Mexique';
 function PAGE(r){const[t,id]=r.split('/');
- if(t==='ville'&&V[id])return{type:'ville',titre:`${V[id].n} : que faire, quand partir | ${NOM}`,desc:V[id].t+' À voir, meilleure période et conseils pratiques.',html:()=>pVille(id),photo:id};
+ if(t==='ville'&&V[id])return{type:'ville',titre:`${V[id].n} : que faire, où dormir, où manger | ${NOM}`,desc:V[id].t+' À voir, meilleure période et conseils pratiques.',html:()=>pVille(id),photo:id};
  if(t==='article'&&A[id])return{type:'article',titre:`${A[id].t} | ${NOM}`,desc:A[id].d,html:()=>pArt(id),photo:A[id].s};
  if(t==='articles')return{type:'articles',titre:`Articles et itinéraires au Mexique | ${NOM}`,desc:'Itinéraires, comparatifs, saisons et conseils pratiques pour préparer un voyage au Mexique.',html:pBlog,photo:ids.length&&A[ids[0]].s};
  if(t==='credits')return{type:'credits',titre:`Crédits photo | ${NOM}`,desc:'Auteurs et licences des photos du site.',html:pCred};
  return null}
 const ROUTES=()=>['articles',...ids.map(i=>'article/'+i),...ORDRE.map(k=>'ville/'+k),'credits'];
-const FENTES={points:pPoints,fiches:pFiches,arts:pArts,gal:pGal,faq:pFaq,wabi:()=>IMG('wabi','(max-width:999px) 110vw, 50vw')+`<figcaption>${P.wabi.l}</figcaption>`,fin:()=>IMG('veracruz','100vw')};
+const FENTES={tables:pTable,points:pPoints,fiches:pFiches,arts:pArts,gal:pGal,faq:pFaq,wabi:()=>IMG('wabi','(max-width:999px) 110vw, 50vw')+`<figcaption>${P.wabi.l}</figcaption>`,fin:()=>IMG('veracruz','100vw')};
 
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const CALME=matchMedia('(prefers-reduced-motion:reduce)').matches,MOB=matchMedia('(max-width:999px)'),SURVOL=matchMedia('(hover:hover)').matches;
@@ -616,32 +740,32 @@ const ouvrir=o=>{menu.hidden=!o;bm.setAttribute('aria-expanded',o);bm.textConten
 bm.onclick=()=>ouvrir(menu.hidden);menu.addEventListener('click',e=>{if(e.target.closest('a'))ouvrir(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){ouvrir(false);bm.focus()}});
 
 /* ---------- Navigation ---------- */
-const ANCRES=['carte','villes','preparer'],memo={};let ici=null;history.scrollRestoration='manual';
+let viser='';const ANCRES=['carte','villes','preparer'],memo={};let ici=null;history.scrollRestoration='manual';
 const vers=(e,doux)=>e.scrollIntoView({behavior:doux&&!CALME?'smooth':'auto'});
 /* route courante : #/… dans l’aperçu, la vraie adresse sur le site */
 const lireRoute=()=>{if(SEUL)return location.hash.slice(2);const c=location.href.startsWith(RACINE)?location.href.slice(RACINE.length).split(/[?#]/)[0].replace(/index\.html$/,'').replace(/\/$/,''):'';return c.replace(/^villes\//,'ville/').replace(/^articles\//,'article/')||location.hash.slice(1)};
 function aller(r){memo[ici]=scrollY;if(r==='')memo['']=0;if(SEUL){if(location.hash==='#/'+r)rendre();else location.hash='#/'+r;return}const u=new URL(CHEMIN(r),RACINE);if(!PAGE(r)&&!acc){location.href=u;return}history.pushState(null,'',u);rendre()}
 document.addEventListener('click',e=>{const s=e.target.closest('[data-s]');if(s){e.preventDefault();const d=s.closest('details');if(d){d.classList.add('net');d.open=false;d.offsetHeight;d.classList.remove('net')}vers(document.getElementById(s.dataset.s),1);return}
- const a=e.target.closest('a[data-r]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;const r=a.dataset.r;e.preventDefault();rub=a.dataset.b||'';clic=$('.cad',a);
+ const a=e.target.closest('a[data-r]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;const r=a.dataset.r;e.preventDefault();rub=a.dataset.b||'';viser=a.dataset.vers||'';clic=$('.cad',a);
  if(acc&&!acc.hidden&&(ANCRES.includes(r)||r==='')){history.replaceState(null,'',SEUL?'#/'+r:new URL(CHEMIN(r),RACINE));if(r)vers(document.getElementById(r),1);else scrollTo({top:0,behavior:CALME?'auto':'smooth'});return}
  aller(r)});
 let so,bo;function suivre(){so&&so.disconnect();bo&&bo.disconnect();const l=$$('.som a',page);
  if(l.length){so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)l.forEach(a=>a.classList.toggle('ici',a.dataset.s===e.target.id))}),{rootMargin:'-15% 0px -70% 0px'});l.forEach(a=>so.observe(document.getElementById(a.dataset.s)))}
- const b=$('.barre',page);if(b){const vu=new Set;bo=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vu.add(e.target):vu.delete(e.target));b.classList.toggle('la',!vu.size)});[$('.faits',page),$('.resa',page),$('.suite',page),$('footer')].forEach(e=>bo.observe(e))}}
+ const b=$('.barre',page);if(b){const vu=new Set;bo=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vu.add(e.target):vu.delete(e.target));b.classList.toggle('la',!vu.size)});[$('.faits',page),$('#dormir',page),$('.resa',page),$('.suite',page),$('footer')].forEach(e=>bo.observe(e))}}
 function rendre(retour){const r=lireRoute(),p=PAGE(r);if(!p&&!acc){location.reload();return}
  const premier=ici===null,deja=premier&&p&&page.firstElementChild;
  const poser=()=>{document.body.dataset.p=p?p.type:'accueil';$$('#tete nav a').forEach(a=>a.toggleAttribute('aria-current',!!p&&a.dataset.r==='articles'&&/^article/.test(r)));
   document.title=p?p.titre:'Ahorita Mexique : le Mexique, ville par ville';
   if(!p){acc.hidden=false;page.hidden=true;page.innerHTML='';ici=r;if(ANCRES.includes(r)&&retour!==true)vers(document.getElementById(r));else scrollTo(0,memo['']||memo[r]||0);ici='';defile();return}
   if(!deja)page.innerHTML=L(p.html());animer(page);if(p.type==='articles'&&rub)trier(rub);
-  page.classList.toggle('entre',!premier);if(acc)acc.hidden=true;page.hidden=false;ici=r;scrollTo(0,retour===true?memo[r]||0:0);tete.style.setProperty('--lu',0);const cl=$('[data-co]',page);tete.style.setProperty('--co',cl?getComputedStyle(cl).getPropertyValue('--co'):'');suivre();defile();if(!premier)$('h1',page).focus({preventScroll:true})};
+  page.classList.toggle('entre',!premier);if(acc)acc.hidden=true;page.hidden=false;ici=r;scrollTo(0,retour===true?memo[r]||0:0);if(viser&&document.getElementById(viser))vers(document.getElementById(viser));viser='';tete.style.setProperty('--lu',0);const cl=$('[data-co]',page);tete.style.setProperty('--co',cl?getComputedStyle(cl).getPropertyValue('--co'):'');suivre();defile();if(!premier)$('h1',page).focus({preventScroll:true})};
  const c=clic;clic=null;
  if(document.startViewTransition&&!CALME&&!premier){if(c)c.style.viewTransitionName='photo';
   const tr=document.startViewTransition(()=>{if(c)c.style.viewTransitionName='';poser();const g=!page.hidden&&$('.grande',page);if(g&&c)(g.closest('.lire')?$('img',g):g).style.viewTransitionName='photo'});tr.ready.catch(()=>{});tr.finished.finally(()=>$$('.grande,.grande img').forEach(g=>g.style.viewTransitionName=''))}
  else poser()}
 /* ---------- Petites animations à l’arrivée. Les photos restent toujours visibles : seul leur cadrage bouge. ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-const animer=r=>$$('h2,.tu .cad,.ar .cad,#wabi,.cal,.loc,.cote,.grille,.resa',r).forEach(e=>{if(e.tagName==='H2'&&!e.firstElementChild)e.innerHTML=`<span>${e.innerHTML}</span>`;CALME?e.classList.add('vu'):io.observe(e)});
+const animer=r=>$$('h2,.plat .cad,.tu .cad,.ar .cad,#wabi,.cal,.loc,.cote,.grille,.resa',r).forEach(e=>{if(e.tagName==='H2'&&!e.firstElementChild)e.innerHTML=`<span>${e.innerHTML}</span>`;CALME?e.classList.add('vu'):io.observe(e)});
 document.addEventListener('touchstart',()=>{},{passive:true});
 if(acc){choisir('puerto');filtrer();animer(acc)}
 /* « Retour » : on revient là où on était */

@@ -6,7 +6,7 @@ const SITE='';                     // une fois le domaine en ligne : 'https://ah
 const R=dirname(fileURLToPath(import.meta.url)),src=f=>lire0(join(R,'src',f),'utf8'),ecrire=(f,t)=>{const p=join(R,f);mkdirSync(dirname(p),{recursive:true});writeFileSync(p,t)};
 const uri=(p,t)=>`data:${t};base64,`+lire0(join(R,p)).toString('base64');
 const HORS=['carte','volcan','fumee'],photos=readdirSync(join(R,'photos')).filter(f=>f.endsWith('.webp')&&!f.endsWith('-m.webp')).map(f=>f.slice(0,-5)).filter(k=>!HORS.includes(k)).sort();
-const DONNEES=['data.js','photos.js','carte.js','articles.js','pages.js'].map(src).join('\n');
+const DONNEES=['data.js','adresses.js','photos.js','carte.js','articles.js','pages.js'].map(src).join('\n');
 const tete=seul=>{if(seul)return`const SEUL=true,CARTE=${JSON.stringify(uri('photos/carte-m.webp','image/webp'))},SRC=Object.fromEntries(Object.entries(${JSON.stringify(Object.fromEntries(photos.map(k=>[k,uri(`photos/${k}-m.webp`,'image/webp')])))}).map(([k,v])=>[k,[v,v]]));\n`;const l=n=>seul?uri(`photos/${n}.webp`,'image/webp'):`photos/${n}.webp`;return`const SEUL=${seul},CARTE=${JSON.stringify(l('carte-m'))},SRC=${JSON.stringify(Object.fromEntries(photos.map(k=>[k,[l(k),l(k+'-m')]])))};\n`};
 const gabarits=seul=>new Function(tete(seul)+DONNEES+';return{L,PAGE,ROUTES,FENTES,CHEMIN,pMenu,P,A}')();
 const css=seul=>`@font-face{font-family:'Hanken Grotesk';src:url(${seul?uri('src/polices/hanken-grotesk.woff2','font/woff2'):'src/polices/hanken-grotesk.woff2'}) format('woff2');font-weight:100 900;font-display:swap}`+src('style.css').replace('/*FUMEE*/',seul?uri('photos/fumee.webp','image/webp'):'photos/fumee.webp');
