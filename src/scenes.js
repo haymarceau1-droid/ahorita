@@ -1,5 +1,5 @@
 /* Illustrations : aplats de couleur, ombres nettes. viewBox 600x400 */
-const K={ro:'#D6146F',rf:'#9C0B54',so:'#FFB81C',or:'#E8731A',br:'#B4480F',ag:'#8FD3DE',ea:'#2FA3B5',an:'#2340A0',nu:'#16265F',au:'#2B0F2E',ch:'#FFFFFF',ve:'#1F7A5C',vf:'#0F4F3D',rp:'#F48FB8',sa:'#FFE1A3',li:'#A79BE0'};
+const K={ro:'#BF4A35',rf:'#742A2C',so:'#F2B56B',or:'#D66A2E',br:'#8A3B20',ag:'#9FB6B5',ea:'#3E7780',an:'#2F4860',nu:'#1B283A',au:'#1C1216',ch:'#FBEEDF',ve:'#5E6C3D',vf:'#333F29',rp:'#DE9C84',sa:'#ECC899',li:'#A18CAE'};
 const R=(x,y,w,h,f,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${e}/>`;
 const P=(d,f,e='')=>`<path d="${d}" fill="${f}" ${e}/>`;
 const G=(p,f,e='')=>`<polygon points="${p}" fill="${f}" ${e}/>`;
@@ -34,7 +34,7 @@ mexico:()=>R(0,0,600,400,K.rp)+SUN(120,110,44,K.ch)+R(0,284,600,116,K.vf)+G('250
  `<g class="drift d1"><circle cx="452" cy="74" r="17" fill="${K.ch}"/><circle cx="474" cy="58" r="22" fill="${K.ch}"/><circle cx="506" cy="48" r="16" fill="${K.ch}"/></g>`+
  [[0,240,60,K.or],[60,215,48,K.so],[270,236,60,K.or],[330,214,44,K.ro],[374,248,70,K.so],[444,226,52,K.or],[496,250,104,K.ro]].map(([x,y,w,f],i)=>R(x,y,w,170,f)+R(x+w*.62,y,w*.38,170,[K.br,K.or,K.br,K.rf,K.or,K.br,K.rf][i])+WIN(x+7,y+12,2,5,13,20,7,10,K.ch)).join('')+
  R(150,120,74,280,K.ag)+R(196,120,28,280,K.ea)+R(162,92,50,28,K.ag)+R(194,92,18,28,K.ea)+R(174,66,26,26,K.ch)+R(185,16,4,50,K.au)+WIN(157,132,4,14,16,18,9,9,K.nu)+
- [[30,384,56],[118,398,46],[300,394,60],[430,388,48],[545,396,66]].map(([x,y,r])=>R(x-3,y-r*.4,6,60,K.au)+`<circle cx="${x}" cy="${y-r*.9}" r="${r}" fill="${K.li}"/><path d="M${x} ${y-r*1.9}a${r} ${r} 0 0 1 0 ${r*2}Z" fill="#8172CC"/>`).join(''),
+ [[30,384,56],[118,398,46],[300,394,60],[430,388,48],[545,396,66]].map(([x,y,r])=>R(x-3,y-r*.4,6,60,K.au)+`<circle cx="${x}" cy="${y-r*.9}" r="${r}" fill="${K.li}"/><path d="M${x} ${y-r*1.9}a${r} ${r} 0 0 1 0 ${r*2}Z" fill="#7C6A8C"/>`).join(''),
 oaxaca:()=>R(0,0,600,400,K.ro)+SUN(430,110,60,K.so)+G('0,250 120,150 230,210 350,140 470,214 600,160 600,280 0,280',K.rf)+
  R(0,262,600,138,K.ve)+[[130,262,340,22],[155,240,290,22],[180,218,240,22],[205,196,190,22]].map(([x,y,w,h],i)=>R(x,y,w,h,K.so)+R(x+w*.68,y,w*.32,h,K.or)+R(x,y,w,4,K.sa)).join('')+
  G('268,284 332,284 322,196 278,196',K.sa)+Array.from({length:9},(_,i)=>R(270+i*.9,202+i*9,60-i*.2,3,K.br)).join('')+R(240,170,120,26,K.so)+R(322,170,38,26,K.or)+[252,276,300].map(x=>R(x,176,12,20,K.rf)).join('')+
@@ -68,4 +68,4 @@ monterrey:()=>R(0,0,600,400,K.so)+SUN(478,92,48,K.ch)+G('0,300 60,250 130,262 21
  R(386,206,14,194,K.au)+R(404,186,14,214,K.au)+R(368,300,62,100,K.br)+R(400,300,30,100,K.au)+P('M340 400V330H456V400Z',K.br)+R(340,326,116,7,K.au)+
  P('M0 400V372Q150 352 300 374T600 366V400Z',K.vf)
 };
-const SC=(k,cls='')=>`<svg class="sc ${cls}" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration : ${V[k].n}">${S[k]()}</svg>`;
+const SC=(k,cls='')=>`<span class="im ${cls}"><svg class="sc" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration : ${V[k].n}">${S[k]()}</svg></span>`;
