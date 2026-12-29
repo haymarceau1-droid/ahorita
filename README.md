@@ -4,7 +4,7 @@ Site **Ahorita Mexique** : guides de voyage au Mexique, ville par ville.
 
 ## Mise en ligne
 
-Site statique, sans étape de build : `index.html`, `favicon.svg`, `relief/` et `src/polices/` doivent être en ligne.
+Site statique, sans étape de build : `index.html`, `favicon.svg`, `photos/` et `src/polices/` doivent être en ligne.
 Sur Cloudflare Pages : aucune commande de build, dossier de sortie `/`.
 
 ## Modifier le site
@@ -14,14 +14,17 @@ Travailler dans `src/`, puis lancer `python3 build.py` pour régénérer `index.
 
 | Fichier | Contenu |
 | --- | --- |
-| `src/data.js` | Liens de réservation (`LIENS`), guides et coordonnées des 12 villes |
+| `src/data.js` | Liens de réservation (`LIENS`) et guides des 12 villes |
 | `src/articles.js` | Articles et questions pratiques |
-| `src/scenes.js` | Illustrations SVG des villes |
-| `src/relief.js` | Rendu 3D du relief (WebGL2) |
-| `src/carte.js` | Caméra, épingles et choix de ville |
-| `src/app.js` | Navigation, recherche et pages |
+| `src/photos.js` | Couleur, légende, auteur et licence de chaque photo |
+| `src/carte.js` | Contours des États et position des villes |
+| `src/app.js` | Carte, galerie, navigation et pages |
 | `src/style.css` | Styles |
-| `relief/` | Altitudes, couleurs du terrain et image de secours |
+| `photos/` | Photos, en grand (`ville.jpg`) et en 860 px (`ville-m.jpg`) |
+
+### Remplacer une photo
+
+Déposer `photos/ville.jpg` et `photos/ville-m.jpg`, puis mettre à jour l'entrée dans `src/photos.js` : couleur (`c`), couleur du texte (`t`), légende (`l`), dimensions (`w`, `h`), auteur et licence.
 
 ## À faire avant l'ouverture au public
 
@@ -32,5 +35,5 @@ Travailler dans `src/`, puis lancer `python3 build.py` pour régénérer `index.
 
 ## Crédits
 
-Altitudes : jeu de données de pvlib (BSD). Couleurs et ombrage : NASA Blue Marble et Natural Earth, domaine public.
-Contour du Mexique : Datamaps (MIT). Police : Host Grotesk (licence OFL, voir `src/polices/`).
+Photos : Wikimedia Commons, licences CC BY et CC BY-SA. Auteurs et liens sur la page « Crédits photo » du site, à conserver.
+Contour du Mexique : Datamaps (MIT). Polices : Archivo et Source Serif 4 (licence OFL, voir `src/polices/`).

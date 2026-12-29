@@ -69,6 +69,4 @@ monterrey:{n:"Monterrey",r:"Nord",e:["Montagne","Culture"],g:[-100.31,25.67],m:"
  f:[["Le parc Fundidora","Une ancienne aciérie. Le haut-fourneau est devenu un musée, et le canal Santa Lucía relie le parc au centre."],["Chipinque","Des sentiers en forêt au-dessus de San Pedro, avec vue sur toute l’agglomération."],["La Huasteca","Un canyon à Santa Catarina, avec de hautes parois verticales. On y grimpe beaucoup."],["Cola de Caballo","Une cascade d’environ 25 mètres, à 45 km de Monterrey, près du village de Santiago."]],
  k:"De juin à août, il fait souvent plus de 35 °C. Marchez tôt le matin ou venez à une autre saison."}
 };
-/* ordre de visite sur la carte : on descend de proche en proche */
-const TOUR=['cancun','playa','tulum','merida','veracruz','oaxaca','puerto','mexico','guadalajara','vallarta','lapaz','monterrey'];
 const ORDRE=['cancun','playa','tulum','merida','mexico','oaxaca','puerto','vallarta','guadalajara','lapaz','veracruz','monterrey'];
