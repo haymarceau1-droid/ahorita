@@ -1,6 +1,6 @@
 # ahorita
 
-Site **Ahorita Mexique** : guides de voyage au Mexique, ville par ville, avec une carte interactive en relief.
+Site **Ahorita Mexique** : guides de voyage au Mexique, ville par ville.
 
 ## Mise en ligne
 
