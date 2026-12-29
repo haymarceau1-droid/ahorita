@@ -1,8 +1,7 @@
-/* Photos : couleur tirée de l’image, légende, fichier Wikimedia Commons, auteur, licence */
+/* Photos : teinte d’attente (c), légende, fichier Wikimedia Commons, auteur, licence, dimensions */
 const P={
  "guadalajara": {
-  "c": "#2F5561",
-  "t": "#fff",
+  "c": "#755f52",
   "l": "Champ d’agaves, Jalisco",
   "f": "Agave field in Jalisco, Mexico.jpg",
   "a": "Tomascastelazo",
@@ -11,18 +10,16 @@ const P={
   "h": 969
  },
  "lapaz": {
-  "c": "#0A6A75",
-  "t": "#fff",
+  "c": "#747f84",
   "l": "Playa Balandra, près de La Paz",
   "f": "DJI 0556 playa balandra.jpg",
   "a": "BalandraMX",
   "li": "CC BY-SA 4.0",
-  "w": 1759,
-  "h": 988
+  "w": 1502,
+  "h": 843
  },
  "cancun": {
-  "c": "#0C5488",
-  "t": "#fff",
+  "c": "#5b6d7b",
   "l": "La zone hôtelière de Cancún",
   "f": "Cancun beach aerial - Luftbild (19853282239).jpg",
   "a": "dronepicr",
@@ -31,8 +28,7 @@ const P={
   "h": 652
  },
  "playa": {
-  "c": "#2BB3BF",
-  "t": "#000",
+  "c": "#757d80",
   "l": "Le ferry et la plage, Playa del Carmen",
   "f": "Aerial of Playa del Carmen, Mexico (28708057347).jpg",
   "a": "dronepicr",
@@ -41,8 +37,7 @@ const P={
   "h": 988
  },
  "tulum": {
-  "c": "#CBD36B",
-  "t": "#000",
+  "c": "#737976",
   "l": "Le temple du dieu du Vent, Tulum",
   "f": "Tulum - 01.jpg",
   "a": "Carlos Delgado",
@@ -51,8 +46,7 @@ const P={
   "h": 790
  },
  "merida": {
-  "c": "#F0A21F",
-  "t": "#000",
+  "c": "#615f5d",
   "l": "Le couvent d’Izamal, à l’est de Mérida",
   "f": "Convent cloister, Izamal, Yucatan, Mexico, April 2021.jpg",
   "a": "Sharon Hahn Darlin",
@@ -61,8 +55,7 @@ const P={
   "h": 909
  },
  "mexico": {
-  "c": "#BBD5F1",
-  "t": "#000",
+  "c": "#626768",
   "l": "Les canaux de Xochimilco, Mexico",
   "f": "Xochimilco Isla la Llorona 20220219.jpg",
   "a": "Carlos Valenzuela",
@@ -71,8 +64,7 @@ const P={
   "h": 870
  },
  "oaxaca": {
-  "c": "#E3C592",
-  "t": "#000",
+  "c": "#79746a",
   "l": "Hierve el Agua, près d’Oaxaca",
   "f": "Hierve el Agua (22371181036).jpg",
   "a": "Neda Ruscic",
@@ -81,8 +73,7 @@ const P={
   "h": 918
  },
  "puerto": {
-  "c": "#F4C9B0",
-  "t": "#000",
+  "c": "#918b86",
   "l": "Une plage de Puerto Escondido, le soir",
   "f": "Punta Zicatela, Puerto Escondido.jpg",
   "a": "Anna Bertho",
@@ -91,8 +82,7 @@ const P={
   "h": 870
  },
  "vallarta": {
-  "c": "#133B50",
-  "t": "#fff",
+  "c": "#636f71",
   "l": "Le mirador de Puerto Vallarta",
   "f": "Puerto Vallarta Mirador.jpg",
   "a": "Zeroslashed",
@@ -101,33 +91,39 @@ const P={
   "h": 840
  },
  "veracruz": {
-  "c": "#8A4630",
-  "t": "#fff",
-  "l": "Le phare Venustiano Carranza, Veracruz",
-  "f": "Faro de Venustiano Carranza-Veracruz-Mexico.jpeg",
-  "a": "Gengiskanhg",
-  "li": "CC BY-SA 3.0",
-  "w": 633,
-  "h": 736
+  "c": "#8b765b",
+  "l": "La Costa Esmeralda à l’aube, au nord de Veracruz",
+  "f": "CostaEsmeralda 202607 dawn.jpg",
+  "a": "Carlos Valenzuela Montuy",
+  "li": "CC BY 4.0",
+  "w": 1502,
+  "h": 1155
  },
  "monterrey": {
-  "c": "#55565E",
-  "t": "#fff",
-  "l": "La Huasteca, à la sortie de Monterrey",
-  "f": "La Huasteca, Monterrey, NL 01.jpg",
-  "a": "Christian Cariño",
-  "li": "CC BY 4.0",
-  "w": 740,
-  "h": 672
+  "c": "#767275",
+  "l": "Monterrey et le Cerro de la Silla",
+  "f": "Monterrey, panorámica del Cerro de la Silla (2014).jpg",
+  "a": "Enrique Vera",
+  "li": "CC BY 2.0",
+  "w": 1502,
+  "h": 1201
  },
  "wabi": {
-  "c": "#8d8d90",
-  "t": "#000",
+  "c": "#7f8081",
   "l": "Casa Wabi, près de Puerto Escondido",
   "f": "Casa Wabi, Puerto Escondido.jpg",
   "a": "Anna Bertho",
   "li": "CC BY-SA 4.0",
   "w": 1484,
   "h": 988
+ },
+ "volcan": {
+  "l": "Le Popocatépetl, au sud-est de Mexico",
+  "f": "Mexico-Popocatepetl.jpg",
+  "a": "Jakub Hejtmánek",
+  "li": "CC BY-SA 3.0",
+  "w": 2000,
+  "h": 825,
+  "c": "#2c2f32"
  }
 };

@@ -1,91 +1,182 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Ahorita Mexique : le Mexique, ville par ville</title>
-<meta name="description" content="Guides de voyage au Mexique, ville par ville : que faire, quand partir et où dormir, de Monterrey à Tulum."><meta name="theme-color" content="#2F5561"><link rel="icon" href="favicon.svg" type="image/svg+xml">
-<style>@font-face{font-family:'Archivo';src:url(src/polices/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}@font-face{font-family:'Source Serif 4';src:url(src/polices/source-serif.woff2) format('woff2');font-weight:200 900;font-display:swap}:root{--c:#2F5561;--t:#fff;--tete:#2F5561;--tete-t:#fff;--m:clamp(18px,2.8vw,44px);--h:64px;--gris:#5e5e5e;--fil:#cfcfcf;--ea:cubic-bezier(.72,0,.18,1);--ti:'Archivo',Arial,sans-serif;--tx:'Source Serif 4',Georgia,serif}
-*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--h) + 24px)}
-body{font:400 17px/1.45 var(--ti);color:#000;background:#fff;-webkit-font-smoothing:antialiased;overflow-x:clip}
-h1,h2,h3{font-weight:500;letter-spacing:-.022em;line-height:1.08;text-wrap:balance}h1:focus{outline:none}a{color:inherit}button,select{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:0;border-radius:0}button{cursor:pointer}ol,ul{list-style:none}
-img{display:block;width:100%;height:100%;object-fit:cover}:focus-visible{outline:2px solid currentColor;outline-offset:4px}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-figcaption{font-size:14px;line-height:1.35}
-/* en-tête */
-#tete{position:sticky;top:0;z-index:20;height:var(--h);padding:0 var(--m);display:grid;grid-template-columns:54fr 46fr;align-items:center;background:var(--tete);color:var(--tete-t);transition:background-color .9s var(--ea),color .5s;view-transition-name:tete}#tete.blanc{background:#fff;color:#000;transition-duration:.35s}
-.logo{font-size:23px;font-weight:600;letter-spacing:-.03em;text-decoration:none;justify-self:start}.logo svg{width:.66em;height:.66em;margin:0 .03em;vertical-align:-.055em;fill:none;stroke:currentColor;stroke-width:5.4;overflow:visible}.logo path{stroke-width:4;transform-origin:20px 20px}
-#tete nav{grid-column:2;display:flex;gap:28px;grid-row:1;padding-left:calc(var(--m) * .2)}#tete nav a{text-decoration:none}#tete nav a:hover,.logo:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}#heure{grid-row:1;grid-column:2;justify-self:end;font-variant-numeric:tabular-nums}#bm{display:none}
-/* ouverture */
-#une{display:grid;grid-template-columns:54fr 46fr;height:calc(100svh - var(--h));min-height:600px;background:var(--c);color:var(--t);transition:background-color .9s var(--ea),color .5s}
-#vues{position:relative;overflow:hidden;cursor:pointer}#vues figure{position:absolute;inset:0;overflow:hidden}#vues figcaption{display:none}
-.pan{padding:clamp(14px,2.2svh,26px) var(--m) clamp(20px,3.4svh,38px);display:flex;flex-direction:column;min-width:0;container-type:inline-size}
-.pan h1{font-size:clamp(20px,1.75vw,27px);line-height:1.2;max-width:21em;letter-spacing:-.018em;text-wrap:pretty}
-#carte{position:relative;aspect-ratio:1008/640;width:min(calc(100% - 128px),calc((73svh - 290px)*1.575));margin:auto 0;flex:none}#carte svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-#carte path,.loc path{fill:currentColor;fill-opacity:.17;transition:fill-opacity .6s}#carte path.ici,.loc path.ici{fill-opacity:.42}
-.v{position:absolute;width:0;height:0;text-decoration:none;font-size:15.5px;line-height:20px;white-space:nowrap}.v::before{content:'';position:absolute;left:-3.5px;top:-3.5px;width:7px;height:7px;border-radius:50%;background:currentColor;transition:transform .35s var(--ea)}.v::after{content:'';position:absolute;inset:-14px}
-.v:focus-visible{outline:none}.v:focus-visible span{outline:2px solid;outline-offset:2px}.v span{position:absolute;z-index:1}.n span{bottom:7px;left:0;transform:translateX(-50%)}.s span{top:7px;left:0;transform:translateX(-50%)}.e span{left:11px;top:-10px}.o span{right:11px;top:-10px}.e.h span{top:-25px}.e.b span{top:5px}
-.v u{text-decoration:none}.v.sel{font-weight:700}.v.sel::before{transform:scale(1.9)}.v:hover span{text-decoration:underline;text-underline-offset:3px}
-.bas{display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px}#fiche h2{font-size:clamp(46px,min(calc(100cqw/(var(--n)*.475)),calc(27svh/(var(--l)*.88)),calc(13.4svh + 3.2svh/var(--l))),190px);font-weight:600;font-stretch:78%;letter-spacing:-.035em;line-height:.88;padding-bottom:.1em;margin-left:-.03em}#fiche h2 a{text-decoration:none}#fiche p{max-width:32em;margin-top:6px;font-size:18px;line-height:1.35}#fiche .quand{margin-top:2px}.lien{display:inline-block;margin-top:14px;font-weight:600;text-underline-offset:5px;text-decoration-thickness:1.5px}
-.fl{display:flex;gap:22px}.fl button{padding:8px 0}.fl svg{width:38px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;display:block;transition:transform .35s var(--ea)}#avant:hover svg{transform:translateX(-6px)}#apres:hover svg{transform:translateX(6px)}
-/* les villes */
-#villes{padding:clamp(70px,9vw,140px) var(--m) 0}#phrase h2{font-size:clamp(32px,4.9vw,78px);font-weight:500;letter-spacing:-.04em;line-height:1.12;text-wrap:wrap}#phrase select{appearance:none;cursor:pointer;border-bottom:.055em solid;line-height:1.05;max-width:100%;font-weight:500;vertical-align:baseline}#phrase select:hover{color:#0A6A75}#phrase option{font-size:17px;letter-spacing:0;color:#000}.mes{position:absolute;visibility:hidden;white-space:pre;font:500 clamp(32px,4.9vw,78px)/1 var(--ti);letter-spacing:-.04em;left:0;top:0}#phrase{position:relative}
-#compte{margin:18px 0 clamp(30px,4vw,56px);font-size:18px;color:var(--gris)}
-.rang{display:flex;gap:clamp(12px,1.4vw,22px);margin-bottom:clamp(30px,3.4vw,54px)}.tu{flex:var(--r) 1 0;min-width:0;text-decoration:none}.cad{overflow:hidden}.tu .cad{aspect-ratio:var(--r)}.cad img{transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}a:hover>.cad img{transform:scale(1.035)}
-.tu p{display:flex;justify-content:space-between;gap:4px 18px;flex-wrap:wrap;padding-top:10px;line-height:1.25}.tu b{font-size:clamp(20px,1.7vw,26px);font-weight:600;letter-spacing:-.025em}.tu span{color:var(--gris);padding-top:.25em}.tu:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
-.rang.n1 .tu{max-width:100%}.vide{font-size:24px;max-width:24em}
-/* articles */
-#articles{padding:clamp(60px,8vw,120px) var(--m) 0}#articles>h2,#preparer h2,.faire h2,.mois h2,.suite h2{font-size:clamp(30px,3.3vw,50px);letter-spacing:-.035em}#arts{display:grid;grid-template-columns:7fr 5fr;gap:clamp(28px,3vw,48px) clamp(24px,4vw,68px);margin-top:clamp(24px,3vw,44px)}
-.ar{text-decoration:none}.ar:first-child{grid-row:1/3}.ar:first-child .cad{aspect-ratio:1.42}.ar h3{font-size:clamp(23px,2vw,31px);font-weight:600;letter-spacing:-.028em;line-height:1.12}.ar:first-child h3{font-size:clamp(28px,3.1vw,48px);letter-spacing:-.035em;margin-top:18px;line-height:1.05}.ar p{margin-top:10px;font:400 18px/1.45 var(--tx);max-width:34em}.ar:hover h3{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}.ar:not(:first-child){display:grid;grid-template-columns:5fr 7fr;gap:22px;align-items:start}.ar:not(:first-child) .cad{aspect-ratio:.92}
-/* avant de partir */
-#preparer{margin-top:clamp(70px,9vw,140px);display:grid;grid-template-columns:5fr 7fr;border-top:1px solid #000}#wabi{position:relative}#wabi img{position:sticky;top:var(--h);height:calc(100svh - var(--h));max-height:900px}#wabi figcaption{display:none}#preparer>div{padding:clamp(28px,4vw,60px) var(--m) clamp(40px,5vw,80px) clamp(24px,4vw,64px)}#faq{margin-top:clamp(20px,3vw,44px)}#faq details{border-top:1px solid var(--fil);padding:18px 0 26px;display:block}#faq summary{list-style:none;pointer-events:none}#faq summary::-webkit-details-marker{display:none}#faq h3{font-size:22px;font-weight:600}#faq p{font:400 18px/1.5 var(--tx);margin-top:8px;max-width:36em}
-footer{border-top:1px solid #000;padding:26px var(--m) 40px;display:grid;grid-template-columns:5fr 4fr 3fr;gap:20px clamp(24px,4vw,64px);font-size:16px}footer nav{display:grid;gap:4px;justify-items:start}footer a{text-underline-offset:3px}footer p{max-width:30em}
-/* guide d’une ville */
-.ouv{display:grid;grid-template-columns:46fr 54fr;background:var(--c);color:var(--t);height:calc(100svh - var(--h));min-height:560px;max-height:920px}.ti{padding:clamp(14px,2.4svh,28px) var(--m) clamp(22px,3.6svh,42px);display:flex;flex-direction:column;container-type:inline-size}.ti h1{font-size:clamp(52px,min(calc(100cqw/(var(--n)*.475)),calc(44svh/(var(--l)*.86))),270px);font-weight:600;font-stretch:78%;letter-spacing:-.04em;line-height:.86;margin-left:-.04em}.ti>p{font-size:clamp(20px,1.7vw,26px);line-height:1.25;margin-top:22px;max-width:20em;letter-spacing:-.012em}.loc{position:relative;width:min(230px,60%);aspect-ratio:1008/640;margin-top:auto}.loc svg{width:100%;height:100%}.loc i{position:absolute;width:11px;height:11px;margin:-5.5px;border-radius:50%;background:currentColor}
-.grande{position:relative;overflow:hidden}.ouv .grande figcaption{position:absolute;right:0;bottom:0;background:var(--c);padding:7px 12px 6px;max-width:80%}
-.cols{display:grid;grid-template-columns:4fr 8fr;gap:clamp(24px,4vw,64px);padding:clamp(40px,6vw,90px) var(--m) 0}.faits{display:grid;gap:18px;align-content:start}dt{color:var(--gris)}dd{font-size:21px;font-weight:600;letter-spacing:-.02em;line-height:1.2}.chapo{font:400 clamp(21px,1.95vw,29px)/1.42 var(--tx);letter-spacing:-.008em;max-width:32em}
-.faire,.mois,.lies{display:grid;grid-template-columns:4fr 8fr;gap:20px clamp(24px,4vw,64px);padding:clamp(48px,6.5vw,100px) var(--m) 0}.faire>div>*{display:grid;grid-template-columns:1fr 1fr;gap:6px clamp(20px,3vw,48px);border-top:1px solid var(--fil);padding:18px 0 28px;text-decoration:none}.faire h3{font-size:clamp(22px,1.9vw,28px);font-weight:600;letter-spacing:-.025em}.faire p{font:400 18px/1.5 var(--tx)}.lies>div>*{display:block}.lies a:hover h3{text-decoration:underline;text-underline-offset:5px}
-.cal{display:grid;grid-template-columns:repeat(12,1fr);height:170px;align-items:end;border-bottom:1px solid #000}.cal li{display:flex;flex-direction:column;justify-content:flex-end;position:relative;height:100%}.cal li::before{content:'';background:var(--c,#0A6A75);height:0;order:-1}.cal li::before{position:absolute;left:0;right:3px;bottom:0}.cal .n2::before{height:100%}.cal .n1::before{height:52%;opacity:.42}.cal .n0::before{height:3px;background:#000}.cal span{position:absolute;top:calc(100% + 8px);left:0}.cal em{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.savoir{font:400 clamp(19px,1.5vw,22px)/1.45 var(--tx);margin-top:62px;max-width:34em}
-.resa{background:var(--c);color:var(--t);margin:clamp(56px,7vw,110px) 0 0;padding:clamp(26px,3vw,46px) var(--m);display:grid;grid-template-columns:4fr 8fr;gap:0 clamp(24px,4vw,64px)}.resa h3{font-size:clamp(28px,3vw,46px);letter-spacing:-.035em;grid-row:1/5}.resa a{grid-column:2;display:flex;justify-content:space-between;align-items:baseline;gap:20px;text-decoration:none;border-bottom:1px solid;padding:12px 0}.resa a:first-of-type{padding-top:0}.resa a b{font-size:clamp(24px,2.3vw,35px);font-weight:600;letter-spacing:-.03em}.resa a:hover b{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}.resa p{grid-column:2;margin-top:16px;font-size:15px;max-width:36em}
-.suite{padding:clamp(50px,6.5vw,100px) var(--m) clamp(30px,4vw,60px)}.suite .rang{margin:clamp(20px,2.4vw,34px) 0 0}.barre{display:none}
-/* article */
-.lire>header{padding:clamp(26px,4vw,64px) var(--m) clamp(26px,3vw,46px);display:grid;grid-template-columns:8fr 4fr;gap:18px clamp(24px,4vw,64px);align-items:end}.lire h1{font-size:clamp(36px,5.3vw,86px);letter-spacing:-.045em;line-height:.99}.lire>header p{font:400 20px/1.4 var(--tx)}.lire>.grande{padding:0 var(--m)}.lire>.grande img{aspect-ratio:2.1;height:auto}.lire .grande figcaption{padding-top:8px;color:var(--gris)}
-.deux{display:grid;grid-template-columns:4fr 8fr;gap:clamp(24px,4vw,64px);padding:clamp(34px,5vw,80px) var(--m) 0}.som{position:sticky;top:calc(var(--h) + 24px);align-self:start}.som a{display:block;padding:5px 0;color:var(--gris);text-decoration:none}.som a:hover{color:#000}.som a.ici{color:#000;font-weight:600}
-.corps{max-width:720px;min-width:0;font:400 19px/1.58 var(--tx)}.corps>*+*{margin-top:1.1em}.corps h2,.corps h3{font-family:var(--ti)}.corps h2{font-size:clamp(27px,2.4vw,36px);font-weight:600;letter-spacing:-.03em;margin-top:1.8em}.corps .chapo{line-height:1.4}.corps ul:not([class]) li{padding-left:1.1em;text-indent:-1.1em}.corps ul:not([class]) li::before{content:'– '}.corps li+li{margin-top:.4em}.corps a{text-underline-offset:3px}
-.note{border-top:3px solid #000;padding-top:12px}.note h3{font-size:20px;font-weight:600}.note p{margin-top:6px}.corps .resa{display:block;margin:2.2em 0;padding:22px 24px}.corps .resa h3{font-size:27px;margin-bottom:16px}.corps .resa,.corps table,.corps .cal,.corps .leg{font-family:var(--ti);line-height:1.4}.corps .cal{--c:#0A6A75;font-size:15px;margin-bottom:56px}
-.tbl{overflow-x:auto;position:relative}table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;padding:11px 14px 11px 0;border-bottom:1px solid var(--fil);vertical-align:top;font-weight:400}th{font-weight:600}thead th{border-color:#000}.grille{min-width:600px}.grille td,.grille th{padding:8px 0;text-align:center}.grille tbody th{text-align:left;white-space:nowrap;padding-right:14px;position:sticky;left:0;background:#fff}.grille thead th{font-weight:400;color:var(--gris);font-size:14px}.grille thead th:first-child{text-align:left}.grille i,.leg i{display:block;width:15px;height:15px;border-radius:50%;margin:4px auto 0;border:1.5px solid #0A6A75}.n2>i{background:#0A6A75}.n1>i{background:linear-gradient(90deg,#0A6A75 50%,transparent 50%)}.n0>i{border-color:#b9b9b9!important}.leg{display:flex;gap:22px;font-size:16px}.leg span{display:flex;gap:8px;align-items:center}.leg i{margin:0}
-.cote{border-top:1px solid #000;border-bottom:1px solid #000;padding:20px 0;font-family:var(--ti)}.cote div{display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:17px}.cote i{flex:1;height:2px;background:#000}.cote b{font-weight:600}
-.cred ul{padding:0 var(--m) 80px}.cred li{display:grid;grid-template-columns:5fr 3fr 4fr;gap:4px 24px;border-top:1px solid var(--fil);padding:12px 0}.cred li a{margin-right:16px;text-underline-offset:3px}.cred b{font-weight:600}
-/* menu */
-#menu{position:fixed;inset:var(--h) 0 0;z-index:19;background:var(--tete);color:var(--tete-t);overflow:auto;padding:10px var(--m) 30px}.vs a{display:block;font-size:min(10.2vw,6.1svh);line-height:1.12;font-weight:600;font-stretch:78%;letter-spacing:-.03em;text-decoration:none}.as{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px;font-size:18px}.as a{text-underline-offset:4px;padding:6px 0}
-::view-transition-group(*){animation-duration:.62s;animation-timing-function:cubic-bezier(.72,0,.18,1)}::view-transition-old(photo),::view-transition-new(photo){height:100%;width:100%;object-fit:cover}::view-transition-group(photo){z-index:2}
-@media(min-width:860px) and (max-width:1120px){#heure,.v u{display:none}.v{font-size:14px}}
-@media(max-width:859px){
- :root{--h:54px;--m:18px}body{font-size:17px}#tete{grid-template-columns:1fr auto}#tete nav,#heure{display:none}#bm{display:block;padding:12px 0 12px 20px;font-weight:600}.logo{font-size:22px}
- #une{display:flex;flex-direction:column;height:auto;min-height:0}#vues{flex:none;height:clamp(200px,36svh,400px);touch-action:pan-y}
- .pan{padding:14px 18px 26px;display:grid;gap:0}.bas{order:2;min-height:236px}.pan h1{order:3;font-size:19px;margin-top:18px;max-width:none}#carte{order:1;width:calc(100% - 62px);margin:12px 0 26px}.logo:hover{text-decoration:none!important}
- #fiche h2{font-size:min(calc(74vw/(var(--n)*.475)),76px)}#fiche p{font-size:17px}.bas{gap:10px;align-items:start}.fl{padding-top:8px;gap:16px}.fl button{padding:12px 0}.fl svg{width:32px}
- .v{font-size:14px;line-height:18px}.v u{display:none}.v.mo span{right:11px;left:auto;top:-9px;transform:none}.v.ms span{top:4px;bottom:auto;transform:translateX(-82%)}.v::after{inset:-9px}.e span{top:-9px}.o span{top:-9px}.e.h span{top:-21px}.e.b span{top:4px}
- #phrase h2{font-size:min(10.4vw,46px)}.mes{font-size:min(10.4vw,46px)}#compte{font-size:17px;margin:14px 0 26px}
- .rang{gap:10px;margin-bottom:26px}#gal .tu .cad{aspect-ratio:min(var(--r),1.5)}.rang.n2 .tu{flex:clamp(.85,var(--r),1.25) 1 0}#gal .rang.n2 .cad{aspect-ratio:auto;height:44vw}#gal .rang.n3{flex-wrap:wrap}#gal .rang.n3 .tu{flex:1 1 40%}#gal .rang.n3 .tu:first-child{flex:1 1 100%}#gal .rang.n3 .tu:first-child .cad{height:100vw;aspect-ratio:auto}#gal .rang.n3 .tu:not(:first-child) .cad{height:44vw;aspect-ratio:auto}#gal .rang.n1{margin-inline:-18px}#gal .rang.n1 p{padding-inline:18px}#gal .rang.n1 .cad{aspect-ratio:1.15}
- .tu p{display:block}.tu b{font-size:20px;display:block}.tu span{font-size:15px;padding:0}
- #arts{display:block}.ar:first-child .cad{aspect-ratio:1.2;margin-inline:-18px}.ar:first-child{display:block;margin-bottom:30px}.ar:first-child h3{font-size:31px}.ar:not(:first-child){grid-template-columns:34vw 1fr;gap:16px;border-top:1px solid var(--fil);padding:16px 0}.ar:not(:first-child) p{display:none}.ar:not(:first-child) .cad{aspect-ratio:1}
- #preparer{display:block;border:0}#wabi img{position:static;height:auto;aspect-ratio:1.25}#preparer>div{padding:28px 18px 40px}#faq details{padding:0}#faq summary{pointer-events:auto;cursor:pointer;padding:17px 34px 17px 0;position:relative}#faq summary::after{content:'+';position:absolute;right:2px;top:10px;font-size:29px;font-weight:300;line-height:1}#faq details[open] summary::after{content:'–'}#faq p{padding-bottom:20px;margin:0}
- footer{display:block;padding-bottom:40px}footer p{margin-bottom:14px}footer nav{grid-template-columns:1fr 1fr}footer a{padding:7px 0}
- .ouv{display:flex;flex-direction:column-reverse;height:auto;min-height:0;max-height:none}.ouv .grande{height:52svh}.ouv .grande figcaption{position:static;display:none}.ti{padding:16px 18px 24px;display:block}.ti h1{font-size:min(calc(90vw/(var(--n)*.475)),124px)}.ti>p{margin-top:12px;font-size:20px}.loc{display:none}
- .cols,.faire,.mois,.lies{display:block;padding-top:44px}.faits{grid-template-columns:1fr 1fr;gap:16px 20px;margin-bottom:28px}.faits div:last-child{grid-column:1/-1}.faits dd{font-size:19px}.faire h2,.mois h2{margin-bottom:18px}.faire>div>*{display:block;padding:15px 0 20px}.faire p{margin-top:5px}.cal{height:130px}.cal span{font-size:14px;letter-spacing:-.03em}.cal li::before{right:2px}
- .resa{display:block}.resa h3{margin-bottom:22px}.resa a{padding:14px 0}.suite .rang{flex-direction:column;gap:24px}.suite .tu{flex:none;width:100%}.suite .tu .cad{aspect-ratio:1.5}
- .barre{position:fixed;z-index:15;left:0;right:0;bottom:0;background:var(--c);color:var(--t);display:grid;grid-template-columns:repeat(3,1fr);padding:0 0 max(7px,env(safe-area-inset-bottom));transform:translateY(102%);visibility:hidden;transition:transform .5s var(--ea),visibility .5s}.barre.la{transform:none;visibility:visible}.barre a{text-align:center;padding:13px 0 5px;font-weight:600;font-size:18px;text-underline-offset:4px}.barre small{grid-column:1/-1;text-align:center;font-size:13px}
- .lire>header{display:block}.lire>header p{margin-top:14px}.lire>.grande{padding:0}.lire>.grande img{aspect-ratio:1.3}.lire .grande figcaption{padding:8px 18px 0}.deux{display:block;padding-top:26px}.som{position:static;border-bottom:1px solid var(--fil);padding-bottom:16px;margin-bottom:26px}.som a{padding:8px 0;color:#000;font-weight:400!important}.cote div{flex-direction:column;align-items:flex-start;gap:4px}.cote i{flex:none;width:2px;height:16px;margin-left:8px}.cote i+span+i{height:16px}.corps .resa{margin-inline:-18px}
- .cred li{display:block}
+<meta name="description" content="Guides de voyage au Mexique, ville par ville : que faire, quand partir et où dormir, de Monterrey à Tulum."><meta name="theme-color" content="#2b3b52"><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:'Hanken Grotesk';src:url(src/polices/hanken-grotesk.woff2) format('woff2');font-weight:100 900;font-display:swap}:root{--e:#14181d;--g:#6b7077;--f:#e4e5e5;--p:#fafafa;--m:clamp(20px,4.4vw,64px);--h:64px;--d:cubic-bezier(.2,.75,.15,1);--r:16px}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--h) + 16px)}
+body{font:400 17px/1.55 'Hanken Grotesk',system-ui,sans-serif;color:var(--e);background:var(--p);-webkit-font-smoothing:antialiased;letter-spacing:-.005em;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}a{color:inherit;text-decoration:none}button,select{font:inherit;color:inherit;letter-spacing:inherit}
+h1,h2,h3{font-weight:400;text-wrap:balance}h2{font-size:clamp(34px,4.3vw,60px);line-height:1.04;letter-spacing:-.04em}h3{font-weight:500;letter-spacing:-.015em}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:4px}h1:focus{outline:0}[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* En-tête */
+#tete{position:fixed;inset:0 0 auto;height:var(--h);z-index:20;padding:0 var(--m);display:flex;align-items:center;gap:40px;color:#fff;transition:color .3s,background .3s}
+#tete.plein,.ouvert #tete{color:var(--e);background:var(--p)}
+.ouvert #tete{color:#fff;background:none}
+.logo{font-size:25px;font-weight:350;letter-spacing:-.055em;margin-right:auto;padding:8px 0;transition:opacity .3s}
+body[data-p=accueil] #tete:not(.plein) .logo{opacity:0;pointer-events:none}.ouvert #tete .logo{opacity:1!important}
+#tete nav{display:flex;gap:34px;font-size:16px}#tete nav a{padding:10px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 8px)/0 1px no-repeat;transition:background-size .45s var(--d)}#tete nav a:hover{background-size:100% 1px}
+#bm{display:none;border:0;background:none;padding:12px 0 12px 20px;font-size:16px;cursor:pointer}
+#menu{position:fixed;inset:0;z-index:19;background:var(--e);color:#fff;overflow:auto;padding:calc(var(--h) + 14px) var(--m) 32px}
+#menu nav{min-height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+#menu .vs{display:grid}#menu .vs a{font-size:clamp(25px,4.6svh,34px);font-weight:300;letter-spacing:-.035em;line-height:1.34}#menu .as{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:16px;color:#b9bec5}#menu .as a{padding:8px 0}
+
+/* Ouverture */
+#une{position:sticky;top:0;height:100svh;min-height:540px;overflow:hidden;color:#fff;background:linear-gradient(#293850,#43546d 26%,#7f7c8b 48%,#c4978a 66%,#eebd9b 80%);--w:max(100vw,150svh);--ih:calc(var(--w)*.4125);--t:min(var(--ih),80svh);--c:min(25vw,42svh)}
+#une picture img{position:absolute;top:calc(100% - var(--t));left:50%;transform:translateX(-50%);width:var(--w);max-width:none;height:auto}
+.mot{position:absolute;left:0;right:0;bottom:calc(var(--t) - var(--ih)*.137 - var(--c)*.42);text-align:center;font-size:var(--c);line-height:1;font-weight:250;letter-spacing:-.06em;white-space:nowrap;will-change:transform}
+.mot span{display:inline-block;animation:lever 2.1s .15s var(--d) both}
+@keyframes lever{from{transform:translateY(74%)}}
+#une::after{content:'';position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(11,14,18,.5) 60%,rgba(11,14,18,.74));pointer-events:none}
+.bas{position:absolute;z-index:1;left:var(--m);right:var(--m);bottom:calc(60px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.bas h1{font-size:clamp(30px,3.1vw,46px);line-height:1.06;letter-spacing:-.035em}.bas>div{display:flex;align-items:center;gap:28px;font-size:16px}
+.bt{display:inline-block;background:#fff;color:var(--e);border-radius:99px;padding:15px 26px;font-weight:500;font-size:16px;line-height:1.2;white-space:nowrap;transition:background .25s}.bt:hover{background:#e9e4e0}
+.feuille{position:relative;background:var(--p);border-radius:28px 28px 0 0;margin-top:-28px;padding-top:1px}
+.feuille>section{padding:clamp(76px,9vw,136px) var(--m) 0;max-width:1560px;margin:auto}
+
+/* Carte */
+#carte{--R:min(calc((min(100vw,1560px) - 2*var(--m))*.91),128svh);position:relative;padding-top:clamp(48px,5vw,76px)!important}
+#carte .intro p{color:var(--g);margin-top:14px;max-width:28ch;text-wrap:pretty;font-size:18px;line-height:1.45}
+#relief{position:relative;width:var(--R);aspect-ratio:1040/690;margin-left:-2%}#relief>img{width:100%;height:100%}
+#points a{position:absolute;width:44px;height:44px;margin:-22px;display:grid;place-items:center}
+#points a i{width:9px;height:9px;border-radius:9px;background:var(--e);box-shadow:0 0 0 3px #fff,0 2px 8px 2px rgba(20,24,29,.22);transition:transform .45s var(--d)}
+#points a span{position:absolute;left:36px;top:50%;transform:translateY(-50%);font-size:15px;font-weight:500;line-height:1;white-space:nowrap;padding:6px 9px;border-radius:99px;transition:background .25s,color .25s;text-shadow:0 0 6px #f4f3f1,0 0 3px #f4f3f1,0 0 10px #f4f3f1}
+#points a.o span{left:auto;right:36px}#points a.n span{left:50%;top:-6px;transform:translate(-50%,0)}
+#points a.sel{z-index:3}#points a.sel i{transform:scale(1.5)}#points a.sel span{background:var(--e);color:#fff;text-shadow:none}
+#points a:focus-visible{outline-offset:-8px;border-radius:99px}
+.vu #points i{animation:poser .7s calc(var(--i)*55ms) var(--d) backwards}.vu #points span{animation:nommer .5s calc(var(--i)*55ms + .15s) backwards}
+@keyframes poser{from{transform:translateY(-34px) scale(.4);opacity:0}}@keyframes nommer{from{opacity:0}}
+.fi .cad{overflow:hidden;border-radius:var(--r);background:var(--b)}.fi img{width:100%;height:100%;object-fit:cover}
+.fi h3{font-size:30px;font-weight:400;letter-spacing:-.035em;line-height:1.1;margin-top:18px}.fi p{color:var(--g);line-height:1.42;margin-top:7px}.fi .li{display:inline-block;margin-top:14px;font-weight:500;border-bottom:1px solid;padding-bottom:2px}
+
+/* Villes */
+.tt{display:flex;justify-content:space-between;align-items:flex-end;gap:28px 60px;flex-wrap:wrap}
+#choix{display:flex;gap:28px;flex:0 1 560px}#choix label{flex:1;min-width:0;border-bottom:1px solid var(--e);position:relative}#choix span{display:block;font-size:14px;color:var(--g);line-height:1.3}
+#choix select{appearance:none;-webkit-appearance:none;border:0;background:none;width:100%;padding:5px 26px 11px 0;font-size:19px;font-weight:450;border-radius:0;cursor:pointer;text-overflow:ellipsis}#choix select option{color:#000}
+#choix label::after{content:'';position:absolute;right:4px;bottom:19px;width:8px;height:8px;border:solid;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
+#compte{color:var(--g);min-height:1.55em;margin:22px 0 14px}
+#gal,.autres{display:grid;grid-template-columns:repeat(4,1fr);gap:44px 22px}
+.tu .cad{aspect-ratio:4/5;overflow:hidden;border-radius:var(--r);background:var(--b)}.tu img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--d)}
+.tu b{display:block;font-weight:500;font-size:20px;letter-spacing:-.02em;line-height:1.2;margin-top:14px}.tu span{display:block;color:var(--g);font-size:16px;line-height:1.35;margin-top:4px}
+@media(hover:hover){.tu:hover img,.ar:hover img{transform:scale(1.045)}}
+.vide{grid-column:1/-1;font-size:22px;max-width:30ch}
+
+/* Articles */
+#arts{display:grid;grid-template-columns:1.62fr 1fr;gap:44px clamp(22px,3vw,48px);margin-top:44px}
+.ar .cad{overflow:hidden;border-radius:var(--r);background:var(--b)}.ar img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--d)}
+.ar h3{font-size:22px;line-height:1.18;letter-spacing:-.025em;margin-top:16px}.ar p{color:var(--g);margin-top:8px;line-height:1.45;max-width:52ch}
+.ar:first-child{grid-row:span 2}.ar:first-child .cad{aspect-ratio:1.42}.ar:first-child h3{font-size:clamp(26px,2.7vw,38px);font-weight:400;letter-spacing:-.035em;margin-top:22px}.ar:not(:first-child) .cad{aspect-ratio:1.9}
+
+/* Avant de partir */
+#preparer{display:grid;grid-template-columns:.82fr 1fr;gap:clamp(32px,7vw,120px);align-items:start;padding-bottom:clamp(84px,10vw,150px)!important}
+#wabi{position:sticky;top:calc(var(--h) + 20px)}#wabi img{width:100%;aspect-ratio:.86;object-fit:cover;border-radius:24px;background:var(--b)}
+#faq{margin-top:34px}details{border-top:1px solid var(--f)}details:last-child{border-bottom:1px solid var(--f)}summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:21px 0}summary::-webkit-details-marker{display:none}summary h3{font-size:20px;font-weight:450}
+summary::after{content:'';flex:none;width:15px;height:15px;background:linear-gradient(currentColor,currentColor) 50%/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) 50%/1.5px 100% no-repeat;transition:background-size .35s var(--d)}details[open] summary::after{background-size:100% 1.5px,1.5px 0}
+details p{color:#454a51;padding:0 40px 26px 0;max-width:58ch}details p a,.corps a:not(.resa a){text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+@supports(interpolate-size:allow-keywords){details{interpolate-size:allow-keywords}details::details-content{height:0;overflow:clip;transition:height .45s var(--d),content-visibility .45s allow-discrete}details[open]::details-content{height:auto}}
+
+/* Page ville */
+.ouv{position:sticky;top:0;height:88svh;min-height:520px;overflow:hidden;color:#fff;background:var(--b)}
+.ouv .grande,.ouv .grande img{width:100%;height:100%;object-fit:cover}
+.ouv::before,.ouv::after{content:'';position:absolute;z-index:1;inset:0 0 auto;height:150px;background:linear-gradient(rgba(12,15,19,.5),transparent);pointer-events:none}.ouv::after{inset:35% 0 0;height:auto;background:linear-gradient(transparent,rgba(12,15,19,.72))}
+.ouv .ti{position:absolute;z-index:2;left:var(--m);right:var(--m);bottom:62px}
+.ouv h1{font-size:min(calc(86vw/var(--n)/.5),21vw,42svh);font-weight:250;letter-spacing:-.06em;line-height:.92;margin-left:-.05em}.ouv h1 br{display:none}
+.ouv .ti p{font-size:clamp(19px,1.7vw,24px);line-height:1.35;margin-top:20px;max-width:44ch;letter-spacing:-.015em}
+.dedans{max-width:1360px;margin:auto;padding:clamp(44px,5.5vw,84px) var(--m) clamp(80px,9vw,130px)}
+.faits{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 32px}.faits dt{color:var(--g);font-size:16px}.faits dd{margin:2px 0 0;font-size:21px;line-height:1.3;letter-spacing:-.02em}
+.pres{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(32px,7vw,120px);align-items:center;margin-top:clamp(44px,5vw,76px)}
+.chapo{font-size:clamp(21px,1.95vw,28px);line-height:1.42;letter-spacing:-.022em}
+.loc{position:relative;aspect-ratio:1040/690}.loc img{width:100%;height:100%}.loc i{position:absolute;width:13px;height:13px;margin:-6.5px;border-radius:9px;background:var(--e);box-shadow:0 0 0 4px #fff,0 2px 10px 3px rgba(20,24,29,.28)}
+.dedans section{margin-top:clamp(64px,7.5vw,116px)}.dedans h2,.corps h2{font-size:clamp(29px,3vw,42px)}
+.faire>div{margin-top:28px}.faire>div>*{display:grid;grid-template-columns:1fr 1.5fr;gap:6px 40px;padding:22px 0;border-top:1px solid var(--f)}.faire h3{font-size:21px;line-height:1.25}.faire p{color:#454a51;max-width:60ch}
+.cal{list-style:none;padding:0;display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin:30px 0 0}.cal li{font-size:15px;color:var(--g)}.cal li::before{content:'';display:block;height:92px;border-radius:9px;margin-bottom:9px;background:linear-gradient(var(--e),var(--e)) 0 100%/100% var(--k,0) no-repeat var(--f);background-clip:padding-box}.cal .n2{--k:100%;color:var(--e)}.cal .n1{--k:45%}.cal .n0{--k:5px}.cal em{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.savoir{margin-top:26px;max-width:62ch;color:#454a51}
+.resa{background:var(--e);color:#fff;border-radius:24px;padding:clamp(26px,3.4vw,48px);margin-top:clamp(64px,7.5vw,116px)}.resa h3{font-size:clamp(27px,2.8vw,40px);font-weight:400;letter-spacing:-.035em;line-height:1.1;margin-bottom:20px}
+.resa a{display:flex;align-items:center;gap:16px;padding:17px 0;border-top:1px solid #383e46;font-size:20px;text-decoration:none!important}.resa a b{font-weight:450}.resa a span{margin-left:auto;color:#aab0b8;font-size:17px}.resa svg{width:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;transition:transform .4s var(--d)}.resa a:hover svg{transform:translate(3px,-3px)}.resa p{border-top:1px solid #383e46;padding-top:18px;color:#aab0b8;font-size:15px;line-height:1.45}
+.autres{grid-template-columns:repeat(var(--q,3),1fr);margin-top:28px}.autres .tu .cad{aspect-ratio:1.3}
+.barre{display:none}
+
+/* Article */
+.lire{padding-top:var(--h);background:var(--p)}.lire>header{max-width:1360px;margin:auto;padding:clamp(40px,6vw,92px) var(--m) clamp(28px,3.4vw,48px)}.lire h1{font-size:clamp(38px,5.6vw,82px);letter-spacing:-.05em;line-height:1;max-width:15ch;font-weight:350}.lire>header p{font-size:clamp(19px,1.6vw,23px);color:var(--g);line-height:1.42;margin-top:20px;max-width:46ch}
+.lire>.grande{max-width:1360px;margin:auto;padding:0 var(--m)}.lire>.grande img{width:100%;aspect-ratio:2.1;object-fit:cover;border-radius:24px;background:var(--b)}figcaption{font-size:15px;color:var(--g);margin-top:10px;line-height:1.4}figcaption a{text-decoration:underline;text-underline-offset:2px}
+.ouv figcaption{display:none}.credit{font-size:15px;color:var(--g);margin-top:18px!important}
+.deux{max-width:1360px;margin:auto;padding:clamp(40px,5vw,76px) var(--m) 0;display:grid;grid-template-columns:240px minmax(0,700px);gap:clamp(40px,8vw,140px)}
+.som{position:sticky;top:calc(var(--h) + 28px);align-self:start}.som ol{list-style:none;padding:0}.som a{display:block;padding:6px 0;color:var(--g);font-size:16px;line-height:1.35;transition:color .25s}.som a.ici{color:var(--e)}
+.corps>*+*{margin-top:20px}.corps{font-size:18px;line-height:1.62}.corps h2{margin-top:58px;scroll-margin-top:90px}.corps ul{padding-left:20px}.corps li+li{margin-top:10px}.corps strong{font-weight:600}.corps .resa{margin-top:36px;line-height:1.5}.corps .chapo{line-height:1.42}
+.note{border-top:1px solid var(--e);padding-top:18px;margin-top:40px!important}.note h3{font-size:21px;margin-bottom:6px;line-height:1.25}
+.tbl{overflow-x:auto;position:relative;margin-top:26px;margin-right:calc(var(--m)*-1);padding-right:var(--m)}table{border-collapse:collapse;font-size:16px;line-height:1.4;width:100%;min-width:620px}th,td{text-align:left;vertical-align:top;padding:13px 18px 13px 0;border-top:1px solid var(--f);font-weight:400}thead th{border:0;font-weight:500}tbody th{color:var(--g)}
+.grille th,.grille td{padding:8px 5px 8px 0;vertical-align:middle}.grille tbody th{color:var(--e);white-space:nowrap;padding-right:18px}.grille thead th{font-size:14px;color:var(--g);font-weight:400}.grille i,.leg i{display:block;width:100%;min-width:22px;height:22px;border-radius:6px;background:var(--f)}.n2 i{background:var(--e)!important}.n1 i{background:#a3a8ae!important}
+.leg{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:16px}.leg span{display:flex;align-items:center;gap:8px}.leg i{width:18px;min-width:18px;height:18px}
+.cote{padding:14px 0 6px}.cote div{display:flex;align-items:center;gap:12px;font-size:16px}.cote b{font-weight:500;white-space:nowrap}.cote i{flex:1;min-width:5px;height:1px;background:#b5b9be}.cote span{color:var(--g);white-space:nowrap}
+.lire .suite{max-width:1360px;margin:auto;padding:clamp(70px,8vw,120px) var(--m)}.suite h2{font-size:clamp(29px,3vw,42px)}
+.cred ul{list-style:none;padding:0 var(--m) 100px;max-width:1360px;margin:auto}.cred li{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:4px 24px;padding:15px 0;border-top:1px solid var(--f);font-size:16px}.cred li b{font-weight:500}.cred li span{color:var(--g)}.cred li a{text-decoration:underline;text-underline-offset:3px;margin-right:12px}
+
+/* Pied de page */
+footer{position:relative;background:#0e1114;color:#fff}#fin{height:min(74vw,86svh);overflow:hidden;position:relative}#fin img{width:100%;height:100%;object-fit:cover;object-position:50% 34%}#fin::after{content:'';position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#0e1114)}
+body:not([data-p=accueil]) #fin{display:none}
+.pied{padding:44px var(--m) calc(44px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:1560px;margin:auto}.pied nav{display:grid;justify-items:start;font-size:22px;letter-spacing:-.02em;line-height:1.55}.pied p{color:#a4abb3;font-size:16px;max-width:54ch}.pied p+p{margin-top:12px}
+
+/* Transitions */
+::view-transition-group(photo){animation-duration:.75s;animation-timing-function:var(--d)}::view-transition-old(root),::view-transition-new(root){animation-duration:.4s}::view-transition-old(photo),::view-transition-new(photo){height:100%;object-fit:cover;overflow:clip}
+.ouv h1 span{display:inline-block;overflow:clip;overflow-clip-margin:.3em}.entre .ouv .ti>*{animation:entrer .9s .28s var(--d) both}.entre .ouv .ti p{animation-delay:.4s}@keyframes entrer{from{opacity:0;transform:translateY(34px)}}
+
+@media(min-width:1000px){
+ #carte .intro{position:absolute;z-index:2;left:var(--m);bottom:4%}
+ #fiches{position:absolute;right:var(--m);top:clamp(48px,5vw,76px);width:clamp(200px,calc((var(--R)*.378 - 142px)*1.42),430px);height:480px}
+ .fi{position:absolute;inset:0 0 auto;visibility:hidden}.fi .cad{aspect-ratio:1.42}.fi.sel{visibility:visible;z-index:2}.fi.sort{visibility:visible}.fi.sort>div:last-child{opacity:0;transition:opacity .15s}
+ .fi.sel .cad{animation:volet .8s var(--d)}.fi.sel img{animation:recul 1.1s var(--d)}.fi.sel>div:last-child{animation:nommer .5s .15s backwards}
+ @keyframes volet{from{clip-path:inset(0 0 100% 0 round var(--r))}to{clip-path:inset(0 round var(--r))}}@keyframes recul{from{transform:scale(1.16)}}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(min-width:1000px) and (max-width:1120px){#points a span{font-size:14px;padding:4px 7px}#gal{grid-template-columns:repeat(3,1fr)}#carte .intro p{font-size:16px}.fi h3{font-size:25px}}
+@media(max-width:999px){
+ :root{--h:56px;--r:14px}#tete nav{display:none}#bm{display:block}
+ #une{height:94svh;--w:max(140vw,80svh);--ih:calc(var(--w)*.886);--t:min(var(--ih),67svh);--c:min(31.5vw,24svh)}#une picture img{transform:translateX(-51.500%)}.mot{bottom:calc(var(--t) - var(--ih)*.137 - var(--c)*.36)}
+ .bas{flex-direction:column;align-items:stretch;gap:20px;bottom:56px}.bas h1{font-size:33px}.bas>div{justify-content:space-between;gap:16px}
+ .feuille{border-radius:24px 24px 0 0;margin-top:-24px}
+ #carte{padding-left:0!important;padding-right:0!important;overflow-x:clip}#carte .intro{padding:0 var(--m)}#carte .intro p{margin-top:8px;font-size:17px;max-width:none}
+ #relief{width:120vw;margin:-6px 0 0 -20.500vw}
+ #points a i{width:8px;height:8px;box-shadow:0 0 0 2.500px #fff,0 1px 6px 1px rgba(20,24,29,.25)}#points a span{font-size:13px;padding:5px 8px;left:32px}#points a.o span,#points a.mo span{left:auto;right:32px}#points a.n.mo span{top:50%;transform:translateY(-50%)}#points a.mn span{left:auto;right:12px;top:-5px;transform:none}#points a.me span{right:auto;left:32px}#points a.mb span{left:50%;top:32px;transform:translateX(-50%)}
+ #points a.mc:not(.sel) span{opacity:0;pointer-events:none}
+ #fiches{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:6px var(--m) 4px;scrollbar-width:none;overscroll-behavior-x:contain}#fiches::-webkit-scrollbar{display:none}
+ .fi{flex:0 0 min(82vw,440px);scroll-snap-align:center}.fi .cad{aspect-ratio:1.36}.fi h3{font-size:27px;margin-top:14px}.fi p{margin-top:4px}.fi .li{margin-top:10px}
+ .tt{display:block}#choix{margin-top:26px;gap:20px}#choix select{font-size:18px}#compte{margin:16px 0 12px}
+ #gal{grid-template-columns:1fr 1fr;gap:26px 12px}.tu b{font-size:18px;margin-top:10px}.tu span{font-size:15px;margin-top:2px}
+ #arts{display:block;margin-top:26px}.ar{display:block}.ar+.ar{display:grid;grid-template-columns:116px 1fr;gap:16px;align-items:center;margin-top:22px;padding-top:22px;border-top:1px solid var(--f)}.ar:not(:first-child) .cad{aspect-ratio:1}.ar+.ar h3{margin:0;font-size:19px}.ar+.ar p{display:none}.ar:first-child .cad{aspect-ratio:1.2}.ar:first-child h3{margin-top:16px}.ar:first-child p{margin-top:6px}
+ #preparer{display:block}#wabi{position:static;margin-bottom:44px}#wabi img{aspect-ratio:1.12}#faq{margin-top:22px}summary{padding:18px 0}summary h3{font-size:19px}details p{padding-right:20px}
+ .ouv{height:80svh}.ouv .ti{bottom:52px}.ouv h1{font-size:min(calc(86vw/var(--l)/.5),25vw)}.ouv h1 br{display:inline}.ouv .ti p{margin-top:14px}
+ .faits{grid-template-columns:1fr;gap:0}.faits div{display:grid;grid-template-columns:8.500em 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--f)}.faits dd{font-size:17px;margin:0;line-height:1.4}.faits dt{line-height:1.4;padding-top:1px}
+ .pres{display:block}.loc{margin:30px -8px 0}
+ .faire>div>*{display:block;padding:19px 0}.faire h3{font-size:20px;margin-bottom:5px}.faire>div{margin-top:20px}
+ .cal{gap:4px}.cal li{font-size:13px;text-align:center;letter-spacing:-.03em}.cal li::before{height:72px;border-radius:7px}
+ .resa a{font-size:19px;padding:16px 0}.resa{border-radius:20px}
+ .autres{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--m)*-1);padding-inline:var(--m);scroll-padding-inline:var(--m);scrollbar-width:none}.autres .tu{flex:0 0 72vw;scroll-snap-align:start}.autres::-webkit-scrollbar{display:none}.autres:has(.tu:only-child) .tu{flex-basis:100%}
+ .deux{display:block}.som{display:none}.lire>.grande img{aspect-ratio:1.25;border-radius:18px}.corps h2{margin-top:46px}
+ .cote div{gap:5px;font-size:14.500px}
+ .cred li{grid-template-columns:1fr}
+ .pied{grid-template-columns:1fr;gap:32px;padding-top:24px}#fin{height:88vw}
+ .barre{display:flex;position:fixed;z-index:10;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:var(--e);color:#fff;border-radius:99px;padding:5px;transform:translateY(160%);visibility:hidden;transition:transform .5s var(--d),visibility .5s}.barre.la{transform:none;visibility:visible}.barre a{flex:1;text-align:center;padding:13px 4px;font-weight:500;font-size:16px;border-radius:99px}.barre a:first-child{background:#fff;color:var(--e)}
+}
+@media(min-width:620px) and (max-width:999px){#gal{grid-template-columns:repeat(3,1fr)}.autres .tu{flex-basis:44vw}.autres:has(.tu:only-child) .tu{flex-basis:100%}}
+@media(max-width:350px){#points a span{font-size:11.500px}.cote div{font-size:12.500px;gap:3px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}}
 </style></head><body data-p="accueil">
-<header id="tete"><a class="logo" href="#/" aria-label="Ahorita Mexique, accueil">Ah<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16.5"/><path class="ho" d="M20 20V12"/><path class="mi" d="M20 20V8.5"/></svg>rita Mexique</a><nav aria-label="Principal"><a href="#/villes">Villes</a><a href="#/articles">Articles</a><a href="#/preparer">Avant de partir</a></nav><p id="heure"></p><button type="button" id="bm" aria-expanded="false" aria-controls="menu">Menu</button></header>
+<header id="tete"><a class="logo" href="#/" aria-label="Ahorita Mexique, accueil">ahorita</a><nav aria-label="Principal"><a href="#/carte">Carte</a><a href="#/villes">Villes</a><a href="#/articles">Articles</a><a href="#/preparer">Avant de partir</a></nav><button type="button" id="bm" aria-expanded="false" aria-controls="menu">Menu</button></header>
 <div id="menu" hidden><nav aria-label="Menu"><div class="vs"></div><div class="as"><a href="#/articles">Articles</a><a href="#/preparer">Avant de partir</a><a href="#/credits">Crédits photo</a></div></nav></div>
 <main><div id="accueil">
-<section id="une"><div id="vues"></div><div class="pan"><h1>Le Mexique, ville par ville. Douze guides pour choisir où aller, et quand.</h1><div id="carte" role="group" aria-label="Carte du Mexique : choisissez une ville"></div><div class="bas"><div id="fiche" aria-live="polite"></div><div class="fl"><button type="button" id="avant" aria-label="Ville précédente"><svg viewBox="0 0 40 24"><path d="M39 12H2M12 2 2 12l10 10"/></svg></button><button type="button" id="apres" aria-label="Ville suivante"><svg viewBox="0 0 40 24"><path d="M1 12h37M28 2l10 10-10 10"/></svg></button></div></div></div></section>
-<section id="villes"><form id="phrase"><h2>Je pars <select id="q-mois" aria-label="Mois du voyage"></select>, plutôt pour <select id="q-envie" aria-label="Envie"></select>.</h2></form><p id="compte" aria-live="polite"></p><div id="gal"></div></section>
+<section id="une"><p class="mot" aria-hidden="true"><span>ahorita</span></p>
+<picture><source media="(max-width:859px)" srcset="photos/volcan-m.webp" width="1000" height="886"><img src="photos/volcan.webp" width="2000" height="825" alt="Le volcan Popocatépetl enneigé, avec un panache de fumée" fetchpriority="high"></picture>
+<div class="bas"><h1>Le Mexique,<br>ville par ville</h1><div><p id="heure"></p><a class="bt" href="#/carte">Voir la carte</a></div></div></section>
+<div class="feuille">
+<section id="carte" aria-label="Carte du Mexique"><div class="intro"><h2>Où aller ?</h2><p>Douze villes, douze guides. Choisissez un point sur la carte.</p></div>
+<div id="relief"><img src="photos/carte-m.webp" srcset="photos/carte-m.webp 1240w, photos/carte.webp 2496w" sizes="(max-width:859px) 120vw, 90vw" width="1248" height="828" alt="Carte en relief du Mexique"><div id="points"></div></div>
+<div id="fiches"></div></section>
+<section id="villes"><div class="tt"><h2>Les villes</h2><form id="choix"><label><span>Quand</span><select id="q-mois"></select></label><label><span>Envie</span><select id="q-envie"></select></label></form></div><p id="compte" aria-live="polite"></p><div id="gal"></div></section>
 <section id="articles"><h2>Pour vous décider</h2><div id="arts"></div></section>
 <section id="preparer"><figure id="wabi"></figure><div><h2>Avant de partir</h2><div id="faq"></div></div></section>
-</div><div id="page" hidden></div></main>
-<footer><p>Ahorita Mexique contient des liens affiliés. Si vous réservez en passant par eux, nous touchons une commission. Le prix ne change pas pour vous.</p><p>Les périodes conseillées sont indicatives. Vérifiez la météo et les conditions d’accès avant de partir.</p><nav aria-label="Pied de page"><a href="#/villes">Villes</a><a href="#/articles">Articles</a><a href="#/preparer">Avant de partir</a><a href="#/credits">Crédits photo</a></nav></footer>
-<script>const SRC={"cancun": ["photos/cancun.jpg", "photos/cancun-m.jpg"], "guadalajara": ["photos/guadalajara.jpg", "photos/guadalajara-m.jpg"], "lapaz": ["photos/lapaz.jpg", "photos/lapaz-m.jpg"], "merida": ["photos/merida.jpg", "photos/merida-m.jpg"], "mexico": ["photos/mexico.jpg", "photos/mexico-m.jpg"], "monterrey": ["photos/monterrey.jpg", "photos/monterrey-m.jpg"], "oaxaca": ["photos/oaxaca.jpg", "photos/oaxaca-m.jpg"], "playa": ["photos/playa.jpg", "photos/playa-m.jpg"], "puerto": ["photos/puerto.jpg", "photos/puerto-m.jpg"], "tulum": ["photos/tulum.jpg", "photos/tulum-m.jpg"], "vallarta": ["photos/vallarta.jpg", "photos/vallarta-m.jpg"], "veracruz": ["photos/veracruz.jpg", "photos/veracruz-m.jpg"], "wabi": ["photos/wabi.jpg", "photos/wabi-m.jpg"]};
+</div></div><div id="page" hidden></div></main>
+<footer><div id="fin"></div><div class="pied"><nav aria-label="Pied de page"><a href="#/carte">Carte</a><a href="#/villes">Villes</a><a href="#/articles">Articles</a><a href="#/preparer">Avant de partir</a><a href="#/credits">Crédits photo</a></nav><div><p>Ahorita Mexique contient des liens affiliés. Si vous réservez en passant par eux, nous touchons une commission. Le prix ne change pas pour vous.</p><p>Les périodes conseillées sont indicatives. Vérifiez la météo et les conditions d’accès avant de partir.</p></div></div></footer>
+<script>const SEUL=false,CARTE="photos/carte-m.webp",SRC={"cancun": ["photos/cancun.webp", "photos/cancun-m.webp"], "guadalajara": ["photos/guadalajara.webp", "photos/guadalajara-m.webp"], "lapaz": ["photos/lapaz.webp", "photos/lapaz-m.webp"], "merida": ["photos/merida.webp", "photos/merida-m.webp"], "mexico": ["photos/mexico.webp", "photos/mexico-m.webp"], "monterrey": ["photos/monterrey.webp", "photos/monterrey-m.webp"], "oaxaca": ["photos/oaxaca.webp", "photos/oaxaca-m.webp"], "playa": ["photos/playa.webp", "photos/playa-m.webp"], "puerto": ["photos/puerto.webp", "photos/puerto-m.webp"], "tulum": ["photos/tulum.webp", "photos/tulum-m.webp"], "vallarta": ["photos/vallarta.webp", "photos/vallarta-m.webp"], "veracruz": ["photos/veracruz.webp", "photos/veracruz-m.webp"], "wabi": ["photos/wabi.webp", "photos/wabi-m.webp"]};
 /* ---- Liens de réservation : remplacer chaque adresse par le lien affilié ---- */
 const LIENS={
   hotel:v=>'https://www.booking.com/searchresults.fr.html?ss='+encodeURIComponent(v+', Mexique'),
@@ -159,11 +250,10 @@ monterrey:{n:"Monterrey",r:"Nord",e:["Montagne","Culture"],g:[-100.31,25.67],m:"
 };
 const ORDRE=['cancun','playa','tulum','merida','mexico','oaxaca','puerto','vallarta','guadalajara','lapaz','veracruz','monterrey'];
 
-/* Photos : couleur tirée de l’image, légende, fichier Wikimedia Commons, auteur, licence */
+/* Photos : teinte d’attente (c), légende, fichier Wikimedia Commons, auteur, licence, dimensions */
 const P={
  "guadalajara": {
-  "c": "#2F5561",
-  "t": "#fff",
+  "c": "#755f52",
   "l": "Champ d’agaves, Jalisco",
   "f": "Agave field in Jalisco, Mexico.jpg",
   "a": "Tomascastelazo",
@@ -172,18 +262,16 @@ const P={
   "h": 969
  },
  "lapaz": {
-  "c": "#0A6A75",
-  "t": "#fff",
+  "c": "#747f84",
   "l": "Playa Balandra, près de La Paz",
   "f": "DJI 0556 playa balandra.jpg",
   "a": "BalandraMX",
   "li": "CC BY-SA 4.0",
-  "w": 1759,
-  "h": 988
+  "w": 1502,
+  "h": 843
  },
  "cancun": {
-  "c": "#0C5488",
-  "t": "#fff",
+  "c": "#5b6d7b",
   "l": "La zone hôtelière de Cancún",
   "f": "Cancun beach aerial - Luftbild (19853282239).jpg",
   "a": "dronepicr",
@@ -192,8 +280,7 @@ const P={
   "h": 652
  },
  "playa": {
-  "c": "#2BB3BF",
-  "t": "#000",
+  "c": "#757d80",
   "l": "Le ferry et la plage, Playa del Carmen",
   "f": "Aerial of Playa del Carmen, Mexico (28708057347).jpg",
   "a": "dronepicr",
@@ -202,8 +289,7 @@ const P={
   "h": 988
  },
  "tulum": {
-  "c": "#CBD36B",
-  "t": "#000",
+  "c": "#737976",
   "l": "Le temple du dieu du Vent, Tulum",
   "f": "Tulum - 01.jpg",
   "a": "Carlos Delgado",
@@ -212,8 +298,7 @@ const P={
   "h": 790
  },
  "merida": {
-  "c": "#F0A21F",
-  "t": "#000",
+  "c": "#615f5d",
   "l": "Le couvent d’Izamal, à l’est de Mérida",
   "f": "Convent cloister, Izamal, Yucatan, Mexico, April 2021.jpg",
   "a": "Sharon Hahn Darlin",
@@ -222,8 +307,7 @@ const P={
   "h": 909
  },
  "mexico": {
-  "c": "#BBD5F1",
-  "t": "#000",
+  "c": "#626768",
   "l": "Les canaux de Xochimilco, Mexico",
   "f": "Xochimilco Isla la Llorona 20220219.jpg",
   "a": "Carlos Valenzuela",
@@ -232,8 +316,7 @@ const P={
   "h": 870
  },
  "oaxaca": {
-  "c": "#E3C592",
-  "t": "#000",
+  "c": "#79746a",
   "l": "Hierve el Agua, près d’Oaxaca",
   "f": "Hierve el Agua (22371181036).jpg",
   "a": "Neda Ruscic",
@@ -242,8 +325,7 @@ const P={
   "h": 918
  },
  "puerto": {
-  "c": "#F4C9B0",
-  "t": "#000",
+  "c": "#918b86",
   "l": "Une plage de Puerto Escondido, le soir",
   "f": "Punta Zicatela, Puerto Escondido.jpg",
   "a": "Anna Bertho",
@@ -252,8 +334,7 @@ const P={
   "h": 870
  },
  "vallarta": {
-  "c": "#133B50",
-  "t": "#fff",
+  "c": "#636f71",
   "l": "Le mirador de Puerto Vallarta",
   "f": "Puerto Vallarta Mirador.jpg",
   "a": "Zeroslashed",
@@ -262,43 +343,48 @@ const P={
   "h": 840
  },
  "veracruz": {
-  "c": "#8A4630",
-  "t": "#fff",
-  "l": "Le phare Venustiano Carranza, Veracruz",
-  "f": "Faro de Venustiano Carranza-Veracruz-Mexico.jpeg",
-  "a": "Gengiskanhg",
-  "li": "CC BY-SA 3.0",
-  "w": 633,
-  "h": 736
+  "c": "#8b765b",
+  "l": "La Costa Esmeralda à l’aube, au nord de Veracruz",
+  "f": "CostaEsmeralda 202607 dawn.jpg",
+  "a": "Carlos Valenzuela Montuy",
+  "li": "CC BY 4.0",
+  "w": 1502,
+  "h": 1155
  },
  "monterrey": {
-  "c": "#55565E",
-  "t": "#fff",
-  "l": "La Huasteca, à la sortie de Monterrey",
-  "f": "La Huasteca, Monterrey, NL 01.jpg",
-  "a": "Christian Cariño",
-  "li": "CC BY 4.0",
-  "w": 740,
-  "h": 672
+  "c": "#767275",
+  "l": "Monterrey et le Cerro de la Silla",
+  "f": "Monterrey, panorámica del Cerro de la Silla (2014).jpg",
+  "a": "Enrique Vera",
+  "li": "CC BY 2.0",
+  "w": 1502,
+  "h": 1201
  },
  "wabi": {
-  "c": "#8d8d90",
-  "t": "#000",
+  "c": "#7f8081",
   "l": "Casa Wabi, près de Puerto Escondido",
   "f": "Casa Wabi, Puerto Escondido.jpg",
   "a": "Anna Bertho",
   "li": "CC BY-SA 4.0",
   "w": 1484,
   "h": 988
+ },
+ "volcan": {
+  "l": "Le Popocatépetl, au sud-est de Mexico",
+  "f": "Mexico-Popocatepetl.jpg",
+  "a": "Jakub Hejtmánek",
+  "li": "CC BY-SA 3.0",
+  "w": 2000,
+  "h": 825,
+  "c": "#2c2f32"
  }
 };
 
-/* Contours des États (1000 x 632) et position des villes */
-const ETATS={"BN":"M100.6 169.2L95.1 169.6L101.2 163.2ZM153.7 117.2L158.5 122.7L157.8 125.4L163.7 126.1L165.9 137.2L154.3 126.5L150.9 121.8ZM108.5 30.1L113.3 39.5L111 44.2L110 59.2L115.2 65.8L115.9 77L118 82.3L116.9 93L125.6 108.3L129.6 108.7L136 113.8L149.8 127.4L152.6 134.7L152.9 140.5L155.8 138.1L158.3 143.8L162.8 143.2L166.3 154.4L174.4 156.7L173.6 162.4L176.3 165.5L177 172.5L136 172.5L134 163.4L136.6 156.1L132.1 148.8L129.4 148.9L122.9 139.2L119.3 137.9L107.3 123L100.5 121.1L97.3 117.4L90.6 114.5L84.3 109.3L84.3 104L80.9 101.9L81.6 96.9L79.9 87.6L73.2 82.8L73 70.9L66.9 65.3L64.2 65.3L65 58.2L58.1 47.4L53.5 43.3L55.2 32L48.2 27.2L44.9 17.4L42.4 16.3L39.3 6.8L115.1 0L112.1 8L109.3 8.3L105.1 16.3L107.8 21.3Z","BS":"M202 295.1L206.2 295.3L210.8 300.2L210.3 302.8ZM245.5 277.2L247.7 282.6L244 281.4L241.9 274.7ZM196 278.8L194.6 286L191.5 285.7L195.4 276.8ZM230.9 240.9L225.3 248.6L227.1 241.9ZM131.4 172.5L133.3 172.5L134.8 172.5L135.7 172.5L136 172.5L177 172.5L176.7 177.4L182.2 184.9L189.3 188.1L194.4 200.7L202.7 204.8L200.5 208.9L205.2 214.2L204.2 218.2L209.4 224.4L211.3 223L206.9 218.2L206.8 211.8L215 218.9L214.7 223.2L218.7 225.2L218.1 229.4L222.5 240L221.3 244.7L223.1 251.5L231.8 262.4L235.7 273.4L240.3 278L243.5 285.1L240.9 291.6L242.7 300.6L251.1 309.4L254.6 307L254.9 300.9L263.7 307.2L264.6 311.5L269.7 310.9L269.6 315.9L273.8 320.1L274.3 325.2L281 328.4L282.4 337.3L279 343.8L273.3 346.5L267.5 351.9L261.1 346.9L259 336.5L254.5 328.9L246 324.1L231.4 309.5L218.6 301.9L210.6 294.6L207.3 294.2L202.1 286.1L198.3 286.3L196.7 273.4L198.4 269.9L199.1 256.6L194.8 243.6L190.2 237.2L178.1 230.4L167.6 222.3L163.4 210.1L161 216.9L156.3 215L149.4 217.8L143.7 209.9L138.1 209.2L134.3 204.4L128.7 203.7L122.5 199.7L122 193.7L114.8 189.6L111 183.9L106.3 182.7L104.6 177.5L122.2 180.6L127.7 177L129 182L134.7 186.8L139.4 184.8L138.7 181.4L134.2 182.9Z","CA":"M586.2 180.7L580.8 185.5L574.1 180L569.6 183.3L565.7 195.6L560.3 196.5L554.8 200.6L554.8 206.1L562.4 206.3L562.7 212.2L557.6 221.7L556.3 217.6L541.7 230.3L553.3 245L553.1 249.8L559.1 259.9L565 266.2L570.5 266.4L571.9 271.1L563.4 270.4L555.8 273.3L553.7 276.9L557 279.7L553.9 293.6L546.6 291.7L542.3 285.5L537.6 284L534.6 287.1L529 286.9L529.9 282.5L525.4 281.3L521.3 275.8L511.5 272.8L496.8 274.4L495.7 275.7L490.4 281.9L490.2 287.9L477.3 281.1L476.6 275.9L469.5 269.1L471.9 263.8L469.7 260.9L475.1 254L474.2 240.8L476.3 230.7L465.5 220.7L454.8 175.5L475.4 135.7L480.6 137.2L488.4 126.7L495.3 109.6L504.1 108.5L507.4 104.4L513.5 107.5L517.8 106.9L535.6 108.9L539 115.1L555.4 127.8L559 132.4L560.5 139.6L567.4 150.9L571.9 163.2L577.7 167Z","CH":"M475.4 135.7L454.8 175.5L465.5 220.7L453.4 216L447.6 216.8L437.3 230.3L434.8 231.1L429.2 226.9L418.4 224L411.8 227.3L404.6 223.3L400.6 218.8L396.6 219L389.7 213.8L385.4 218.3L383.4 223.7L384.4 227.8L377.9 230L377.6 241.7L374 243.7L373 251.5L366.6 256.8L361 256L350.8 248L347.6 239.7L334.4 236.4L332.6 222.3L326 210.6L315.6 205.4L312.4 208.5L305.6 200.1L307.3 197L306.6 189.5L298.8 178.4L295.4 176.3L291.2 166.2L293.6 162.7L299.6 162.2L306.6 164L310.3 161.1L307 150.8L307.6 144.5L305 122.1L308.1 121.5L310.4 99.4L309 81.8L294.9 71.1L296.8 51.6L320.6 51.6L320.6 34.9L374.2 35.1L378.2 36.1L385.3 47.1L390.4 49L397.9 57.1L403.5 61L410.2 68.8L421.2 75.1L425.7 80.1L426.7 85.3L432.2 93.3L432.3 102.6L436.9 112.4L445.2 117.6L453.1 125L460.2 126.6Z","DU":"M465.5 220.7L476.3 230.7L474.2 240.8L475.1 254L469.7 260.9L471.9 263.8L469.5 269.1L476.6 275.9L477.3 281.1L490.2 287.9L490.4 281.9L495.7 275.7L501.1 283.2L501.4 297.2L491.5 298.9L477.5 296.1L469 301.3L464.1 307.6L458.5 310.7L457.5 321L459.8 323.7L450.2 332.6L447.7 343.5L447.1 359.8L443.9 370.9L443.1 365.5L438.6 367.5L434.3 365.3L432.6 360.4L429.2 358.6L423 363.2L422.3 358.7L425.6 354.7L423.1 349.7L418 347L409.8 346.4L409.7 342.4L405.8 342.6L400.7 337.9L399.2 330.8L395.5 327.6L392.8 311.2L388.9 303.3L381.9 299.6L377.8 303.1L373.9 302.5L366.7 288.7L357.8 281.2L355 270.2L357 260.9L361 256L366.6 256.8L373 251.5L374 243.7L377.6 241.7L377.9 230L384.4 227.8L383.4 223.7L385.4 218.3L389.7 213.8L396.6 219L400.6 218.8L404.6 223.3L411.8 227.3L418.4 224L429.2 226.9L434.8 231.1L437.3 230.3L447.6 216.8L453.4 216Z","SI":"M361 256L357 260.9L355 270.2L357.8 281.2L366.7 288.7L373.9 302.5L377.8 303.1L381.9 299.6L388.9 303.3L392.8 311.2L395.5 327.6L399.2 330.8L400.7 337.9L405.8 342.6L409.7 342.4L409.8 346.4L403.9 355.4L407.5 360.4L407.4 364.8L399.2 364.4L396.8 359.9L389.5 353.4L383.6 345.7L377.3 341.4L374 333.6L365.5 325.8L362.1 318.4L357.8 313.8L341.8 301.1L342.6 295.4L339.3 297.2L333.1 292.5L327.5 290.7L328.3 286.1L325.9 278.3L326 284.4L322.5 282.5L323.1 276.3L320.7 272.6L315.2 272.8L313.2 269L304.3 264.3L303.1 259.6L294.7 262.2L292.1 259.7L296.7 258L284 256.2L286.8 253.6L282.1 251.3L282.1 242.7L286.6 235.1L286.9 234.9L288.5 234.2L290.9 232.6L291.4 231.7L311.4 215.2L312.4 208.5L315.6 205.4L326 210.6L332.6 222.3L334.4 236.4L347.6 239.7L350.8 248Z","SO":"M192.2 128.4L194.9 135.9L191.3 145.7L182.7 141.1L185.7 137.6L187.2 129.3ZM296.8 51.6L294.9 71.1L309 81.8L310.4 99.4L308.1 121.5L305 122.1L307.6 144.5L307 150.8L310.3 161.1L306.6 164L299.6 162.2L293.6 162.7L291.2 166.2L295.4 176.3L298.8 178.4L306.6 189.5L307.3 197L305.6 200.1L312.4 208.5L311.4 215.2L291.4 231.7L287.8 231.2L287.7 225.9L279.1 216.9L273.9 219.6L268.8 215.2L265.3 204.3L255.2 202.9L247.7 197.5L244.5 186.5L244.9 179.7L247.8 178.1L238.7 175.1L236.3 178.3L224.8 170.7L217.7 158.9L210.3 156.1L208.6 151.6L196.3 137L193.5 125.2L187.8 123L189.2 119.9L179.4 103.7L177.5 103.6L177.3 93.6L173.9 90.5L174.1 85.7L169.9 80.9L165.4 70.6L168 57.9L162.3 54.7L152.2 52.8L148.7 45.3L139.3 40.9L137 45.5L132.9 45.4L108.5 30.1L107.8 21.3L105.1 16.3L109.3 8.3L112.1 8L216.7 46.1L232.5 51.6Z","ZA":"M553.9 293.6L548.7 300.3L541.9 312.3L522.4 327.6L518 332.9L510.7 334L507.7 340L509 348.1L512.1 354.5L518.4 359.6L522.8 365.9L528.6 364.7L532.3 360.9L537.4 361.6L539 365.3L536.5 369.4L538.3 378.2L532.1 387.2L521.8 381.2L517.6 377.6L517.3 373.2L508.3 366.2L501.4 371.2L496.2 371.7L495.8 376.2L490 384.7L492.8 390.3L492.3 395.1L496.6 396.4L495.3 401.9L491.3 405.8L483.8 405.9L483.8 413.2L477.9 413L473.8 410.6L462 408L462.1 397.9L465.5 398.8L468.9 395.3L468.1 388.9L472.6 384.2L478.8 382.5L482.4 379.2L481.2 375.8L484.1 371.9L473.5 364.1L473.9 369.2L469.8 377.1L463.8 377.1L463.7 370.7L466 363.5L461.2 362.6L458.4 375.6L457.1 371.4L458.4 362.3L460.7 356.6L454.2 355.4L455 369.3L443.3 372.7L443.9 370.9L447.1 359.8L447.7 343.5L450.2 332.6L459.8 323.7L457.5 321L458.5 310.7L464.1 307.6L469 301.3L477.5 296.1L491.5 298.9L501.4 297.2L501.1 283.2L495.7 275.7L496.8 274.4L511.5 272.8L521.3 275.8L525.4 281.3L529.9 282.5L529 286.9L534.6 287.1L537.6 284L542.3 285.5L546.6 291.7Z","NL":"M586.2 180.7L589.2 184.4L582.9 187.8L587.8 192.1L590.2 203.4L588.5 210.6L593.9 214L591 219.3L599.3 222.4L599.3 230.6L606 233.3L607.5 241.5L610.5 239.9L615.2 244.5L617.7 241.3L625.7 244.5L625.7 261.8L629.2 263.6L615.2 275.4L610.6 274.2L605.8 278.6L606.5 286.2L602.4 284.5L594.4 290.7L588.4 293.4L592.5 295.4L593.5 299.9L592.9 310.9L597 314.6L592.7 321.2L585.1 322.1L581.6 329.4L583 334.7L576.1 335.3L578.3 339.3L566.2 339.7L564.7 319.3L561.8 315.5L560.8 303.3L553.9 293.6L557 279.7L553.7 276.9L555.8 273.3L563.4 270.4L571.9 271.1L570.5 266.4L565 266.2L559.1 259.9L553.1 249.8L553.3 245L541.7 230.3L556.3 217.6L557.6 221.7L562.7 212.2L562.4 206.3L554.8 206.1L554.8 200.6L560.3 196.5L565.7 195.6L569.6 183.3L574.1 180L580.8 185.5Z","SL":"M578.3 339.3L582.8 346.9L578.8 352.1L579.9 354.7L594.7 360.7L594.6 356.8L599.7 358.4L605.1 366.8L617.6 369.4L623.8 367.5L630.7 372.1L632.2 375.2L629 382.4L625.5 385.7L628.7 388.2L623 395.1L626.8 398.6L627 402.1L624.6 403.1L624.5 408.5L617.8 409.8L613.6 405.8L610.3 406.6L605.4 394.6L599.6 401L593.3 402.3L588.9 398.3L586.7 401.5L566.9 392.7L563.6 398.8L560.3 399L549.7 390.2L542.1 390.1L538.2 386L532.1 387.2L538.3 378.2L536.5 369.4L539 365.3L537.4 361.6L532.3 360.9L528.6 364.7L522.8 365.9L518.4 359.6L512.1 354.5L509 348.1L507.7 340L510.7 334L518 332.9L522.4 327.6L541.9 312.3L548.7 300.3L553.9 293.6L560.8 303.3L561.8 315.5L564.7 319.3L566.2 339.7Z","TM":"M650.1 372.4L640.3 369L637 365.3L633.8 367.9L623.8 367.5L617.6 369.4L605.1 366.8L599.7 358.4L594.6 356.8L594.7 360.7L579.9 354.7L578.8 352.1L582.8 346.9L578.3 339.3L576.1 335.3L583 334.7L581.6 329.4L585.1 322.1L592.7 321.2L597 314.6L592.9 310.9L593.5 299.9L592.5 295.4L588.4 293.4L594.4 290.7L602.4 284.5L606.5 286.2L605.8 278.6L610.6 274.2L615.2 275.4L629.2 263.6L625.7 261.8L625.7 244.5L617.7 241.3L615.2 244.5L610.5 239.9L607.5 241.5L606 233.3L599.3 230.6L599.3 222.4L591 219.3L593.9 214L588.5 210.6L590.2 203.4L587.8 192.1L582.9 187.8L589.2 184.4L595.6 187.8L595.2 197.1L598 200.1L597.1 206.1L603.8 214.3L609 229.1L618.1 230.5L623 234.9L631.6 236.6L636.2 240.8L649.5 241.2L654.6 242.6L661.4 248.5L666.4 244.8L670.4 244.7L669.6 253.1L664.7 264.8L660.3 272.1L654.2 295.3L652.4 310.2L650.5 338.6L651.4 348.5L646.7 360.4Z","AG":"M521.8 381.2L515.4 386.3L514.4 389.6L507.9 393L496.9 389.4L492.8 390.3L490 384.7L495.8 376.2L496.2 371.7L501.4 371.2L508.3 366.2L517.3 373.2L517.6 377.6Z","CL":"M470.2 484L461.8 493.2L454.3 487L435 477.9L446.9 472.2L452.1 466.1L458.9 469.6L464.8 466.1L469.6 472.3L468.7 479.8Z","JA":"M492.8 390.3L496.9 389.4L507.9 393L514.4 389.6L515.4 386.3L521.8 381.2L532.1 387.2L531.5 394.1L528.3 396.9L529.9 404.9L521.5 410.6L514.6 421.7L514.2 424.8L518 429.6L513.8 436.4L503.6 437.9L497 441.5L483.7 445.3L484.1 450.4L492.7 451L491.3 455.4L493.3 467L497.4 466.4L499.6 469.5L496.1 475.1L488.9 476.1L486.3 480.4L480 484.1L476.4 481.1L470.2 484L468.7 479.8L469.6 472.3L464.8 466.1L458.9 469.6L452.1 466.1L446.9 472.2L435 477.9L428.4 473L423.4 472.3L419.3 464.1L414.2 460.6L405.5 448.3L404.5 442L400.1 435.7L403.9 433L411.7 432.1L412.9 426.3L418.1 419.4L424.5 418L428.5 415.1L444.7 425.6L447 416.6L446.6 410L452.4 408.2L455.4 402.9L447 398.1L450.6 389.1L441.1 378.8L443.3 372.7L455 369.3L454.2 355.4L460.7 356.6L458.4 362.3L457.1 371.4L458.4 375.6L461.2 362.6L466 363.5L463.7 370.7L463.8 377.1L469.8 377.1L473.9 369.2L473.5 364.1L484.1 371.9L481.2 375.8L482.4 379.2L478.8 382.5L472.6 384.2L468.1 388.9L468.9 395.3L465.5 398.8L462.1 397.9L462 408L473.8 410.6L477.9 413L483.8 413.2L483.8 405.9L491.3 405.8L495.3 401.9L496.6 396.4L492.3 395.1Z","MC":"M571.1 442.2L576.2 451.4L573.3 464L575.1 468.9L569.7 472.1L570.7 473.9L560.4 487.2L555.2 490.1L557 499.3L540.4 498.3L532.2 500.3L528.6 497.1L522 497L520.9 505.6L518.8 509.4L512.7 510L511.6 518.8L493.4 513.9L484.5 510L469.5 505.1L461.8 493.2L470.2 484L476.4 481.1L480 484.1L486.3 480.4L488.9 476.1L496.1 475.1L499.6 469.5L497.4 466.4L493.3 467L491.3 455.4L492.7 451L484.1 450.4L483.7 445.3L497 441.5L503.6 437.9L513.8 436.4L517.1 435.8L519.9 442.5L527.2 443L529.3 438.6L536.4 439.7L535.3 447.6L542.4 448.2L543.3 446L548.7 446.6L547.1 449.7L555.6 452.4L567.6 450.6L567.7 445.6Z","NA":"M443.9 370.9L443.3 372.7L441.1 378.8L450.6 389.1L447 398.1L455.4 402.9L452.4 408.2L446.6 410L447 416.6L444.7 425.6L428.5 415.1L424.5 418L418.1 419.4L412.9 426.3L410.7 423.7L404.9 423.5L414.7 413.6L414.4 404.1L415.8 399L409 395.3L402.1 383.3L401.4 373L399.2 364.4L407.4 364.8L407.5 360.4L403.9 355.4L409.8 346.4L418 347L423.1 349.7L425.6 354.7L422.3 358.7L423 363.2L429.2 358.6L432.6 360.4L434.3 365.3L438.6 367.5L443.1 365.5Z","CM":"M914.3 461.1L923.1 469.4L927 475.6L924.8 484.2L924 493.2L926.3 509.4L922.8 517.8L922.3 522.3L865.4 522.3L864.5 522.8L864.5 517.3L853.8 513.9L845.7 512.9L844.3 517.8L837.1 517.8L828.2 511.4L828 500.8L821.4 501L817.5 494.5L830.8 492.9L837.1 495.5L833.6 496.4L838.8 500.4L845.5 501.4L853.4 497.4L855.9 491.7L850.6 486.9L866.3 477.4L872.8 470.3L873.4 459.9L880.7 452L880.4 431.4L883.8 421.6L883.4 431L890.5 435.1L895.2 433.7L901.8 444.8L907.5 448.8Z","OA":"M773.5 544.3L772.5 552.9L768.6 555.4L768 561.7L765.6 565.5L767.9 571.2L766.9 577.3L757.6 572.5L755.7 574.9L766.6 579L765.9 580.3L755.6 576.1L746.7 575.7L751 572.9L748.9 570.3L745.4 572.6L741.8 568.3L735.9 573.4L744.1 574.4L730.6 577L724.2 583L707.6 587.9L698.9 592.6L688.8 593.4L679.7 591L666.4 584.3L650.4 582.9L637.8 575.4L625.7 571.8L633.1 567.8L632.7 563.6L635.8 563.2L635.6 559.1L640.9 556.6L643.2 548.8L638.5 542.2L633 538.8L631.1 527.3L632.2 519.7L637.8 515.6L645.6 515L646.9 518.7L651.7 516L649.1 512.2L652.3 505.7L655.7 504.2L654.6 510.5L661 516.8L664.9 511.4L668.9 510.3L675 512.1L681.5 506.8L683.4 502.5L686.4 498.4L685.4 493.9L693.4 498.2L695.1 503.3L702.1 511.5L711.5 512.2L713.5 516.4L709.6 525.2L712.8 531.5L718.6 532.3L731.4 525L729.9 530L738.8 541.5L741.9 542.4Z","PU":"M683.4 502.5L681.5 506.8L675 512.1L668.9 510.3L664.9 511.4L661 516.8L654.6 510.5L655.7 504.2L652.3 505.7L649.1 512.2L651.7 516L646.9 518.7L645.6 515L637.8 515.6L632.2 519.7L618.3 515L610.7 508.3L610.1 504.5L617.7 499.8L621.9 502L619.5 493.2L622.8 482.1L623 467.4L628.6 468.3L632.1 474.8L637.1 479.3L641.6 475.9L646.2 477.7L648.7 472.5L655.5 471.3L648.2 464.7L638.7 460.4L635.5 455.2L640 446.5L639 442.3L635.5 442.6L643.2 433.1L647.5 421.6L651.3 423.2L652 428.5L657.2 432.4L654.6 435.4L650.2 434.9L650.4 440.2L656.5 445.4L662.8 440.8L670 444.5L665.1 452.7L664.6 459.6L661.9 468L667.7 471.5L675.4 473.3L671.4 476.9L666.2 478.3L667.7 486.5L664 490.1L665.2 493.7L670.5 494.5L671.6 500.1L681.1 497.9Z","TB":"M864.5 522.8L864.5 541L850.6 540.9L852 538.3L844.4 532.3L842.2 525.7L839.2 525.2L838.4 520L832.8 519.3L821.1 526.2L811 536.4L806.9 536.4L802.1 531.7L801.2 518.4L791.2 517.4L788 528.2L782.5 536.9L781.7 531.2L777.9 527.1L771.5 524.2L767.1 520.1L767.9 516.4L765.2 509.3L773.9 506L776.9 506.8L782.3 502.2L805.7 500.7L810.7 495.7L817.5 494.5L821.4 501L828 500.8L828.2 511.4L837.1 517.8L844.3 517.8L845.7 512.9L853.8 513.9L864.5 517.3Z","TL":"M623 467.4L622.4 463.3L625.2 461.7L632.3 463L634.8 458.9L638.7 460.4L648.2 464.7L655.5 471.3L648.7 472.5L646.2 477.7L641.6 475.9L637.1 479.3L632.1 474.8L628.6 468.3Z","DF":"M612.8 479.9L610.3 481L602.7 478.1L601.1 472.9L607.7 463.8L612 471.6Z","GJ":"M586.7 401.5L586.8 409.8L578.4 410.3L577.3 417.5L575 419.8L565.6 416.8L562.1 425.9L564.8 434.7L571.1 442.2L567.7 445.6L567.6 450.6L555.6 452.4L547.1 449.7L548.7 446.6L543.3 446L542.4 448.2L535.3 447.6L536.4 439.7L529.3 438.6L527.2 443L519.9 442.5L517.1 435.8L513.8 436.4L518 429.6L514.2 424.8L514.6 421.7L521.5 410.6L529.9 404.9L528.3 396.9L531.5 394.1L532.1 387.2L538.2 386L542.1 390.1L549.7 390.2L560.3 399L563.6 398.8L566.9 392.7Z","GR":"M596 493.8L599.3 499.4L603.9 501.1L606.8 497.9L610.1 504.5L610.7 508.3L618.3 515L632.2 519.7L631.1 527.3L633 538.8L638.5 542.2L643.2 548.8L640.9 556.6L635.6 559.1L635.8 563.2L632.7 563.6L633.1 567.8L625.7 571.8L618.7 563.9L616.2 564.8L599.8 560.2L588.3 558.2L583.8 553.9L570 548.5L546.6 540.6L540.2 534.2L534.1 531.9L528.2 527.2L522.9 519.8L515.8 516.5L511.6 518.8L512.7 510L518.8 509.4L520.9 505.6L522 497L528.6 497.1L532.2 500.3L540.4 498.3L557 499.3L555.2 490.1L560.4 487.2L565.9 488.2L568.5 501L571 503.3L577.8 495.9L584.8 494.1L586.9 495.5L590.8 490.8Z","HI":"M643.2 433.1L635.5 442.6L639 442.3L640 446.5L635.5 455.2L638.7 460.4L634.8 458.9L632.3 463L625.2 461.7L622.4 463.3L624.4 459.1L621.5 454.6L616.9 453.2L614.3 456L611.6 448L605.8 449.8L599.5 457.5L595.3 451L594.3 444.1L591.4 445L585 439L585.8 432.1L596.2 427.1L596.1 421.3L599.1 418.6L599.6 412.4L610.3 409.7L610.3 406.6L613.6 405.8L617.8 409.8L624.5 408.5L624.6 403.1L627 402.1L627.9 407.4L631.9 410.4L636.5 410.6L639.1 413.5L636.1 421.3L630.3 419.9L630.2 424.9L625.2 432.7L627.4 437.2L632.6 434.8L639.7 426.2L642.2 426.7Z","MX":"M622.4 463.3L623 467.4L622.8 482.1L617.6 483.9L612.8 479.9L612 471.6L607.7 463.8L601.1 472.9L602.7 478.1L602.1 484.5L596.7 489.5L596 493.8L590.8 490.8L586.9 495.5L584.8 494.1L577.8 495.9L571 503.3L568.5 501L565.9 488.2L560.4 487.2L570.7 473.9L569.7 472.1L575.1 468.9L573.3 464L576.2 451.4L585 439L591.4 445L594.3 444.1L595.3 451L599.5 457.5L605.8 449.8L611.6 448L614.3 456L616.9 453.2L621.5 454.6L624.4 459.1Z","MR":"M612.8 479.9L617.6 483.9L622.8 482.1L619.5 493.2L621.9 502L617.7 499.8L610.1 504.5L606.8 497.9L603.9 501.1L599.3 499.4L596 493.8L596.7 489.5L602.1 484.5L602.7 478.1L610.3 481Z","QE":"M610.3 406.6L610.3 409.7L599.6 412.4L599.1 418.6L596.1 421.3L596.2 427.1L585.8 432.1L585 439L576.2 451.4L571.1 442.2L564.8 434.7L562.1 425.9L565.6 416.8L575 419.8L577.3 417.5L578.4 410.3L586.8 409.8L586.7 401.5L588.9 398.3L593.3 402.3L599.6 401L605.4 394.6Z","VE":"M650.1 372.4L650.8 378.5L655.5 387.3L664.8 396.7L661.6 406.4L659.9 400.9L662.8 396.9L655.1 388.8L652.1 383.4L654 394.1L659.1 402.1L668.6 422.1L668.5 424.5L673.7 432.1L684.8 443.8L692 453.8L697.2 471.8L703.9 479.7L707.1 481L712.5 491.2L722.3 492.7L731.4 492.6L737.2 497.5L744.7 499.1L751.2 509.9L754.8 511.4L765.2 509.3L767.9 516.4L767.1 520.1L771.5 524.2L777.9 527.1L781.7 531.2L782.5 536.9L773.5 544.3L741.9 542.4L738.8 541.5L729.9 530L731.4 525L718.6 532.3L712.8 531.5L709.6 525.2L713.5 516.4L711.5 512.2L702.1 511.5L695.1 503.3L693.4 498.2L685.4 493.9L686.4 498.4L683.4 502.5L681.1 497.9L671.6 500.1L670.5 494.5L665.2 493.7L664 490.1L667.7 486.5L666.2 478.3L671.4 476.9L675.4 473.3L667.7 471.5L661.9 468L664.6 459.6L665.1 452.7L670 444.5L662.8 440.8L656.5 445.4L650.4 440.2L650.2 434.9L654.6 435.4L657.2 432.4L652 428.5L651.3 423.2L647.5 421.6L643.2 433.1L642.2 426.7L639.7 426.2L632.6 434.8L627.4 437.2L625.2 432.7L630.2 424.9L630.3 419.9L636.1 421.3L639.1 413.5L636.5 410.6L631.9 410.4L627.9 407.4L627 402.1L626.8 398.6L623 395.1L628.7 388.2L625.5 385.7L629 382.4L632.2 375.2L630.7 372.1L623.8 367.5L633.8 367.9L637 365.3L640.3 369Z","CP":"M850.6 540.9L855.1 543L862.1 552L872.6 557.7L878.7 566.1L883.8 570.2L880.5 579.9L841.4 580L826.2 605.5L830.3 612.6L826.6 620.4L827.5 625.8L824.9 629.8L806.6 610.6L793.9 598.6L780.4 587.5L771.3 581.9L772.7 579.3L766.9 577.3L767.9 571.2L765.6 565.5L768 561.7L768.6 555.4L772.5 552.9L773.5 544.3L782.5 536.9L788 528.2L791.2 517.4L801.2 518.4L802.1 531.7L806.9 536.4L811 536.4L821.1 526.2L832.8 519.3L838.4 520L839.2 525.2L842.2 525.7L844.4 532.3L852 538.3Z","QR":"M998.5 430.3L990.7 440.6L990.3 434.7L992.5 431ZM922.8 517.8L926.3 509.4L924 493.2L924.8 484.2L927 475.6L923.1 469.4L914.3 461.1L915.8 455.4L929.7 451.4L936.6 446.7L944.9 443.2L947.2 439.3L953.9 433.9L958.5 434.8L969.2 427.6L973.7 417.2L972.1 411.9L974 405.5L973.6 398.8L983 400.7L986.3 394.7L996 401L996.4 408.7L998.7 410.1L994.5 420.6L988.8 428.1L983.1 432.8L976.5 443L975.7 453.4L969.8 461.3L969.3 466L972.7 463.9L976.9 466.4L969.8 470.4L970.4 475.5L974.9 471.9L969.6 490.7L967.3 494.7L966.5 501.9L963.9 507.5L961 501.4L956.5 499.6L958.9 493.2L957.8 487L950 499.9L943.5 500.1L939.2 508.9L931.2 519.9L925.8 516.2Z","YU":"M973.6 398.8L974 405.5L972.1 411.9L973.7 417.2L969.2 427.6L958.5 434.8L953.9 433.9L947.2 439.3L944.9 443.2L936.6 446.7L929.7 451.4L915.8 455.4L914.3 461.1L907.5 448.8L901.8 444.8L895.2 433.7L890.5 435.1L883.4 431L883.8 421.6L885.3 414.6L892.7 410.1L902.6 406L923.5 403.4L936.8 400.1L944.8 396.2L949.5 396.9L954.6 394.9Z"};
-const OU={"cancun":[995.3,410.3,"QR"],"playa":[988.3,428.2,"QR"],"tulum":[976,442.3,"QR"],"merida":[907.8,416.7,"YU"],"veracruz":[702.2,476.5,"VE"],"puerto":[672.6,586.5,"OA"],"oaxaca":[683.6,547.3,"OA"],"mexico":[607.5,468.5,"DF"],"guadalajara":[474.3,426.8,"JA"],"vallarta":[414.9,427.5,"JA"],"lapaz":[254.5,308.3,"BS"],"monterrey":[570.3,255,"NL"]};
+/* Position des villes, sur une carte de 1000 x 632 */
+const OU={"cancun":[995.3,410.3],"playa":[988.3,428.2],"tulum":[976,442.3],"merida":[907.8,416.7],"veracruz":[702.2,476.5],"puerto":[672.6,586.5],"oaxaca":[683.6,547.3],"mexico":[607.5,468.5],"guadalajara":[474.3,426.8],"vallarta":[414.9,427.5],"lapaz":[254.5,308.3],"monterrey":[570.3,255]};
 
 const A={
-'cancun-playa-ou-tulum':{t:'Cancún, Playa del Carmen ou Tulum : où loger ?',s:'playa',v:['cancun','playa','tulum'],l:6,
+'cancun-playa-ou-tulum':{t:'Cancún, Playa del Carmen ou Tulum : où loger ?',s:'tulum',v:['cancun','playa','tulum'],l:6,
  d:'Les trois villes tiennent sur 130 km de côte. Plage, budget, transports : ce qui les sépare, et laquelle prendre.',
  h:()=>`
 <p class="chapo">Prenez Cancún pour un séjour court à la plage, Playa del Carmen si vous n’avez pas de voiture, Tulum pour les cénotes et les ruines. Si c’est votre premier voyage, choisissez Playa.</p>
@@ -345,7 +431,7 @@ ${RESA('monterrey')}
 <p>En mars, avril, octobre ou novembre. L’été est très chaud. En janvier, il peut faire froid plusieurs jours de suite : prenez une veste.</p>
 ${CAL('monterrey')}`,
  som:[['s1','Jour 1 : le centre'],['s2','Jour 2 : la montagne'],['s3','Jour 3 : Santiago'],['s4','Quand y aller']]},
-'quand-partir-au-mexique':{t:'Quand partir au Mexique, ville par ville',s:'puerto',v:['puerto','merida','lapaz'],l:4,
+'quand-partir-au-mexique':{t:'Quand partir au Mexique, ville par ville',s:'merida',v:['puerto','merida','lapaz'],l:4,
  d:'La saison sèche va de novembre à avril, avec de gros écarts d’une ville à l’autre. Le calendrier mois par mois.',
  h:()=>`
 <p class="chapo">Le Mexique a une saison sèche, de novembre à avril environ, et une saison des pluies le reste de l’année. Les dates varient selon la région : à Mérida, avril est déjà trop chaud, alors qu’à La Paz c’est l’un des meilleurs mois.</p>
@@ -371,129 +457,112 @@ const PREP=[
 ];
 
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const CALME=matchMedia('(prefers-reduced-motion:reduce)').matches,MOB=matchMedia('(max-width:859px)'),SURVOL=matchMedia('(hover:hover)').matches;
-const NIV=['À éviter','Possible','Idéal'],cap=s=>s[0].toUpperCase()+s.slice(1),de=n=>(/^[AEIOUYÉ]/.test(n)?'d’':'de ')+n;
+const CALME=matchMedia('(prefers-reduced-motion:reduce)').matches,MOB=matchMedia('(max-width:999px)'),SURVOL=matchMedia('(hover:hover)').matches;
+const NIV=['À éviter','Possible','Idéal'],cap=s=>s[0].toUpperCase()+s.slice(1);
 const ext='target="_blank" rel="sponsored nofollow noopener"';
 const bons=k=>{const m=[...V[k].m].map(Number),o=[],at=j=>m[(j+12)%12]===2;for(let s=0;s<12;s++)if(at(s)&&!at(s-1)){let e=s;while(at(e+1)&&e<s+11)e++;o.push(e===s?MOIS[s]:e===s+1?`${MOIS[s]} et ${MOIS[e%12]}`:`${MOIS[s]} à ${MOIS[e%12]}`)}return o.join(', ')};
-/* photo : IMG(clé, taille affichée). Les adresses viennent de build.py */
-const IMG=(k,sizes='100vw',pos='')=>`<img alt="${P[k].l}" width="${P[k].w}" height="${P[k].h}" data-i="${k}" data-z="${sizes}"${pos?` style="object-position:${pos}"`:''}>`;
-const FOC={lapaz:'60% 50%',tulum:'78% 40%',vallarta:'62% 40%',mexico:'40% 60%',merida:'45% 50%',cancun:'52% 40%',puerto:'55% 60%',oaxaca:'20% 40%',monterrey:'50% 60%',veracruz:'20% 40%',playa:'30% 40%'};
-const poser=(r=document)=>$$('img[data-i]:not([src])',r).forEach(i=>{const s=SRC[i.dataset.i];if(s[1]){i.sizes=i.dataset.z;i.srcset=`${s[1]} ${Math.round(Math.min(860,860*P[i.dataset.i].w/Math.max(P[i.dataset.i].w,P[i.dataset.i].h)))}w, ${s[0]} ${P[i.dataset.i].w}w`}if(!i.style.objectPosition&&FOC[i.dataset.i])i.style.objectPosition=FOC[i.dataset.i];i.src=s[0]});
-/* corps du nom : la ligne la plus longue remplit la colonne */
-const LIG=n=>n==='La Paz'?[n]:n==='Playa del Carmen'?['Playa del','Carmen']:n.split(' '),nom=n=>LIG(n).join('<br>'),corps=n=>`--n:${Math.max(...LIG(n).map(x=>x.length))};--l:${LIG(n).length}`;
-const teinte=(e,k)=>{e.style.setProperty('--c',P[k].c);e.style.setProperty('--t',P[k].t)};
+/* Photos : vraie balise <img> avec src. grand = photo plein écran. Si un fichier échoue, on tente l’autre taille. */
+const FOC={lapaz:'70% 50%',tulum:'80% 40%',vallarta:'66% 40%',mexico:'50% 60%',merida:'38% 50%',cancun:'58% 40%',puerto:'62% 60%',oaxaca:'8% 40%',monterrey:'66% 60%',veracruz:'52% 50%',playa:'42% 40%',wabi:'50% 50%'};
+const IMG=(k,z='100vw',grand)=>{const p=P[k],[a,b]=SRC[k];return`<img src="${grand&&SEUL?a:b}"${SEUL?'':` srcset="${b} 760w, ${a} ${p.w}w" sizes="${z}"`} width="${p.w}" height="${p.h}" alt="${p.l}" style="object-position:${FOC[k]};--b:${p.c}"${grand||SEUL?'':' loading="lazy"'} data-i="${k}">`};
+addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&i.dataset.i&&!i.dataset.x){i.dataset.x=1;i.removeAttribute('srcset');i.src=SRC[i.dataset.i][0]}},true);
+const LIG=n=>n==='La Paz'?[n]:n==='Playa del Carmen'?['Playa del','Carmen']:n.split(' ');
+const flc='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6.500 4H16v9.500"/></svg>';
+const lieu=k=>`left:${(OU[k][0]+20)/10.4}%;top:${(OU[k][1]+20)/6.9}%`;
+
+/* ---------- Ouverture : le nom se couche derrière le volcan quand on descend ---------- */
+const mot=$('.mot'),tete=$('#tete');
+const defile=()=>{const y=scrollY;if(!acc.hidden&&y<innerHeight&&!CALME)mot.style.transform=`translateY(${y*.42}px)`;const f=$('.feuille',acc.hidden?page:acc);tete.classList.toggle('plein',!f||f.getBoundingClientRect().top<tete.offsetHeight*.6)};
+addEventListener('scroll',()=>requestAnimationFrame(defile),{passive:true});
+const heure=()=>{const[h,m]=new Intl.DateTimeFormat('fr-FR',{timeZone:'America/Mexico_City',hour:'numeric',minute:'2-digit'}).format().split(':');$('#heure').textContent=`Il est ${+h} h ${m} à Mexico`};heure();setInterval(heure,15000);
 
 /* ---------- Carte ---------- */
-const ANC={cancun:'e h',playa:'e',tulum:'e b',merida:'n',veracruz:'e',puerto:'s',oaxaca:'e',mexico:'n ms',guadalajara:'n',vallarta:'o',lapaz:'o',monterrey:'n'};
-const TOUR=['guadalajara','vallarta','lapaz','monterrey','mexico','veracruz','oaxaca','puerto','merida','cancun','playa','tulum'];
-const dessin=(k='')=>`<svg viewBox="-4 -4 1008 640" aria-hidden="true">${Object.entries(ETATS).map(([i,d])=>`<path d="${d}" data-e="${i}"${k&&OU[k][2]===i?' class="ici"':''}/>`).join('')}</svg>`;
-$('#carte').innerHTML=dessin()+TOUR.map(k=>`<a href="#/ville/${k}" data-k="${k}" class="v ${ANC[k]}" style="left:${(OU[k][0]+4)/10.08}%;top:${(OU[k][1]+4)/6.4}%"><span>${k==='playa'?'Playa<u> del Carmen</u>':V[k].n}</span></a>`).join('');
-
-/* ---------- Ouverture ---------- */
-const une=$('#une'),vues=$('#vues'),fiche=$('#fiche');let cour=null,file=0;
-function texte(k){const v=V[k];return`<h2 style="${corps(v.n)}"><a href="#/ville/${k}">${nom(v.n)}</a></h2><p>${v.t}</p><p class="quand">${cap(bons(k))}</p><a class="lien" href="#/ville/${k}">Lire le guide</a>`}
-function montrer(k,sens){
- if(k===cour)return;const av=cour,n=++file;cour=k;
- if(!sens)sens=av&&OU[k][0]<OU[av][0]?-1:1;
- teinte(une,k);document.documentElement.style.setProperty('--tete',P[k].c);document.documentElement.style.setProperty('--tete-t',P[k].t);$('meta[name=theme-color]').content=P[k].c;
- $$('#carte .v').forEach(a=>a.classList.toggle('sel',a.dataset.k===k));$$('#carte path').forEach(p=>p.classList.toggle('ici',p.dataset.e===OU[k][2]));
- const f=document.createElement('figure');f.dataset.k=k;f.innerHTML=IMG(k,'(max-width:859px) 100vw, 57vw')+`<figcaption>${P[k].l}</figcaption>`;poser(f);
- const der=vues.lastElementChild;vues.append(f);
- fiche.innerHTML=texte(k);
- if(CALME||!f.animate){$$('figure',vues).forEach(x=>x!==f&&x.remove());return}
- const T={duration:av?950:1300,easing:'cubic-bezier(.72,0,.18,1)',fill:'both'},im=$('img',f);
- f.animate([{clipPath:sens>0?'inset(0 0 0 100%)':'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],T).finished.then(()=>{$$('figure',vues).forEach(x=>{if(+x.dataset.n<n||x!==f&&!x.dataset.n)x.remove()})}).catch(()=>{});f.dataset.n=n;
- im.animate([{transform:`translateX(${sens*26}%) scale(1.06)`},{transform:'none'}],T);
- if(der)$('img',der).animate([{transform:'none'},{transform:`translateX(${-sens*16}%)`}],T);
- [...fiche.children].forEach((e,i)=>e.animate([{clipPath:'inset(0 0 100% 0)',transform:'translateY(60%)'},{clipPath:'inset(0 0 -20% 0)',transform:'none'}],{duration:700,delay:(av?180:520)+i*55,easing:'cubic-bezier(.16,.9,.25,1)',fill:'backwards'}))}
-const pas=s=>montrer(TOUR[(TOUR.indexOf(cour)+s+12)%12],s);
-$('#avant').onclick=()=>pas(-1);$('#apres').onclick=()=>pas(1);
-let att;const carte=$('#carte');
-if(SURVOL)carte.addEventListener('mousemove',e=>{const r=carte.getBoundingClientRect();let m=1e9,q;for(const k in OU){const d=Math.hypot(OU[k][0]/1000*r.width+r.left-e.clientX,OU[k][1]/632*r.height+r.top-e.clientY);if(d<m){m=d;q=k}}const a=e.target.closest('.v');if(a)q=a.dataset.k;else if(m>38)q=null;clearTimeout(att);if(q&&q!==cour)att=setTimeout(()=>montrer(q),90)});
-carte.addEventListener('focusin',e=>{const a=e.target.closest('.v');if(a&&a.matches(':focus-visible'))montrer(a.dataset.k)});
-/* au doigt : la ville la plus proche, puis un second appui ouvre le guide */
-carte.addEventListener('click',e=>{if(SURVOL)return;const r=carte.getBoundingClientRect();let q=e.target.closest('.v span')?.parentNode.dataset.k;if(!q){let m=48;for(const k in OU){const d=Math.hypot(OU[k][0]/1000*r.width+r.left-e.clientX,OU[k][1]/632*r.height+r.top-e.clientY);if(d<m){m=d;q=k}}}if(!q)return;e.preventDefault();e.stopPropagation();if(q!==cour)montrer(q);else location.hash='#/ville/'+q});
-let x0,y0;vues.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
-vues.addEventListener('touchend',e=>{const a=e.changedTouches[0].clientX-x0,b=e.changedTouches[0].clientY-y0;if(Math.abs(a)>40&&Math.abs(a)>Math.abs(b)*1.3)pas(a<0?1:-1)},{passive:true});
-vues.addEventListener('click',()=>{if(SURVOL)location.hash='#/ville/'+cour});
-addEventListener('keydown',e=>{if($('#accueil').hidden||/SELECT|INPUT/.test(e.target.tagName)||scrollY>innerHeight/2)return;if(e.key==='ArrowRight')pas(1);if(e.key==='ArrowLeft')pas(-1)});
+const TOUR=['puerto','oaxaca','mexico','guadalajara','vallarta','lapaz','monterrey','veracruz','merida','cancun','playa','tulum'];
+/* place du nom : o à gauche, n au-dessus. m… : variante au téléphone, mc = nom affiché une fois choisi */
+const ANC={vallarta:'o',lapaz:'o me',merida:'n mo',cancun:'mn',playa:'mo mc',tulum:'mo mc',guadalajara:'n',mexico:'n',puerto:'mb'};
+const points=$('#points'),fiches=$('#fiches');let cour=null,auto=0;
+points.innerHTML=TOUR.map((k,i)=>`<a href="#/ville/${k}" data-k="${k}" class="${ANC[k]||''}" style="${lieu(k)};--i:${i}"><i></i><span>${V[k].n}</span></a>`).join('');
+fiches.innerHTML=TOUR.map(k=>`<a class="fi" href="#/ville/${k}" data-k="${k}"><div class="cad" style="--b:${P[k].c}">${IMG(k,'(max-width:999px) 82vw, 430px')}</div><div><h3>${V[k].n}</h3><p>${V[k].t}</p><span class="li">Lire le guide</span></div></a>`).join('');
+const fi=k=>$(`.fi[data-k=${k}]`);
+function choisir(k,glisse=true){if(k===cour)return;const av=cour;cour=k;
+ $$('a',points).forEach(a=>a.classList.toggle('sel',a.dataset.k===k));
+ $$('.fi').forEach(f=>{f.classList.toggle('sel',f.dataset.k===k);f.classList.toggle('sort',f.dataset.k===av);f.tabIndex=MOB.matches||f.dataset.k===k?0:-1});
+ if(MOB.matches&&glisse){auto=Date.now()+1500;const f=fi(k);fiches.scrollTo({left:f.offsetLeft-(fiches.clientWidth-f.offsetWidth)/2,behavior:CALME||!av?'auto':'smooth'})}}
+['touchstart','scrollend'].forEach(t=>fiches.addEventListener(t,()=>auto=0,{passive:true}));
+fiches.addEventListener('scroll',()=>{if(Date.now()<auto)return;const c=fiches.scrollLeft+fiches.clientWidth/2;let m=1e9,q;$$('.fi').forEach(f=>{const d=Math.abs(f.offsetLeft+f.offsetWidth/2-c);if(d<m){m=d;q=f.dataset.k}});choisir(q,false)},{passive:true});
+const proche=(e,max)=>{const r=$('#relief').getBoundingClientRect();let m=max,q=null;for(const k in OU){const d=Math.hypot((OU[k][0]+20)/1040*r.width+r.left-e.clientX,(OU[k][1]+20)/690*r.height+r.top-e.clientY);if(d<m){m=d;q=k}}return q};
+let att;if(SURVOL)$('#relief').addEventListener('mousemove',e=>{const q=e.target.closest('span')?.parentNode.dataset.k||proche(e,34);clearTimeout(att);if(q&&q!==cour)att=setTimeout(()=>choisir(q),70)});
+points.addEventListener('focusin',e=>{const a=e.target.closest('a');if(a&&a.matches(':focus-visible'))choisir(a.dataset.k)});
+/* un appui choisit la ville la plus proche du doigt, un second ouvre le guide */
+$('#relief').addEventListener('click',e=>{if(!e.detail)return;const s=e.target.closest('span')?.parentNode.dataset.k,q=s||proche(e,46);if(!q)return;e.preventDefault();e.stopPropagation();if(q!==cour)choisir(q);else{clic=$('.cad',fi(q));location.hash='#/ville/'+q}});
+/* toutes les photos de la carte sont prêtes avant qu’on y arrive */
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){$$('.fi img').forEach(i=>i.loading='eager');o.disconnect()}},{rootMargin:'500px'}).observe(fiches);
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){$('#carte').classList.add('vu');o.disconnect()}},{threshold:.25}).observe($('#relief'));
 
 /* ---------- Les villes ---------- */
-const en=m=>'en '+MOIS[m],ORD=['lapaz','monterrey','oaxaca','cancun','guadalajara','puerto','merida','mexico','tulum','vallarta','veracruz','playa'];
-const RAT={lapaz:1.78,monterrey:1.02,oaxaca:1.25,cancun:1.9,guadalajara:2.35,puerto:1.72,merida:1.3,mexico:1.2,tulum:1.67,veracruz:.86,vallarta:1.6,playa:1.1};
-const RANGS=[2,2,1,2,2,3];
-const tuile=(k,m,z)=>`<a class="tu" href="#/ville/${k}" style="--r:${RAT[k]};view-transition-name:v-${k}"><div class="cad">${IMG(k,z)}</div><p><b>${V[k].n}</b><span>${m<0?bons(k):NIV[V[k].m[m]].toLowerCase()+' '+en(m)}</span></p></a>`;
-$('#q-mois').innerHTML='<option value="-1">n’importe quand</option>'+MOIS.map((m,i)=>`<option value="${i}">${en(i)}</option>`).join('');
-$('#q-envie').innerHTML='<option value="">un peu de tout</option><option value="Plage">la plage</option><option value="Culture">la culture</option><option value="Montagne">la montagne</option>';
-const mes=document.createElement('span');mes.className='mes';$('#phrase').append(mes);
-const ajuster=()=>$$('#phrase select').forEach(s=>{mes.textContent=s.selectedOptions[0].textContent;s.style.width=mes.offsetWidth+2+'px'});
-function galerie(){const m=+$('#q-mois').value,en2=$('#q-envie').value;
- let L=ORD.filter(k=>(!en2||V[k].e.includes(en2))&&(m<0||V[k].m[m]!=='0'));if(m>=0)L=[...L.filter(k=>V[k].m[m]==='2'),...L.filter(k=>V[k].m[m]==='1')];
- let h='',i=0,j=0;while(i<L.length){let n=RANGS[j++%6];if(L.length-i-n===1&&n<3)n++;const R=L.slice(i,i+n);i+=n;h+=`<div class="rang n${R.length}">${R.map(k=>tuile(k,m,MOB.matches?'100vw':Math.round(100/R.length*1.2)+'vw')).join('')}</div>`}
- $('#gal').innerHTML=h||`<p class="vide">Aucune ville ne convient ${m>=0?en(m):''}. Essayez un autre mois, ou une autre envie.</p>`;poser($('#gal'));
- $('#compte').textContent=L.length===12?'Voici les douze villes.':L.length>1?`${L.length} villes conviennent.`:L.length?'Une ville convient.':'';ajuster()}
-const changer=()=>{if(document.startViewTransition&&!CALME)document.startViewTransition(galerie);else galerie()};
-$('#phrase').addEventListener('change',changer);
+const en=m=>'en '+MOIS[m],ORD=['lapaz','puerto','oaxaca','tulum','guadalajara','mexico','cancun','vallarta','merida','monterrey','veracruz','playa'];
+const tuile=(k,m,z)=>`<a class="tu" href="#/ville/${k}" data-k="${k}"><div class="cad" style="--b:${P[k].c}">${IMG(k,z)}</div><b>${V[k].n}</b><span>${m<0?cap(bons(k)):NIV[V[k].m[m]]+' '+en(m)}</span></a>`;
+$('#q-mois').innerHTML='<option value="-1">N’importe quand</option>'+MOIS.map((m,i)=>`<option value="${i}">${cap(m)}</option>`).join('');
+$('#q-envie').innerHTML='<option value="">Un peu de tout</option><option>Plage</option><option>Culture</option><option>Montagne</option>';
+/* le filtre déplace les vignettes existantes : les photos ne sont jamais rechargées */
+const gal=$('#gal');gal.innerHTML=ORD.map(k=>tuile(k,-1,'(max-width:999px) 80vw, 40vw')).join('')+'<p class="vide" hidden></p>';
+function filtrer(){const m=+$('#q-mois').value,e=$('#q-envie').value,ok=k=>(!e||V[k].e.includes(e))&&(m<0||V[k].m[m]!=='0');
+ const L=ORD.filter(ok);if(m>=0)L.sort((a,b)=>V[b].m[m]-V[a].m[m]);
+ $$('.tu',gal).forEach(t=>{const k=t.dataset.k,i=L.indexOf(k);t.hidden=i<0;t.style.order=i;$('span',t).textContent=m<0?cap(bons(k)):NIV[V[k].m[m]]+' '+en(m)});
+ $('.vide',gal).hidden=L.length>0;$('.vide',gal).textContent='Aucune ville ne convient. Essayez un autre mois ou une autre envie.';
+ $('#compte').textContent=L.length===12&&m<0?'Et la meilleure période pour chacune.':L.length>1?`${L.length} villes conviennent.`:L.length?'Une ville convient.':''}
+$('#choix').addEventListener('change',()=>{if(!document.startViewTransition||CALME)return filtrer();const T=$$('.tu',gal);T.forEach(t=>t.style.viewTransitionName='v-'+t.dataset.k);const tr=document.startViewTransition(filtrer);tr.ready.catch(()=>{});tr.finished.finally(()=>T.forEach(t=>t.style.viewTransitionName=''))});
 
 /* ---------- Articles, conseils ---------- */
 const ids=Object.keys(A);
-$('#arts').innerHTML=ids.map((id,i)=>`<a class="ar" href="#/article/${id}"><div class="cad">${IMG(A[id].s,i?'(max-width:859px) 40vw, 25vw':'(max-width:859px) 100vw, 60vw')}</div><div><h3>${A[id].t}</h3><p>${A[id].d}</p></div></a>`).join('');
-$('#wabi').innerHTML=IMG('wabi','(max-width:859px) 100vw, 40vw','60% 50%')+`<figcaption>${P.wabi.l}</figcaption>`;
-$('#faq').innerHTML=PREP.map(([q,r])=>`<details><summary><h3>${q}</h3></summary><p>${r}</p></details>`).join('');
-const plier=()=>$$('#faq details').forEach(d=>{d.open=!MOB.matches;$('summary',d).tabIndex=MOB.matches?0:-1});plier();MOB.addEventListener('change',()=>{plier();ajuster()});
+$('#arts').innerHTML=ids.map((id,i)=>`<a class="ar" href="#/article/${id}"><div class="cad" style="--b:${P[A[id].s].c}">${IMG(A[id].s,i?'(max-width:999px) 230px, 34vw':'(max-width:999px) 110vw, 58vw')}</div><div><h3>${A[id].t}</h3><p>${A[id].d}</p></div></a>`).join('');
+$('#wabi').innerHTML=IMG('wabi','(max-width:999px) 110vw, 50vw')+`<figcaption>${P.wabi.l}</figcaption>`;
+$('#fin').innerHTML=IMG('veracruz','100vw');$('#fin img').style.objectPosition='';
+$('#faq').innerHTML=PREP.map(([q,r],i)=>`<details name="faq"${i?'':' open'}><summary><h3>${q}</h3></summary><p>${r}</p></details>`).join('');
 
 /* ---------- Blocs des guides ---------- */
 const offres=n=>[[LIENS.hotel(n),'Hôtels','Booking.com'],[LIENS.activite(n),'Excursions','GetYourGuide'],[LIENS.voiture(),'Voitures','Discover Cars']];
-const RESA=k=>`<aside class="resa" style="--c:${P[k].c};--t:${P[k].t}"><h3>Réserver à ${V[k].n}</h3>${offres(V[k].n).map(([u,a,b])=>`<a href="${u}" ${ext}><b>${a}</b><span>${b}</span></a>`).join('')}<p>Liens affiliés : si vous réservez, nous touchons une commission. Vous payez le même prix.</p></aside>`;
+const RESA=k=>`<aside class="resa"><h3>Réserver à ${V[k].n}</h3>${offres(V[k].n).map(([u,a,b])=>`<a href="${u}" ${ext}><b>${a}</b><span>${b}</span>${flc}</a>`).join('')}<p>Liens affiliés : si vous réservez, nous touchons une commission. Vous payez le même prix.</p></aside>`;
 const CAL=k=>`<ol class="cal">${MOIS.map((m,i)=>`<li class="n${V[k].m[i]}"><span>${MC[i]}</span><em>${NIV[V[k].m[i]]}</em></li>`).join('')}</ol>`;
 const CALTOUT=()=>`<div class="tbl"><table class="grille"><thead><tr><th>Ville</th>${MC.map(m=>`<th>${m}</th>`).join('')}</tr></thead><tbody>${ORDRE.map(k=>`<tr><th><a href="#/ville/${k}">${V[k].n}</a></th>${[...V[k].m].map(n=>`<td class="n${n}"><i></i><span class="vh">${NIV[n]}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="leg"><span class="n2"><i></i>Idéal</span><span class="n1"><i></i>Possible</span><span class="n0"><i></i>À éviter</span></p>`;
 const COTE=()=>`<figure class="cote"><div><b>Cancún</b><i></i><span>68 km</span><i></i><b>Playa del Carmen</b><i></i><span>63 km</span><i></i><b>Tulum</b></div></figure>`;
-const autres=L=>`<div class="rang n${L.length} seul">${L.map(k=>tuile(k,-1,'(max-width:859px) 100vw, 40vw').replace(/view-transition-name:[^"]*/,'')).join('')}</div>`;
-function pVille(k){const v=V[k],i=TOUR.indexOf(k),sv=[1,2].map(n=>TOUR[(i+n)%12]),ar=ids.filter(a=>A[a].v.includes(k));
- return`<article class="ville" style="--c:${P[k].c};--t:${P[k].t}"><header class="ouv"><div class="ti"><h1 tabindex="-1" style="${corps(v.n)}">${nom(v.n)}</h1><p>${v.t}</p><div class="loc">${dessin(k)}<i style="left:${(OU[k][0]+4)/10.08}%;top:${(OU[k][1]+4)/6.4}%"></i></div></div><figure class="grande">${IMG(k,'(max-width:859px) 100vw, 66vw')}<figcaption>${P[k].l}. Photo ${P[k].a}, <a href="#/credits">${P[k].li}</a></figcaption></figure></header>
- <div class="cols"><dl class="faits"><div><dt>Combien de temps</dt><dd>${v.j}</dd></div><div><dt>Quand</dt><dd>${cap(bons(k))}</dd></div><div><dt>Aéroport</dt><dd>${v.a}</dd></div></dl><p class="chapo">${v.i}</p></div>
+const autres=L=>`<div class="autres" style="--q:${Math.max(2,L.length)}">${L.map(k=>tuile(k,-1,'(max-width:999px) 90vw, 45vw')).join('')}</div>`;
+function pVille(k){const v=V[k],i=TOUR.indexOf(k),sv=[1,2,3].map(n=>TOUR[(i+n)%12]),ar=ids.filter(a=>A[a].v.includes(k)),L=LIG(v.n);
+ return`<article class="ville"><header class="ouv" style="--b:${P[k].c}"><figure class="grande">${IMG(k,'(max-width:999px) 200vw, 100vw',1)}</figure><div class="ti"><h1 tabindex="-1" style="--n:${v.n.length};--l:${Math.max(...L.map(x=>x.length))}">${L.join(' <br>')}</h1><p>${v.t}</p></div></header>
+ <div class="feuille"><div class="dedans"><dl class="faits"><div><dt>Durée</dt><dd>${v.j}</dd></div><div><dt>Quand</dt><dd>${cap(bons(k))}</dd></div><div><dt>Aéroport</dt><dd>${v.a}</dd></div></dl>
+ <div class="pres"><p class="chapo">${v.i}</p><div class="loc"><img src="${CARTE}" width="1040" height="690" alt="Position de ${v.n} sur la carte"><i style="${lieu(k)}"></i></div></div>
  <section class="faire"><h2>À faire</h2><div>${v.f.map(([a,b])=>`<div><h3>${a}</h3><p>${b}</p></div>`).join('')}</div></section>
- <section class="mois"><h2>Mois par mois</h2><div>${CAL(k)}<p class="savoir">${v.k}</p></div></section>
+ <section><h2>Mois par mois</h2>${CAL(k)}<p class="savoir">${v.k}</p></section>
  ${RESA(k)}
- ${ar.length?`<section class="faire lies"><h2>À lire aussi</h2><div>${ar.map(a=>`<a href="#/article/${a}"><h3>${A[a].t}</h3></a>`).join('')}</div></section>`:''}
- <nav class="barre" aria-label="Réserver">${offres(v.n).map(([u,a])=>`<a href="${u}" ${ext}>${a}</a>`).join('')}<small>Liens affiliés</small></nav>
- <nav class="suite" aria-label="Villes suivantes"><h2>Ensuite</h2>${autres(sv)}</nav></article>`}
-function pArt(id){const a=A[id];return`<article class="lire"><header><h1 tabindex="-1">${a.t}</h1><p>${a.d}</p></header><figure class="grande">${IMG(a.s,'100vw')}<figcaption>${P[a.s].l}. Photo ${P[a.s].a}, <a href="#/credits">${P[a.s].li}</a></figcaption></figure>
+ ${ar.length?`<section class="faire"><h2>À lire aussi</h2><div>${ar.map(a=>`<a href="#/article/${a}"><h3>${A[a].t}</h3><p>${A[a].d}</p></a>`).join('')}</div></section>`:''}
+ <section class="suite"><h2>Ensuite</h2>${autres(sv)}</section><p class="credit">Photo : ${P[k].l}, ${P[k].a}, <a href="#/credits">${P[k].li}</a></p></div></div>
+ <nav class="barre" aria-label="Réserver">${offres(v.n).map(([u,a])=>`<a href="${u}" ${ext}>${a}</a>`).join('')}</nav></article>`}
+function pArt(id){const a=A[id];return`<article class="lire"><header><h1 tabindex="-1">${a.t}</h1><p>${a.d}</p></header><figure class="grande">${IMG(a.s,'(max-width:999px) 130vw, 94vw',1)}<figcaption>${P[a.s].l}. Photo ${P[a.s].a}, <a href="#/credits">${P[a.s].li}</a></figcaption></figure>
  <div class="deux"><nav class="som" aria-label="Sommaire"><ol>${a.som.map(([i,t])=>`<li><a href="#${i}" data-s="${i}">${t}</a></li>`).join('')}</ol></nav><div class="corps">${a.h()}</div></div>
- <nav class="suite" aria-label="Guides liés"><h2>${a.v.length>1?'Les guides':'Le guide'}</h2>${autres(a.v)}</nav></article>`}
-const pCred=()=>`<article class="lire cred"><header><h1 tabindex="-1">Crédits photo</h1><p>Les photos viennent de Wikimedia Commons. Elles ont été recadrées et leurs couleurs ajustées. Les versions modifiées des photos « BY-SA » restent sous la même licence.</p></header><ul>${Object.values(P).map(p=>{const[,t,v]=p.li.match(/CC (BY(?:-SA)?) ([\d.]+)/);return`<li><b>${p.l}</b><span>${p.a}</span><span><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p.f.replace(/ /g,'_'))}" target="_blank" rel="noopener">Original</a> <a href="https://creativecommons.org/licenses/${t.toLowerCase()}/${v}/deed.fr" target="_blank" rel="noopener">${p.li}</a></span></li>`}).join('')}</ul></article>`;
+ <section class="suite"><h2>${a.v.length>1?'Les guides':'Le guide'}</h2>${autres(a.v)}</section></article>`}
+const pCred=()=>`<article class="lire cred"><header><h1 tabindex="-1">Crédits photo</h1><p>Les photos viennent de Wikimedia Commons. Elles ont été recadrées et leurs couleurs retravaillées ; le volcan de l’accueil a été détouré et placé sur un ciel recomposé. Les versions modifiées des photos « BY-SA » restent sous la même licence.</p></header><ul>${Object.values(P).map(p=>{const[,t,v]=p.li.match(/CC (BY(?:-SA)?) ([\d.]+)/);return`<li><b>${p.l}</b><span>${p.a}</span><span><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p.f.replace(/ /g,'_'))}" target="_blank" rel="noopener">Original</a> <a href="https://creativecommons.org/licenses/${t.toLowerCase()}/${v}/deed.fr" target="_blank" rel="noopener">${p.li}</a></span></li>`}).join('')}</ul></article>`;
 
 /* ---------- Menu ---------- */
 const menu=$('#menu'),bm=$('#bm');$('#menu .vs').innerHTML=ORDRE.slice().sort((a,b)=>V[a].n.localeCompare(V[b].n,'fr')).map(k=>`<a href="#/ville/${k}">${V[k].n}</a>`).join('');
-const ouvrir=o=>{menu.hidden=!o;bm.setAttribute('aria-expanded',o);bm.textContent=o?'Fermer':'Menu';document.body.style.overflow=o?'hidden':'';if(o&&!CALME)menu.animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0)'}],{duration:480,easing:'cubic-bezier(.72,0,.18,1)'})};
+const ouvrir=o=>{menu.hidden=!o;bm.setAttribute('aria-expanded',o);bm.textContent=o?'Fermer':'Menu';document.body.classList.toggle('ouvert',o);document.body.style.overflow=o?'hidden':'';if(o&&!CALME)menu.animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0)'}],{duration:480,easing:'cubic-bezier(.2,.75,.15,1)'})};
 bm.onclick=()=>ouvrir(menu.hidden);menu.addEventListener('click',e=>{if(e.target.closest('a'))ouvrir(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){ouvrir(false);bm.focus()}});
 
 /* ---------- Navigation ---------- */
-const acc=$('#accueil'),page=$('#page');let clic=null,ypos=0,avant='';
-document.addEventListener('click',e=>{const s=e.target.closest('[data-s]');if(s){e.preventDefault();document.getElementById(s.dataset.s).scrollIntoView({behavior:CALME?'auto':'smooth'});return}
- const a=e.target.closest('a[href^="#/"]');if(!a)return;clic=$('.cad',a)||(a.closest('#une')?vues.lastElementChild:null);
- const h=a.getAttribute('href');if(h===location.hash||(h==='#/'&&!location.hash)){e.preventDefault();const t=h.split('/')[1];(document.getElementById(t)||document.body).scrollIntoView({behavior:CALME?'auto':'smooth'})}});
+const acc=$('#accueil'),page=$('#page');let clic=null,ypos=0,avant='';const ANCRES=['carte','villes','articles','preparer'];
+const vers=(e,doux)=>e.scrollIntoView({behavior:doux&&!CALME?'smooth':'auto'});
+document.addEventListener('click',e=>{const s=e.target.closest('[data-s]');if(s){e.preventDefault();vers(document.getElementById(s.dataset.s),1);return}
+ const a=e.target.closest('a[href^="#/"]');if(!a)return;clic=$('.cad',a);const h=a.getAttribute('href'),t=h.split('/')[1];
+ if(!acc.hidden&&(ANCRES.includes(t)||h==='#/')){e.preventDefault();history.replaceState(null,'',h);if(h==='#/')scrollTo({top:0,behavior:CALME?'auto':'smooth'});else vers(document.getElementById(t),1)}});
 let so,bo;function suivre(){so&&so.disconnect();bo&&bo.disconnect();const l=$$('.som a',page);
  if(l.length){so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)l.forEach(a=>a.classList.toggle('ici',a.dataset.s===e.target.id))}),{rootMargin:'-15% 0px -70% 0px'});l.forEach(a=>so.observe(document.getElementById(a.dataset.s)))}
- const b=$('.barre',page);if(b){const vu=new Set;bo=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vu.add(e.target):vu.delete(e.target));b.classList.toggle('la',!vu.size)});[$('.ouv',page),$('.resa',page),$('.suite',page),$('footer')].forEach(e=>bo.observe(e))}}
+ const b=$('.barre',page);if(b){const vu=new Set;bo=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vu.add(e.target):vu.delete(e.target));b.classList.toggle('la',!vu.size)});[$('.faits',page),$('.resa',page),$('.suite',page),$('footer')].forEach(e=>bo.observe(e))}}
 function rendre(){const[,t,id]=location.hash.split('/'),y=scrollY,p=t==='ville'&&V[id]?pVille(id):t==='article'&&A[id]?pArt(id):t==='credits'?pCred():'';
- const aller=()=>{if(avant==='accueil')ypos=y;$('#tete').classList.remove('blanc');document.body.dataset.p=p?t:'accueil';const R=document.documentElement.style;
-  if(!p){acc.hidden=false;page.hidden=true;page.innerHTML='';document.title='Ahorita Mexique : le Mexique, ville par ville';R.setProperty('--tete',P[cour].c);R.setProperty('--tete-t',P[cour].t);ajuster();
-   if(['villes','articles','preparer'].includes(t))document.getElementById(t).scrollIntoView();else scrollTo(0,ypos);ypos=0;avant='accueil';return}
-  page.innerHTML=p;poser(page);document.title=(t==='ville'?`${V[id].n} : que faire, quand partir`:t==='article'?A[id].t:'Crédits photo')+' | Ahorita Mexique';
-  R.setProperty('--tete',t==='ville'?P[id].c:'#fff');R.setProperty('--tete-t',t==='ville'?P[id].t:'#000');
-  acc.hidden=true;page.hidden=false;avant='page';scrollTo(0,0);suivre();$('h1',page).focus({preventScroll:true})};
+ const aller=()=>{if(avant==='accueil')ypos=y;document.body.dataset.p=p?t:'accueil';
+  if(!p){acc.hidden=false;page.hidden=true;page.innerHTML='';document.title='Ahorita Mexique : le Mexique, ville par ville';if(ANCRES.includes(t))vers(document.getElementById(t));else scrollTo(0,ypos);ypos=0;avant='accueil';defile();return}
+  page.innerHTML=p;document.title=(t==='ville'?`${V[id].n} : que faire, quand partir`:t==='article'?A[id].t:'Crédits photo')+' | Ahorita Mexique';
+  page.classList.toggle('entre',!!avant);acc.hidden=true;page.hidden=false;avant='page';scrollTo(0,0);suivre();defile();$('h1',page).focus({preventScroll:true})};
  const c=clic;clic=null;
- if(document.startViewTransition&&!CALME&&avant){const ech=x=>$$('.tu').forEach(t=>{if(x)t.style.viewTransitionName='none'});ech(1);if(c)c.style.viewTransitionName='photo';
-  const tr=document.startViewTransition(()=>{if(c)c.style.viewTransitionName='';aller();const g=!page.hidden&&$('.grande',page);if(g&&c)g.style.viewTransitionName='photo'});tr.ready.catch(()=>{});tr.finished.finally(()=>{$$('.grande').forEach(g=>g.style.viewTransitionName='');$$('#gal .tu').forEach(t=>t.style.viewTransitionName='v-'+t.hash.split('/')[2])})}
+ if(document.startViewTransition&&!CALME&&avant){if(c)c.style.viewTransitionName='photo';
+  const tr=document.startViewTransition(()=>{if(c)c.style.viewTransitionName='';aller();const g=!page.hidden&&$('.grande',page);if(g&&c)(g.closest('.lire')?$('img',g):g).style.viewTransitionName='photo'});tr.ready.catch(()=>{});tr.finished.finally(()=>$$('.grande,.grande img').forEach(g=>g.style.viewTransitionName=''))}
  else aller()}
-/* l’en-tête prend la couleur de la ville, puis redevient blanc */
-const tete=$('#tete');addEventListener('scroll',()=>{const o=$('.ouv',page)||(!acc.hidden&&une);tete.classList.toggle('blanc',!!o&&o.getBoundingClientRect().bottom<tete.offsetHeight)},{passive:true});
-/* l’heure de Mexico */
-const heure=()=>{const t=new Intl.DateTimeFormat('fr-FR',{timeZone:'America/Mexico_City',hour:'numeric',minute:'2-digit'}).format(),[h,m]=t.split(':');$('#heure').textContent=`Il est ${+h} h ${m} à Mexico`;$$('.ho').forEach(e=>e.style.transform=`rotate(${(h%12)*30+m/2}deg)`);$$('.mi').forEach(e=>e.style.transform=`rotate(${m*6}deg)`)};
-heure();setInterval(heure,15000);
-montrer('guadalajara',1);galerie();poser();addEventListener('hashchange',rendre);rendre();
-document.fonts.ready.then(ajuster);addEventListener('resize',ajuster);
-/* photos voisines prêtes avant le premier survol */
-addEventListener('load',()=>setTimeout(()=>TOUR.forEach(k=>{const i=new Image;i.src=MOB.matches&&SRC[k][1]?SRC[k][1]:SRC[k][0]}),1200));
+choisir('puerto');filtrer();addEventListener('hashchange',rendre);rendre();
 </script></body></html>

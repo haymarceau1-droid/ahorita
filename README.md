@@ -16,15 +16,16 @@ Travailler dans `src/`, puis lancer `python3 build.py` pour régénérer `index.
 | --- | --- |
 | `src/data.js` | Liens de réservation (`LIENS`) et guides des 12 villes |
 | `src/articles.js` | Articles et questions pratiques |
-| `src/photos.js` | Couleur, légende, auteur et licence de chaque photo |
-| `src/carte.js` | Contours des États et position des villes |
+| `src/photos.js` | Teinte d'attente, légende, auteur et licence de chaque photo |
+| `src/carte.js` | Position des villes sur la carte |
 | `src/app.js` | Carte, galerie, navigation et pages |
 | `src/style.css` | Styles |
-| `photos/` | Photos, en grand (`ville.jpg`) et en 860 px (`ville-m.jpg`) |
+| `photos/` | Photos WebP, en grand (`ville.webp`) et en 760 px (`ville-m.webp`), carte en relief et volcan de l'accueil |
 
 ### Remplacer une photo
 
-Déposer `photos/ville.jpg` et `photos/ville-m.jpg`, puis mettre à jour l'entrée dans `src/photos.js` : couleur (`c`), couleur du texte (`t`), légende (`l`), dimensions (`w`, `h`), auteur et licence.
+Déposer `photos/ville.webp` et `photos/ville-m.webp`, puis mettre à jour l'entrée dans `src/photos.js` : teinte (`c`), légende (`l`), dimensions (`w`, `h`), fichier d'origine (`f`), auteur (`a`) et licence (`li`). Le cadrage se règle dans `FOC`, au début de `src/app.js`.
+Toutes les photos partagent le même étalonnage (lumière basse, ombres froides, couleurs retenues) : garder ce rendu pour les nouvelles.
 
 ## À faire avant l'ouverture au public
 
@@ -36,4 +37,4 @@ Déposer `photos/ville.jpg` et `photos/ville-m.jpg`, puis mettre à jour l'entr�
 ## Crédits
 
 Photos : Wikimedia Commons, licences CC BY et CC BY-SA. Auteurs et liens sur la page « Crédits photo » du site, à conserver.
-Contour du Mexique : Datamaps (MIT). Polices : Archivo et Source Serif 4 (licence OFL, voir `src/polices/`).
+Relief de la carte : Natural Earth, domaine public. Contour du Mexique : Datamaps (MIT). Police : Hanken Grotesk (licence OFL, voir `src/polices/`).

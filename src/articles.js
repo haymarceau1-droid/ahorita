@@ -1,5 +1,5 @@
 const A={
-'cancun-playa-ou-tulum':{t:'Cancún, Playa del Carmen ou Tulum : où loger ?',s:'playa',v:['cancun','playa','tulum'],l:6,
+'cancun-playa-ou-tulum':{t:'Cancún, Playa del Carmen ou Tulum : où loger ?',s:'tulum',v:['cancun','playa','tulum'],l:6,
  d:'Les trois villes tiennent sur 130 km de côte. Plage, budget, transports : ce qui les sépare, et laquelle prendre.',
  h:()=>`
 <p class="chapo">Prenez Cancún pour un séjour court à la plage, Playa del Carmen si vous n’avez pas de voiture, Tulum pour les cénotes et les ruines. Si c’est votre premier voyage, choisissez Playa.</p>
@@ -46,7 +46,7 @@ ${RESA('monterrey')}
 <p>En mars, avril, octobre ou novembre. L’été est très chaud. En janvier, il peut faire froid plusieurs jours de suite : prenez une veste.</p>
 ${CAL('monterrey')}`,
  som:[['s1','Jour 1 : le centre'],['s2','Jour 2 : la montagne'],['s3','Jour 3 : Santiago'],['s4','Quand y aller']]},
-'quand-partir-au-mexique':{t:'Quand partir au Mexique, ville par ville',s:'puerto',v:['puerto','merida','lapaz'],l:4,
+'quand-partir-au-mexique':{t:'Quand partir au Mexique, ville par ville',s:'merida',v:['puerto','merida','lapaz'],l:4,
  d:'La saison sèche va de novembre à avril, avec de gros écarts d’une ville à l’autre. Le calendrier mois par mois.',
  h:()=>`
 <p class="chapo">Le Mexique a une saison sèche, de novembre à avril environ, et une saison des pluies le reste de l’année. Les dates varient selon la région : à Mérida, avril est déjà trop chaud, alors qu’à La Paz c’est l’un des meilleurs mois.</p>
