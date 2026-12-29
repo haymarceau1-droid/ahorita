@@ -69,7 +69,7 @@ const ouvrir=o=>{menu.hidden=!o;bm.setAttribute('aria-expanded',o);bm.textConten
 bm.onclick=()=>ouvrir(menu.hidden);menu.addEventListener('click',e=>{if(e.target.closest('a'))ouvrir(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){ouvrir(false);bm.focus()}});
 
 /* ---------- Navigation ---------- */
-let viser='';const ANCRES=['carte','villes','preparer'],memo={};let ici=null;history.scrollRestoration='manual';
+let viser='';const ANCRES=['carte','preparer'],memo={};let ici=null;history.scrollRestoration='manual';
 const vers=(e,doux)=>e.scrollIntoView({behavior:doux&&!CALME?'smooth':'auto'});
 /* route courante : #/… dans l’aperçu, la vraie adresse sur le site */
 const lireRoute=()=>{if(SEUL)return location.hash.slice(2);const c=location.href.startsWith(RACINE)?location.href.slice(RACINE.length).split(/[?#]/)[0].replace(/index\.html$/,'').replace(/\/$/,''):'';return c.replace(/^villes\//,'ville/').replace(/^articles\//,'article/').replace(/^voyages\//,'voyage/')||location.hash.slice(1)};
@@ -83,7 +83,7 @@ let so,bo;function suivre(){so&&so.disconnect();bo&&bo.disconnect();const l=$$('
  const b=$('.barre',page);if(b){const vu=new Set;bo=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vu.add(e.target):vu.delete(e.target));b.classList.toggle('la',!vu.size)});[$('.faits',page),$('#dormir',page),$('.suite',page),$('footer')].filter(Boolean).forEach(e=>bo.observe(e))}}
 function rendre(retour){const r=lireRoute(),p=PAGE(r);if(!p&&!acc){location.reload();return}
  const premier=ici===null,deja=premier&&p&&page.firstElementChild;
- const poser=()=>{document.body.dataset.p=p?p.type:'accueil';$$('#tete nav a').forEach(a=>a.toggleAttribute('aria-current',!!p&&(a.dataset.r==='articles'&&/^article/.test(r))||(a.dataset.r==='voyages'&&/^voyage/.test(r))));
+ const poser=()=>{document.body.dataset.p=p?p.type:'accueil';$$('#tete nav a').forEach(a=>a.toggleAttribute('aria-current',!!p&&(a.dataset.r==='articles'&&/^article/.test(r))||(a.dataset.r==='voyages'&&/^voyage/.test(r))||(a.dataset.r==='villes'&&/^ville/.test(r))));
   document.title=p?p.titre:ACC;
   if(!p){acc.hidden=false;page.hidden=true;page.innerHTML='';ici=r;if(ANCRES.includes(r)&&retour!==true)vers(document.getElementById(r));else scrollTo(0,memo['']||memo[r]||0);ici='';defile();document.dispatchEvent(new Event('page'));return}
   if(!deja)page.innerHTML=L(p.html());animer(page);if(p.type==='articles'&&rub)trier(rub);
@@ -97,7 +97,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 const animer=r=>$$('h2:not(.lv h2),.trace,.plat .cad,.tu .cad,.ar .cad,#wabi,.cal,.loc,.cote,.grille,.resa',r).forEach(e=>{if(e.tagName==='H2'&&!e.firstElementChild)e.innerHTML=`<span>${e.innerHTML}</span>`;CALME?e.classList.add('vu'):io.observe(e)});
 document.addEventListener('touchstart',()=>{},{passive:true});
 if(acc){choisir('puerto');filtrer();animer(acc)}
-io.observe($('.terre-nuit'));
+io.observe($('.terre-nuit'));io.observe($('.oswald'));
 /* « Retour » : on revient là où on était */
 if(SEUL){let nav=false;document.addEventListener('click',()=>{nav=true;setTimeout(()=>nav=false,60)},true);addEventListener('hashchange',()=>rendre(!nav))}else addEventListener('popstate',()=>rendre(true));
 

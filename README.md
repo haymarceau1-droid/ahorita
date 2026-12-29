@@ -83,3 +83,10 @@ Les adresses gardées sont enregistrées dans le navigateur (`localStorage`). L'
 
 Photos : Wikimedia Commons, licences CC BY et CC BY-SA. Auteurs et liens sur la page « Crédits photo » du site, à conserver.
 Relief de la carte : Natural Earth, domaine public. Contour du Mexique : Datamaps (MIT). Police : Hanken Grotesk (licence OFL, voir `src/polices/`).
+
+## Liens internes
+
+- `src/liens.js` relie les textes entre eux : la première fois qu'une page parle d'un sujet traité ailleurs, le mot devient un lien. Un sujet n'est lié qu'une fois par page. Pour en ajouter un : une ligne dans `SUJETS`.
+- « Où aller ensuite » reprend les trajets des voyages (`src/voyages.js`), avec leur durée.
+- `villes/` regroupe les villes, les voyages et les articles par région. Les textes des régions sont dans `REGIONS`.
+- Un nouvel article ou un nouveau voyage apparaît tout seul dans ces listes, selon ses villes.
