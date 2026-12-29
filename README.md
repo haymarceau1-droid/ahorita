@@ -4,7 +4,7 @@ Site **Ahorita Mexique** : guides de voyage au Mexique, ville par ville.
 
 ## Mise en ligne
 
-Site statique, sans étape de build sur le serveur. Doivent être en ligne : `index.html`, `articles/`, `villes/`, `credits/`, `site.css`, `site.js`, `favicon.svg`, `photos/` et `src/polices/`.
+Site statique, sans étape de build sur le serveur. Doivent être en ligne : `index.html`, `articles/`, `villes/`, `credits/`, `site.css`, `site.js`, `favicon.svg`, `logos/`, `photos/` et `src/polices/`.
 Sur Cloudflare Pages : aucune commande de build, dossier de sortie `/`.
 
 ## Modifier le site
@@ -41,6 +41,7 @@ Ajouter une entrée dans `src/articles.js`, sur le modèle des autres. Sa page, 
 | `src/carte.js` | Position des villes sur la carte |
 | `src/app.js` | Carte, filtres, animations et navigation |
 | `src/style.css` | Styles |
+| `logos/` | Logos des partenaires : `booking.svg`, `getyourguide.svg`. Déposer `discovercars.svg` suffit pour l'afficher |
 | `photos/` | Photos WebP, en grand (`photo.webp`) et en 760 px (`photo-m.webp`), carte en relief et volcan de l'accueil |
 
 ### Remplacer une photo
@@ -52,6 +53,7 @@ Toutes les photos partagent le même étalonnage (lumière basse, ombres froides
 
 - Ajouter l'identifiant affilié Booking dans `LIENS.fiche` (`src/data.js`) : il s'applique à tous les hôtels.
 - Vérifier que chaque adresse de `src/adresses.js` est toujours ouverte.
+- Une fois accepté dans chaque programme, remplacer les fichiers de `logos/` par ceux du kit officiel. Discover Cars exige un accord écrit pour son logo.
 - Remplacer les adresses de `LIENS` par les liens affiliés.
 - Relire les textes et les périodes conseillées.
 - Renseigner `SITE` dans `build.mjs`.
