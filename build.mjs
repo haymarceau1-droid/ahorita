@@ -5,12 +5,12 @@ import {dirname,join} from 'node:path';import {fileURLToPath} from 'node:url';
 const SITE=process.env.SITE||'';     // une fois le domaine en ligne : 'https://ahoritamexique.fr' (sans / à la fin)
 const R=dirname(fileURLToPath(import.meta.url)),src=f=>lire0(join(R,'src',f),'utf8'),ecrire=(f,t)=>{const p=join(R,f);mkdirSync(dirname(p),{recursive:true});writeFileSync(p,t)};
 const uri=(p,t)=>`data:${t};base64,`+lire0(join(R,p)).toString('base64');
-const HORS=['carte','volcan','fumee','silla','nuages'],photos=readdirSync(join(R,'photos')).filter(f=>f.endsWith('.webp')&&!f.endsWith('-m.webp')).map(f=>f.slice(0,-5)).filter(k=>!HORS.includes(k)).sort();
+const HORS=['carte','volcan','fumee','silla','nuages','nuit'],photos=readdirSync(join(R,'photos')).filter(f=>f.endsWith('.webp')&&!f.endsWith('-m.webp')).map(f=>f.slice(0,-5)).filter(k=>!HORS.includes(k)).sort();
 /* logos des partenaires : tout fichier logos/<partenaire>.svg est affiché, sinon le nom seul */
 const logos=seul=>`const LOGOS=${JSON.stringify(Object.fromEntries(readdirSync(join(R,'logos')).filter(f=>f.endsWith('.svg')).sort().map(f=>[f.slice(0,-4),seul?uri('logos/'+f,'image/svg+xml'):'logos/'+f])))};\n`;
 const DONNEES=['data.js','adresses.js','photos.js','carte.js','questions.js','voyages.js','articles.js','pages.js'].map(src).join('\n');
 const tete=seul=>logos(seul)+photosDe(seul),photosDe=seul=>{if(seul)return`const SEUL=true,CARTE=${JSON.stringify(uri('photos/carte-m.webp','image/webp'))},CARTEG=CARTE,SRC=Object.fromEntries(Object.entries(${JSON.stringify(Object.fromEntries(photos.map(k=>[k,uri(`photos/${k}-m.webp`,'image/webp')])))}).map(([k,v])=>[k,[v,v]]));\n`;const l=n=>seul?uri(`photos/${n}.webp`,'image/webp'):`photos/${n}.webp`;return`const SEUL=${seul},CARTE=${JSON.stringify(l('carte-m'))},CARTEG=${JSON.stringify(l('carte'))},SRC=${JSON.stringify(Object.fromEntries(photos.map(k=>[k,[l(k),l(k+'-m')]])))};\n`};
-const gabarits=seul=>new Function(tete(seul)+DONNEES+';return{L,PAGE,ROUTES,FENTES,CHEMIN,pMenu,P,A,T,V,PREP,NOM,ACC,D,VOIT,LIENS,OU,ORDRE,LIEUX,MOY,questions,bons,moisV,villesV,NOMP}')();
+const gabarits=seul=>new Function(tete(seul)+DONNEES+';return{L,PAGE,ROUTES,FENTES,CHEMIN,pMenu,pFeux,P,A,T,V,PREP,NOM,ACC,D,VOIT,LIENS,OU,ORDRE,LIEUX,MOY,questions,bons,moisV,villesV,NOMP}')();
 const css=seul=>`@font-face{font-family:'Hanken Grotesk';src:url(${seul?uri('src/polices/hanken-grotesk.woff2','font/woff2'):'src/polices/hanken-grotesk.woff2'}) format('woff2');font-weight:100 900;font-display:swap}`+src('style.css').replace('/*NUAGES*/',seul?uri('photos/nuages.webp','image/webp'):'photos/nuages.webp');
 const attr=t=>t.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
 function page(r,seul){const G=gabarits(seul),p=PAGEde(G,r),l=n=>seul?uri(`photos/${n}.webp`,'image/webp'):`photos/${n}.webp`;
@@ -18,10 +18,10 @@ function page(r,seul){const G=gabarits(seul),p=PAGEde(G,r),l=n=>seul?uri(`photos
  let h=src('index.src.html');if(p)h=h.replace(/<!--A-->[\s\S]*<!--\/A-->/,'');
  const url=abs(G.CHEMIN(r).replace('./','')),img=(p&&p.photo)||'accueil',meta=seul?'':enTete(G,r,p,{titre,desc,url,img});
  const m={'<!--BASE-->':seul?'':`<base href="${prof||'./'}">`,'<!--TITRE-->':titre,'<!--DESC-->':attr(desc),'<!--TYPE-->':p?p.type:'accueil','<!--CACHE-->':p?'':' hidden','<!--PAGE-->':p?p.html():'','<!--A-->':'','<!--/A-->':'',
-  '/*FAVICON*/':seul?uri('favicon.svg','image/svg+xml'):'favicon.svg','/*SILLA-M*/':l('silla-m'),'/*SILLA*/':l('silla'),'/*CARTE*/':l('carte-m'),'/*CARTE-SET*/':seul?'':'photos/carte-m.webp 1240w, photos/carte.webp 2496w'};
+  '/*FAVICON*/':seul?uri('favicon.svg','image/svg+xml'):'favicon.svg','/*SILLA-M*/':l('silla-m'),'/*SILLA*/':l('silla'),'/*MER*/':seul?uri('photos/mer.svg','image/svg+xml'):'photos/mer.svg','/*NUIT-M*/':l('nuit-m'),'/*NUIT-SET*/':seul?'':' srcset="photos/nuit-m.webp 1240w, photos/nuit.webp 2080w" sizes="(max-width:999px) 104vw, 82vw"','/*CARTE*/':l('carte-m'),'/*CARTE-SET*/':seul?'':'photos/carte-m.webp 1240w, photos/carte.webp 2496w'};
  for(const[a,b]of Object.entries(m))h=h.replaceAll(a,()=>b);
  const fente=(id,t)=>{h=h.replace(new RegExp(`(<[a-z]+ (?:id|class)="${id}"[^>]*>)(?=</)`),(_,o)=>o+t)};
- fente('vs',G.pMenu());if(!p&&!seul)for(const[k,f]of Object.entries(G.FENTES))fente(k,f());
+ fente('vs',G.pMenu());fente('feux',G.pFeux());if(!p&&!seul)for(const[k,f]of Object.entries(G.FENTES))fente(k,f());
  h=G.L(h);if(seul)h=h.replace(/<link rel="preload"[^>]*>/,'');
  return h.replace('<!--TETE-->',()=>meta+(seul?`<style>${css(true)}</style>`:'<link rel="stylesheet" href="site.css">')).replace('<!--PIED-->',()=>seul?`<script>${tete(true)+DONNEES+'\n'+src('app.js')+'\n'+src('fiesta.js')}</script>`:'<script src="site.js" defer></script>')}
 /* ---------- Référencement ---------- */

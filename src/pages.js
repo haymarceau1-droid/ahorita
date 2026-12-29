@@ -164,4 +164,6 @@ function PAGE(r){const[t,id]=r.split('/');
  if(t==='credits')return{type:'credits',titre:`Crédits photo | ${NOM}`,desc:'Auteurs et licences des photos du site.',html:pCred};
  return null}
 const ROUTES=()=>['voyages',...tours.map(i=>'voyage/'+i),'articles',...ids.map(i=>'article/'+i),...ORDRE.map(k=>'ville/'+k),'carnet','a-propos','conditions','credits'];
-const FENTES={voys:pVoy,tables:pTable,points:pPoints,fiches:pFiches,arts:pArts,gal:pGal,faq:pFaq,wabi:()=>IMG('wabi','(max-width:999px) 110vw, 50vw')+`<figcaption>${P.wabi.l}</figcaption>`,fin:()=>IMG('veracruz','100vw')};
+const FENTES={voys:pVoy,tables:pTable,points:pPoints,fiches:pFiches,arts:pArts,gal:pGal,faq:pFaq,wabi:()=>IMG('wabi','(max-width:999px) 110vw, 50vw')+`<figcaption>${P.wabi.l}</figcaption>`};
+/* pied de page : une lumière par ville */
+const pFeux=()=>TOUR.map((k,i)=>`<a href="#/ville/${k}" class="${ANC[k]||''}" style="${lieu(k)};--i:${i};${co(V[k].r)}"><i></i><span>${V[k].n}</span></a>`).join('');

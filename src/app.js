@@ -9,13 +9,12 @@ const remplir=(e,f)=>{if(e&&!e.firstElementChild)e.innerHTML=L(f())};
 /* ---------- Défilement ---------- */
 const mot=$('.mot');
 const defile=()=>{const y=scrollY;if(acc&&!acc.hidden&&y<innerHeight&&!CALME)mot.style.transform=`translateY(${y*.42}px)`;if(acc)$('#une').classList.toggle('dort',y>innerHeight*.9);const f=$('.feuille',acc&&!acc.hidden?acc:page);tete.classList.toggle('plein',!f||f.getBoundingClientRect().top<tete.offsetHeight*.6);
- if(!CALME&&acc&&!acc.hidden){const b=$('#fin').getBoundingClientRect();if(b.top<innerHeight)$('#fin img').style.transform=`translateY(${(Math.min(1,Math.max(0,(innerHeight-b.top)/(innerHeight+b.height)))*13-13).toFixed(2)}%)`}
  const c=$('.corps',page);if(c){const b=c.getBoundingClientRect();tete.style.setProperty('--lu',Math.min(1,Math.max(0,(innerHeight*.6-b.top)/b.height)).toFixed(4))}};
 addEventListener('scroll',()=>requestAnimationFrame(defile),{passive:true});
 
 /* ---------- Accueil ---------- */
 const points=$('#points'),fiches=$('#fiches'),gal=$('#gal');let cour=null,auto=0;
-if(acc){Object.keys(FENTES).forEach(k=>remplir($('#'+k),FENTES[k]));$('#fin img').style.objectPosition='';
+if(acc){Object.keys(FENTES).forEach(k=>remplir($('#'+k),FENTES[k]));
 var heure=()=>{const[h,m]=new Intl.DateTimeFormat('fr-FR',{timeZone:'America/Mexico_City',hour:'numeric',minute:'2-digit'}).format().split(':');$('#heure').innerHTML=`Il est ${+h} <i>h</i> ${m} à Mexico`};heure();setInterval(heure,15000);
 }
 const fi=k=>$(`.fi[data-k=${k}]`);
@@ -65,7 +64,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.rub button');if
  if(navigator.share)navigator.share({title:$('h1',page).textContent,url:u}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>dit('Lien copié'),()=>dit('Copie impossible'));else dit('Copie impossible')});
 
 /* ---------- Menu ---------- */
-const menu=$('#menu'),bm=$('#bm');remplir($('#menu .vs'),pMenu);
+const menu=$('#menu'),bm=$('#bm');remplir($('#menu .vs'),pMenu);remplir($('.feux'),pFeux);
 const ouvrir=o=>{menu.hidden=!o;bm.setAttribute('aria-expanded',o);bm.textContent=o?'Fermer':'Menu';document.body.classList.toggle('ouvert',o);document.body.style.overflow=o?'hidden':'';if(o&&!CALME)menu.animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0)'}],{duration:480,easing:'cubic-bezier(.2,.75,.15,1)'})};
 bm.onclick=()=>ouvrir(menu.hidden);menu.addEventListener('click',e=>{if(e.target.closest('a'))ouvrir(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){ouvrir(false);bm.focus()}});
 
@@ -98,6 +97,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 const animer=r=>$$('h2:not(.lv h2),.trace,.plat .cad,.tu .cad,.ar .cad,#wabi,.cal,.loc,.cote,.grille,.resa',r).forEach(e=>{if(e.tagName==='H2'&&!e.firstElementChild)e.innerHTML=`<span>${e.innerHTML}</span>`;CALME?e.classList.add('vu'):io.observe(e)});
 document.addEventListener('touchstart',()=>{},{passive:true});
 if(acc){choisir('puerto');filtrer();animer(acc)}
+io.observe($('.terre-nuit'));
 /* « Retour » : on revient là où on était */
 if(SEUL){let nav=false;document.addEventListener('click',()=>{nav=true;setTimeout(()=>nav=false,60)},true);addEventListener('hashchange',()=>rendre(!nav))}else addEventListener('popstate',()=>rendre(true));
 
