@@ -37,7 +37,7 @@ const MOTSH={mexico:'Un ajolote de Xochimilco',vallarta:'¡Ballena!',playa:'Elle
 let vio;function inviter(){$$('.hote').forEach(h=>h.remove());vio&&vio.disconnect();const r=ici||'',[t,k]=r.split('/'),q=t==='ville'?k:/^voyage/.test(t)?'bus':t==='article'?jeu(A[k].v):t==='carnet'||t==='a-propos'||t==='perdu'?'monterrey':'';if(!HOTE[q])return;
  const[vb,d,passe]=HOTE[q],[, ,w,h]=vb.split(' '),e=document.createElement('div');e.className='hote'+(passe?' passe':'');e.dataset.h=q;e.setAttribute('aria-hidden','true');e.style.cssText=`--l:${Math.min(92,w*.72)}px;--h:${(Math.min(92,w*.72)*h/w).toFixed(0)}px`;e.innerHTML=`<svg viewBox="${vb}">${d}</svg>`;$('footer').append(e);
  e.addEventListener('click',()=>{const s=$('svg',e),b=s.getBoundingClientRect();dire(MOTSH[q],Math.min(innerWidth-120,Math.max(120,b.left+b.width/2)),b.top-14);if(!CALME)s.animate([{translate:'0 0'},{translate:'0 -14px'},{translate:'0 0'},{translate:'0 -6px'},{translate:'0 0'}],{duration:620,easing:'ease-out'})});
- vio=new IntersectionObserver(es=>{if(es[0].isIntersecting){e.classList.add('la');vio.disconnect()}},{rootMargin:'0px 0px -60px 0px'});vio.observe($('.pied'))}
+ vio=new IntersectionObserver(es=>{if(es[0].isIntersecting){e.classList.add('la');vio.disconnect()}},{rootMargin:'0px 0px -60px 0px'});vio.observe($('.mex'))}
 
 /* ---------- Drapeaux : deux emplacements tirés au sort à chaque page ---------- */
 let dio;function pavoiser(){dio&&dio.disconnect();$$('.dr:not(.cime,.pt)').forEach(d=>d.remove());const R=acc&&!acc.hidden?acc:page,L=$$(MOB.matches?'.resa,.pont,.lieu,.ess,.recu':'.resa,.pont,.lieu,.ess,.recu,#gal .tu,#tables .tu,#arts .ar:not(:first-child),.liste .ar:not(:first-child)',R).filter(e=>!e.hidden&&!e.closest('.resa .pont')&&!e.matches('.resa .pont'));

@@ -1471,6 +1471,15 @@ document.addEventListener('page',compteG);compteG();
 document.addEventListener('click',e=>{const g=e.target.closest('.cu-g');if(g){const i=g.dataset.pl;goutes=goutes.includes(i)?goutes.filter(x=>x!==i):[...goutes,i];try{localStorage.setItem('plats',JSON.stringify(goutes))}catch{}compteG();return}
  const f=e.target.closest('[data-cu]');if(f){const k=f.dataset.cu;$$('[data-cu]').forEach(x=>x.setAttribute('aria-pressed',x===f));$$('.cu-r li[data-t]').forEach(l=>l.hidden=!!k&&!l.dataset.t.split(' ').includes(k));$$('.cu-r[id]').forEach(s=>s.hidden=!$('li:not([hidden])',s))}});
 
+/* ---------- Pied de page : la carte s'allume selon le mois ----------
+   Trois états, tirés des notes de data.js : 2 brille (meilleure période), 1 reste allumé (possible), 0 s'éteint (à éviter). */
+(()=>{const S=$('#saison'),F=$$('.feux a').map((a,i)=>[a,V[TOUR[i]]]),MOTN=['zéro','une','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze'],maj=t=>t[0].toUpperCase()+t.slice(1);
+ const avec=(m,n)=>F.filter(([,v])=>+v.m[m]===n),N=MOIS.map((_,m)=>[1,2].map(n=>avec(m,n).length));
+ const dire=m=>{const[p,b]=N[m],reste=`${MOTN[p]} ${b?'autres ':'villes '}restent possibles`;return b>2?`${maj(MOTN[b])} villes sont à leur meilleure période.`:b?`${avec(m,2).map(([,v])=>v.n).join(' et ')} ${b>1?'sont à leur':'est à sa'} meilleure période, ${reste}.`:`Pas de mois idéal, mais ${reste}.`};
+ S.innerHTML=`<p class="q">Où aller en <b></b> ?</p><div class="ans" role="group" aria-label="Choisir un mois">${MOIS.map((m,i)=>`<button type="button" data-m="${i}" aria-label="${m}" style="--n:${(N[i][0]+2*N[i][1])/24}"><i></i>${m[0].toUpperCase()}</button>`).join('')}</div><p class="rep" role="status"></p>`;
+ const mettre=m=>{$('b',S).textContent=MOIS[m];$('.rep',S).textContent=dire(m);$$('button',S).forEach((b,i)=>b.setAttribute('aria-pressed',i===m));F.forEach(([a,v])=>{a.classList.toggle('pale',+v.m[m]===0);a.classList.toggle('mi',+v.m[m]===1)})};
+ S.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)mettre(+b.dataset.m)});mettre(new Date().getMonth())})();
+
 /* ---------- Clins d'œil ----------
    Drapeaux qui se plantent, visiteurs au bord du pied de page, mots secrets dans la recherche.
    Rien n'est nécessaire à la lecture : on peut supprimer ce fichier sans rien casser. */
@@ -1510,7 +1519,7 @@ const MOTSH={mexico:'Un ajolote de Xochimilco',vallarta:'¡Ballena!',playa:'Elle
 let vio;function inviter(){$$('.hote').forEach(h=>h.remove());vio&&vio.disconnect();const r=ici||'',[t,k]=r.split('/'),q=t==='ville'?k:/^voyage/.test(t)?'bus':t==='article'?jeu(A[k].v):t==='carnet'||t==='a-propos'||t==='perdu'?'monterrey':'';if(!HOTE[q])return;
  const[vb,d,passe]=HOTE[q],[, ,w,h]=vb.split(' '),e=document.createElement('div');e.className='hote'+(passe?' passe':'');e.dataset.h=q;e.setAttribute('aria-hidden','true');e.style.cssText=`--l:${Math.min(92,w*.72)}px;--h:${(Math.min(92,w*.72)*h/w).toFixed(0)}px`;e.innerHTML=`<svg viewBox="${vb}">${d}</svg>`;$('footer').append(e);
  e.addEventListener('click',()=>{const s=$('svg',e),b=s.getBoundingClientRect();dire(MOTSH[q],Math.min(innerWidth-120,Math.max(120,b.left+b.width/2)),b.top-14);if(!CALME)s.animate([{translate:'0 0'},{translate:'0 -14px'},{translate:'0 0'},{translate:'0 -6px'},{translate:'0 0'}],{duration:620,easing:'ease-out'})});
- vio=new IntersectionObserver(es=>{if(es[0].isIntersecting){e.classList.add('la');vio.disconnect()}},{rootMargin:'0px 0px -60px 0px'});vio.observe($('.pied'))}
+ vio=new IntersectionObserver(es=>{if(es[0].isIntersecting){e.classList.add('la');vio.disconnect()}},{rootMargin:'0px 0px -60px 0px'});vio.observe($('.mex'))}
 
 /* ---------- Drapeaux : deux emplacements tirés au sort à chaque page ---------- */
 let dio;function pavoiser(){dio&&dio.disconnect();$$('.dr:not(.cime,.pt)').forEach(d=>d.remove());const R=acc&&!acc.hidden?acc:page,L=$$(MOB.matches?'.resa,.pont,.lieu,.ess,.recu':'.resa,.pont,.lieu,.ess,.recu,#gal .tu,#tables .tu,#arts .ar:not(:first-child),.liste .ar:not(:first-child)',R).filter(e=>!e.hidden&&!e.closest('.resa .pont')&&!e.matches('.resa .pont'));

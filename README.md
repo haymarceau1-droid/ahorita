@@ -96,6 +96,10 @@ Relief de la carte : Natural Earth, domaine public. Contour du Mexique : Datamap
 - La fenêtre (`src/ia.js`) s'ouvre une fois, à la première visite, après la réponse sur les cookies. « Avec une IA », dans le pied de page, la rouvre.
 - Le message est écrit dans `messageIA()`. Claude et ChatGPT le reçoivent par l'adresse ; Gemini ne le permet pas, il faut le coller. Il est copié dans tous les cas.
 
+## Pied de page
+
+- `src/pied.js` allume la carte selon le mois, d'après les notes de saison de `src/data.js`. Le mois en cours est choisi à l'ouverture.
+
 ## Motif de fond
 
 - Les grecques sont dans `src/style.css`, sous « Fond ». `stroke-opacity` règle leur force.
