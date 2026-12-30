@@ -41,7 +41,7 @@ document.addEventListener('change',e=>{if(e.target.id==='se-ch')etat(e.target.va
 
 /* ---------- Page Cuisine : la liste des plats goûtés reste dans le navigateur ---------- */
 let goutes=[];try{goutes=JSON.parse(localStorage.getItem('plats')||'[]')}catch{}
-const compteG=()=>{const n=$('#cu-n');if(n){const L=$$('[data-pl]',page);L.forEach(b=>b.setAttribute('aria-pressed',goutes.includes(b.dataset.pl)));const c=L.filter(b=>goutes.includes(b.dataset.pl)).length;n.textContent=c?`${c} goûté${c>1?'s':''} sur ${NPLATS}`:`${NPLATS} à goûter`}};
+const compteG=()=>{const n=$('#cu-n');if(n){const L=$$('.cu-g',page);L.forEach(b=>b.classList.toggle('ok',goutes.includes(b.dataset.pl)));const c=L.filter(b=>goutes.includes(b.dataset.pl)).length;n.textContent=c?`${c} goûté${c>1?'s':''} sur ${NPLATS}`:`${NPLATS} à goûter`}};
 document.addEventListener('page',compteG);compteG();
-document.addEventListener('click',e=>{const g=e.target.closest('.cu-g');if(g){const i=g.dataset.pl;goutes=goutes.includes(i)?goutes.filter(x=>x!==i):[...goutes,i];try{localStorage.setItem('plats',JSON.stringify(goutes))}catch{}compteG();return}
+document.addEventListener('click',e=>{const g=e.target.closest('.fp-g');if(g){const i=g.dataset.pl;goutes=goutes.includes(i)?goutes.filter(x=>x!==i):[...goutes,i];try{localStorage.setItem('plats',JSON.stringify(goutes))}catch{}compteG();g.setAttribute('aria-pressed',goutes.includes(i));return}
  const f=e.target.closest('[data-cu]');if(f){const k=f.dataset.cu;$$('[data-cu]').forEach(x=>x.setAttribute('aria-pressed',x===f));$$('.cu-r li[data-t]').forEach(l=>l.hidden=!!k&&!l.dataset.t.split(' ').includes(k));$$('.cu-r[id]').forEach(s=>s.hidden=!$('li:not([hidden])',s))}});

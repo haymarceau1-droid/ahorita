@@ -96,6 +96,16 @@ Relief de la carte : Natural Earth, domaine public. Contour du Mexique : Datamap
 - La fenêtre (`src/ia.js`) s'ouvre une fois, à la première visite, après la réponse sur les cookies. « Avec une IA », dans le pied de page, la rouvre.
 - Le message est écrit dans `messageIA()`. Claude et ChatGPT le reçoivent par l'adresse ; Gemini ne le permet pas, il faut le coller. Il est copié dans tous les cas.
 
+## Fiches des plats
+
+- `src/fiche.js` ouvre la fiche d'un plat. Son adresse est `cuisine/#plat-<nom>`, à partager telle quelle.
+- Photo d'un plat : déposer `photos/plat-<nom>.webp` (1200 px de large) et `photos/plat-<nom>-m.webp` (760 px), puis la décrire dans `src/photos.js` avec auteur et licence. Sans photo, la fiche prend la couleur de la région.
+- Les vignettes de la liste apparaissent dès que plus de la moitié des plats ont une photo.
+
+## Partager et lire avec une IA
+
+- `OUTILS()` dans `src/pages.js` affiche la barre. Le message envoyé à l'assistant est dans `messagePage()`, dans `src/ia.js`.
+
 ## Pied de page
 
 - `src/pied.js` allume la carte selon le mois, d'après les notes de saison de `src/data.js`. Le mois en cours est choisi à l'ouverture.
