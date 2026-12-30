@@ -91,6 +91,15 @@ Relief de la carte : Natural Earth, domaine public. Contour du Mexique : Datamap
 - `villes/` regroupe les villes, les voyages et les articles par région. Les textes des régions sont dans `REGIONS`.
 - Un nouvel article ou un nouveau voyage apparaît tout seul dans ces listes, selon ses villes.
 
+## Avec une IA
+
+- La fenêtre (`src/ia.js`) s'ouvre une fois, à la première visite, après la réponse sur les cookies. « Avec une IA », dans le pied de page, la rouvre.
+- Le message est écrit dans `messageIA()`. Claude et ChatGPT le reçoivent par l'adresse ; Gemini ne le permet pas, il faut le coller. Il est copié dans tous les cas.
+
+## Motif de fond
+
+- Les grecques sont dans `src/style.css`, sous « Fond ». `stroke-opacity` règle leur force.
+
 ## Cookies
 
 - La pyramide (`src/cookies.js`) demande l'accord du visiteur. Le choix est gardé six mois ; « Cookies », dans le pied de page, la rouvre.

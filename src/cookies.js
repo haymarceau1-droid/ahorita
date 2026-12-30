@@ -19,6 +19,6 @@ function pyramide(){if($('#ck'))return;const e=document.createElement('section')
  document.body.append(e);document.body.classList.add('ck-la');
  e.addEventListener('click',v=>{const b=v.target.closest('[data-ck]');if(!b)return;const ok=b.dataset.ck==='1',avant=choixC;choixC=ok;try{localStorage.setItem('cookies',JSON.stringify({v:VERSION,ok,d:Date.now()}))}catch{}
   document.body.classList.remove('ck-la');e.classList.add(ok?'mordu':'couche');$$('button',e).forEach(x=>x.disabled=true);setTimeout(()=>e.classList.add('part'),CALME?0:ok?620:480);setTimeout(()=>e.remove(),CALME?0:1350);
-  if(ok&&!avant)mesurer();else if(!ok&&avant&&MESURE.length)location.reload()})}
+  document.dispatchEvent(new Event('cookies'));if(ok&&!avant)mesurer();else if(!ok&&avant&&MESURE.length)location.reload()})}
 if(choixC===null)setTimeout(pyramide,CALME?0:1400);
 document.addEventListener('click',e=>{if(e.target.closest('#rk')){pyramide();$('#ck button').focus({preventScroll:true})}});
