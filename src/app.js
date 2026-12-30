@@ -74,7 +74,7 @@ matchMedia('(min-width:1000px)').addEventListener('change',e=>{if(e.matches&&!me
 let viser='';const ANCRES=['carte','preparer'],memo={};let ici=null;history.scrollRestoration='manual';
 const vers=(e,doux)=>e.scrollIntoView({behavior:doux&&!CALME?'smooth':'auto'});
 /* route courante : #/… dans l’aperçu, la vraie adresse sur le site */
-const lireRoute=()=>{if(SEUL)return location.hash.slice(2);const c=location.href.startsWith(RACINE)?location.href.slice(RACINE.length).split(/[?#]/)[0].replace(/index\.html$/,'').replace(/\/$/,''):'';return c.replace(/^villes\//,'ville/').replace(/^articles\//,'article/').replace(/^voyages\//,'voyage/')||location.hash.slice(1)};
+const lireRoute=()=>{if(SEUL)return location.hash.slice(2);const c=location.href.startsWith(RACINE)?location.href.slice(RACINE.length).split(/[?#]/)[0].replace(/index\.html$/,'').replace(/\/$/,''):'';return c.replace(/^villes\/(.+)$/,(_,s)=>'ville/'+(DESLUG[s]||s)).replace(/^articles\//,'article/').replace(/^voyages\//,'voyage/')||location.hash.slice(1)};
 function aller(r){memo[ici]=scrollY;if(r==='')memo['']=0;if(SEUL){if(location.hash==='#/'+r)rendre();else location.hash='#/'+r;return}const u=new URL(CHEMIN(r),RACINE);if(!PAGE(r)&&!acc){location.href=u;return}history.pushState(null,'',u);rendre()}
 document.addEventListener('click',e=>{const s=e.target.closest('[data-s]');if(s){e.preventDefault();const d=s.closest('details');if(d){d.classList.add('net');d.open=false;d.offsetHeight;d.classList.remove('net')}vers(document.getElementById(s.dataset.s),1);return}
  const a=e.target.closest('a[data-r]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;const r=a.dataset.r;e.preventDefault();rub=a.dataset.b||'';viser=a.dataset.vers||'';clic=$('.cad',a);

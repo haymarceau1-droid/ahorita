@@ -9,15 +9,15 @@ Textes réutilisables, y compris par les assistants IA, à deux conditions : cit
 ## Villes
 
 - [Cancún](villes/cancun/) : Une longue plage, un vrai centre-ville et le ferry pour Isla Mujeres. Meilleure période : décembre à avril.
-- [Playa del Carmen](villes/playa/) : On y fait tout à pied, et les bus desservent le reste de la côte. Meilleure période : décembre à avril.
+- [Playa del Carmen](villes/playa-del-carmen/) : On y fait tout à pied, et les bus desservent le reste de la côte. Meilleure période : décembre à avril.
 - [Tulum](villes/tulum/) : Des ruines au bord d’une falaise et des cénotes à quelques kilomètres. Meilleure période : décembre à avril.
 - [Mérida](villes/merida/) : La capitale du Yucatán, pour sa cuisine et les sites mayas autour. Meilleure période : novembre à février.
 - [Mexico](villes/mexico/) : Des musées, des tacos et 2 200 mètres d’altitude. Meilleure période : novembre à avril.
 - [Oaxaca](villes/oaxaca/) : Le mole, le mezcal et les villages d’artisans de la vallée. Meilleure période : octobre à mars.
-- [Puerto Escondido](villes/puerto/) : Du surf à Zicatela, de la baignade à Carrizalillo. Meilleure période : novembre à avril.
-- [Puerto Vallarta](villes/vallarta/) : Une vieille ville pavée, une grande baie, des baleines en hiver. Meilleure période : novembre à avril.
+- [Puerto Escondido](villes/puerto-escondido/) : Du surf à Zicatela, de la baignade à Carrizalillo. Meilleure période : novembre à avril.
+- [Puerto Vallarta](villes/puerto-vallarta/) : Une vieille ville pavée, une grande baie, des baleines en hiver. Meilleure période : novembre à avril.
 - [Guadalajara](villes/guadalajara/) : Le mariachi, Tlaquepaque et les distilleries de Tequila. Meilleure période : octobre à avril.
-- [La Paz](villes/lapaz/) : Des requins-baleines, des îles désertes et des plages en eau basse. Meilleure période : mars à mai, octobre et novembre.
+- [La Paz](villes/la-paz/) : Des requins-baleines, des îles désertes et des plages en eau basse. Meilleure période : mars à mai, octobre et novembre.
 - [Veracruz](villes/veracruz/) : Un port, du café au lait et du danzón sur la place. Meilleure période : mars et avril.
 - [Monterrey](villes/monterrey/) : Des montagnes, une ancienne aciérie et de la viande grillée. Meilleure période : mars et avril, octobre et novembre.
 

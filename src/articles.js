@@ -288,7 +288,7 @@ ${HOT('tulum')}
 <h2 id="s6">Pour dix jours</h2>
 <p>Une nuit à Cancún si votre vol arrive tard, cinq à Playa, trois à Tulum. Vous ne changez d’hôtel que deux fois.</p>`,
  som:[['s1','Les distances'],['s2','Le comparatif'],['s3','Cancún'],['s4','Playa del Carmen'],['s5','Tulum'],['s6','Pour dix jours']]},
-'monterrey-en-3-jours':{r:'Itinéraires',p:'2026-12-29',
+'monterrey-en-3-jours':{r:'Itinéraires',ti:'Monterrey en 3 jours : itinéraire, montagne et cascade',p:'2026-12-29',
  e:['Un jour pour le centre et Fundidora, un pour la montagne, un pour Santiago','Tout se fait en VTC, sauf si vous enchaînez Santiago et La Huasteca','À faire en mars, avril, octobre ou novembre'],
  t:'Que faire à Monterrey en 3 jours',s:'monterrey',v:['monterrey'],
  d:'Un jour en ville, un jour en montagne, un jour à la cascade Cola de Caballo.',

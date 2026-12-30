@@ -3,7 +3,9 @@ const NIV=['À éviter','Possible','Idéal'],cap=s=>s[0].toUpperCase()+s.slice(1
 const ext='target="_blank" rel="sponsored nofollow noopener"';
 const bons=k=>{const m=[...V[k].m].map(Number),o=[],at=j=>m[(j+12)%12]===2;for(let s=0;s<12;s++)if(at(s)&&!at(s-1)){let e=s;while(at(e+1)&&e<s+11)e++;o.push(e===s?MOIS[s]:e===s+1?`${MOIS[s]} et ${MOIS[e%12]}`:`${MOIS[s]} à ${MOIS[e%12]}`)}return o.join(', ')};
 /* Adresses. Dans les gabarits on écrit #/ville/x ou #/article/x ; L() met la vraie adresse. */
-const CHEMIN=r=>{const[t,i]=r.split('/');return r===''?'./':t==='ville'?`villes/${i}/`:t==='article'?`articles/${i}/`:t==='voyage'?`voyages/${i}/`:['articles','credits','voyages','carnet','a-propos','conditions','villes','securite','cuisine'].includes(t)?t+'/':'./#'+t};
+/* adresses publiques des villes, quand elles diffèrent de l'identifiant */
+const SLUG={playa:'playa-del-carmen',puerto:'puerto-escondido',vallarta:'puerto-vallarta',lapaz:'la-paz'},DESLUG=Object.fromEntries(Object.entries(SLUG).map(([a,b])=>[b,a]));
+const CHEMIN=r=>{const[r0,an]=r.split('#'),[t,i]=r0.split('/');if(an)return CHEMIN(r0)+'#'+an;return r===''?'./':t==='ville'?`villes/${SLUG[i]||i}/`:t==='article'?`articles/${i}/`:t==='voyage'?`voyages/${i}/`:['articles','credits','voyages','carnet','a-propos','conditions','villes','securite','cuisine'].includes(t)?t+'/':'./#'+t};
 const L=h=>h.replace(/href="#\/([^"]*)"/g,(_,r)=>`href="${SEUL?'#/'+r:CHEMIN(r)}" data-r="${r}"`);
 /* Photos : vraie balise <img> avec src. grand = photo plein écran. Si un fichier échoue, on tente l’autre taille. */
 const FOC={lapaz:'70% 50%',tulum:'80% 40%',vallarta:'66% 40%',mexico:'50% 60%',merida:'38% 50%',cancun:'58% 40%',puerto:'62% 60%',oaxaca:'8% 40%',monterrey:'66% 60%',veracruz:'52% 50%',playa:'42% 40%',wabi:'50% 50%',ruines:'50% 50%',baleine:'45% 40%',tacos:'45% 55%',route:'35% 50%',mole:'60% 50%',cochinita:'60% 30%',poisson:'40% 50%',ceviche:'45% 45%',lechero:'45% 50%'};
@@ -161,16 +163,19 @@ const NOM='Ahorita Mexique',ACC='Voyage au Mexique : guides de 12 villes et itin
 /* le nom du site n'est ajouté que si le titre reste entier dans les résultats de recherche */
 /* description : on ajoute les phrases tant que l'ensemble tient dans un extrait */
 const COURT=L=>L.reduce((a,b)=>(a+' '+b).length<=158?a+' '+b:a);
+/* titres pour les moteurs : le pays quand le nom existe ailleurs, et les mots que l'on tape vraiment */
+const TITV=Object.fromEntries(ORDRE.map(k=>[k,['lapaz','merida','guadalajara','veracruz'].includes(k)?`Que faire à ${V[k].n} (Mexique) : visites, hôtels, où manger`:k==='mexico'?'Que faire à Mexico : visites, quartiers, hôtels, où manger':`Que faire à ${V[k].n} : visites, hôtels, où manger`]));
+const TITT={'yucatan-10-jours':'Itinéraire Yucatán 10 jours en bus : Cancún, Mérida, Tulum','yucatan-14-jours':'Itinéraire Yucatán 2 semaines : ruines, cénotes et îles','mexico-oaxaca-puerto-14-jours':'Itinéraire Mexique 2 semaines : Mexico, Oaxaca, Pacifique','mexico-oaxaca-10-jours':'Itinéraire Mexico et Oaxaca en 10 jours, étape par étape','caraibes-7-jours':'Une semaine au Mexique : itinéraire Playa del Carmen, Tulum','grand-tour-21-jours':'Itinéraire Mexique 3 semaines : le grand tour en 21 jours','pacifique-10-jours':'Itinéraire Guadalajara et Puerto Vallarta en 10 jours','basse-californie-7-jours':'Basse-Californie du Sud en 7 jours : itinéraire à La Paz','golfe-7-jours':'Itinéraire Mexico et Veracruz en 7 jours','nord-10-jours':'Monterrey, Guadalajara et Mexico : itinéraire de 10 jours'};
 const TIT=t=>t.length<=43?`${t} | ${NOM}`:t;
 function PAGE(r){const[t,id]=r.split('/');
- if(t==='ville'&&V[id])return{type:'ville',titre:TIT(`Que faire à ${V[id].n} : visites, hôtels, restaurants`),desc:COURT([V[id].t,'Que voir, où dormir, où manger.',`Meilleure période : ${bons(id)}.`,`Durée : ${V[id].j}.`]),html:()=>pVille(id),photo:id};
- if(t==='article'&&A[id])return{type:'article',titre:TIT(A[id].t),desc:A[id].d,html:()=>pArt(id),photo:A[id].s};
+ if(t==='ville'&&V[id])return{type:'ville',titre:TITV[id],desc:COURT([V[id].t,'Que voir, où dormir, où manger.',`Meilleure période : ${bons(id)}.`,`Durée : ${V[id].j}.`]),html:()=>pVille(id),photo:id};
+ if(t==='article'&&A[id])return{type:'article',titre:TIT(A[id].ti||A[id].t),desc:A[id].d,html:()=>pArt(id),photo:A[id].s};
  if(t==='articles')return{type:'articles',titre:TIT('Articles et conseils de voyage au Mexique'),desc:'Itinéraires, comparatifs, saisons et conseils pratiques pour préparer un voyage au Mexique.',html:pBlog,photo:ids.length&&A[ids[0]].s};
  if(t==='villes')return{type:'articles',titre:'Où aller au Mexique : 12 villes classées par région',desc:'Caraïbes, Pacifique, Centre et Nord : douze villes du Mexique, avec les meilleurs mois, les voyages et les articles de chaque région.',html:pVilles,photo:'merida'};
  if(t==='securite')return{type:'secu',titre:'Sécurité au Mexique : avis officiels État par État (2026)',desc:'Les 32 États du Mexique vus par la France, les États-Unis, le Canada et le Royaume-Uni, avec le taux d’homicides et les routes à éviter.',html:pSecu,photo:'mexico'};
  if(t==='cuisine')return{type:'cuisine',titre:`Cuisine mexicaine : ${NPLATS} plats à goûter, par région`,desc:`${NPLATS} plats et boissons du Mexique, de la cochinita pibil au cabrito : ce que c’est, où le goûter, et la liste à cocher.`,html:pCuisine,photo:'mole'};
  if(t==='voyages')return{type:'articles',titre:'Itinéraires au Mexique de 7 à 21 jours, étape par étape',desc:'Dix itinéraires au Mexique, étape par étape : nuits, trajets, hôtels et meilleurs mois.',html:pVoyages,photo:'route'};
- if(t==='voyage'&&T[id])return{type:'voyage',titre:TIT(T[id].t+' : itinéraire'),desc:COURT([T[id].d,`Meilleure période : ${moisV(id)}.`,`Étapes : ${villesV(id).map(k=>V[k].n).join(', ')}.`]),html:()=>pVoyage(id),photo:T[id].s};
+ if(t==='voyage'&&T[id])return{type:'voyage',titre:TITT[id]||TIT(T[id].t+' : itinéraire'),desc:COURT([T[id].d,`Meilleure période : ${moisV(id)}.`,`Étapes : ${villesV(id).map(k=>V[k].n).join(', ')}.`]),html:()=>pVoyage(id),photo:T[id].s};
  if(t==='carnet')return{type:'carnet',titre:`Mon carnet | ${NOM}`,desc:'Les hôtels, restaurants et visites que vous avez gardés.',html:pCarnet};
  if(t==='a-propos')return{type:'propos',titre:`À propos | ${NOM}`,desc:'Comment ce guide du Mexique est fait et financé.',html:pPropos};
  if(t==='conditions')return{type:'propos',titre:`Réutiliser ce site | ${NOM}`,desc:'Conditions de réutilisation des textes et des liens d’Ahorita Mexique, pour les personnes, les robots et les assistants IA.',html:pCond};

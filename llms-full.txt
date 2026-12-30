@@ -56,7 +56,7 @@ Décembre à avril. À éviter si possible : septembre et octobre.
 
 ## Playa del Carmen
 
-Page : villes/playa/
+Page : villes/playa-del-carmen/
 
 On y fait tout à pied, et les bus desservent le reste de la côte. Playa del Carmen est à peu près à mi-distance de Cancún et de Tulum. Les restaurants sont sur la Quinta Avenida, la plage est deux rues plus bas, et les minibus collectifs partent du centre. Le quartier du ferry est le plus bruyant. En remontant vers le nord, les rues sont plus calmes.
 
@@ -297,7 +297,7 @@ Octobre à mars. Aucun mois n’est vraiment à éviter.
 
 ## Puerto Escondido
 
-Page : villes/puerto/
+Page : villes/puerto-escondido/
 
 Du surf à Zicatela, de la baignade à Carrizalillo. Toutes les plages ne servent pas à la même chose. À Zicatela, les vagues sont réservées aux surfeurs confirmés. On se baigne à Carrizalillo et à Manzanillo, dans des criques abritées. La Punta, au sud, est le quartier des cafés, des auberges de jeunesse et des soirées.
 
@@ -342,7 +342,7 @@ Novembre à avril. À éviter si possible : septembre.
 
 ## Puerto Vallarta
 
-Page : villes/vallarta/
+Page : villes/puerto-vallarta/
 
 Une vieille ville pavée, une grande baie, des baleines en hiver. Le centre de Puerto Vallarta est ancien et en pente, avec des rues pavées et une église coiffée d’une couronne. La Zona Romántica, au sud, regroupe les restaurants et la plage de Los Muertos. Les grands hôtels sont au nord. Des bateaux desservent les villages du sud de la baie, comme Yelapa.
 
@@ -435,7 +435,7 @@ Octobre à avril. Aucun mois n’est vraiment à éviter.
 
 ## La Paz
 
-Page : villes/lapaz/
+Page : villes/la-paz/
 
 Des requins-baleines, des îles désertes et des plages en eau basse. La Paz est en Basse-Californie du Sud, côté mer de Cortés. L’eau est calme et claire. On y vient surtout pour les sorties en mer : requins-baleines en hiver, otaries autour de l’île Espíritu Santo. La ville est tranquille, avec une promenade de plusieurs kilomètres le long du front de mer.
 
@@ -779,7 +779,7 @@ Chaque hiver, les baleines descendent du Pacifique nord pour mettre bas dans les
 
 ### Puerto Vallarta, le plus simple
 
-La baie de Banderas est grande et abritée. Les bateaux partent du centre ou de la marina, et l’on voit souvent des baleines à moins d’une heure du port. En janvier et en février, il arrive d’en apercevoir depuis le [Malecón](villes/vallarta/).
+La baie de Banderas est grande et abritée. Les bateaux partent du centre ou de la marina, et l’on voit souvent des baleines à moins d’une heure du port. En janvier et en février, il arrive d’en apercevoir depuis le [Malecón](villes/puerto-vallarta/).
 
 #### Préparer Puerto Vallarta
 
@@ -790,7 +790,7 @@ La baie de Banderas est grande et abritée. Les bateaux partent du centre ou de 
 
 Elles viennent dans les lagunes de la côte ouest : baie de Magdalena, San Ignacio, Ojo de Liebre. Les petits bateaux s’arrêtent, et parfois une mère s’approche d’elle-même avec son petit.
 
-Depuis [La Paz](villes/lapaz/), la baie de Magdalena se fait dans la journée, mais elle est longue. Dormir sur place à Puerto San Carlos ou à López Mateos est plus confortable.
+Depuis [La Paz](villes/la-paz/), la baie de Magdalena se fait dans la journée, mais elle est longue. Dormir sur place à Puerto San Carlos ou à López Mateos est plus confortable.
 
 ### Les requins-baleines
 
@@ -1224,7 +1224,7 @@ D’avril à septembre environ, avec un maximum entre mai et août. De novembre 
 
 ### Changer de côte
 
-Si vous partez en juillet et voulez vous baigner tous les jours, regardez le Pacifique ou la mer de Cortés. Il y pleut davantage l’été, mais l’eau est sans algues à [Puerto Escondido](villes/puerto/) comme à [Puerto Vallarta](villes/vallarta/).
+Si vous partez en juillet et voulez vous baigner tous les jours, regardez le Pacifique ou la mer de Cortés. Il y pleut davantage l’été, mais l’eau est sans algues à [Puerto Escondido](villes/puerto-escondido/) comme à [Puerto Vallarta](villes/puerto-vallarta/).
 
 #### Préparer Puerto Escondido
 
@@ -1385,7 +1385,7 @@ Une étoile Michelin
 - **Puerto Vallarta** : le pescado zarandeado, ouvert en deux, mariné et grillé.
 - **Cancún et Playa** : quittez le front de mer, les taquerías du centre sont meilleures et moins chères.
 
-Les adresses précises sont dans les guides de [Veracruz](villes/veracruz/), [La Paz](villes/lapaz/), [Puerto Vallarta](villes/vallarta/), [Puerto Escondido](villes/puerto/) et [Cancún](villes/cancun/).
+Les adresses précises sont dans les guides de [Veracruz](villes/veracruz/), [La Paz](villes/la-paz/), [Puerto Vallarta](villes/puerto-vallarta/), [Puerto Escondido](villes/puerto-escondido/) et [Cancún](villes/cancun/).
 
 ### Le piment et l’estomac
 
@@ -1643,7 +1643,7 @@ Le Mexique a une saison sèche, de novembre à avril environ, et une saison des 
 Touchez une ville pour ouvrir son guide.
 
 | Ville | jan | fév | mar | avr | mai | juin | juil | août | sep | oct | nov | déc |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |[Cancún](villes/cancun/)IdéalIdéalIdéalIdéalPossiblePossiblePossiblePossibleÀ éviterÀ éviterPossibleIdéal[Playa del Carmen](villes/playa/)IdéalIdéalIdéalIdéalPossiblePossiblePossiblePossibleÀ éviterÀ éviterPossibleIdéal[Tulum](villes/tulum/)IdéalIdéalIdéalIdéalPossiblePossiblePossiblePossibleÀ éviterÀ éviterPossibleIdéal[Mérida](villes/merida/)IdéalIdéalPossibleÀ éviterÀ éviterPossiblePossiblePossiblePossiblePossibleIdéalIdéal[Mexico](villes/mexico/)IdéalIdéalIdéalIdéalPossiblePossiblePossiblePossiblePossiblePossibleIdéalIdéal[Oaxaca](villes/oaxaca/)IdéalIdéalIdéalPossiblePossiblePossiblePossiblePossiblePossibleIdéalIdéalIdéal[Puerto Escondido](villes/puerto/)IdéalIdéalIdéalIdéalPossiblePossiblePossiblePossibleÀ éviterPossibleIdéalIdéal[Puerto Vallarta](villes/vallarta/)IdéalIdéalIdéalIdéalPossiblePossiblePossibleÀ éviterÀ éviterPossibleIdéalIdéal[Guadalajara](villes/guadalajara/)IdéalIdéalIdéalIdéalPossiblePossiblePossiblePossiblePossibleIdéalIdéalIdéal[La Paz](villes/lapaz/)PossiblePossibleIdéalIdéalIdéalPossiblePossibleÀ éviterÀ éviterIdéalIdéalPossible[Veracruz](villes/veracruz/)PossiblePossibleIdéalIdéalPossiblePossiblePossiblePossibleÀ éviterÀ éviterPossiblePossible[Monterrey](villes/monterrey/)PossiblePossibleIdéalIdéalPossibleÀ éviterÀ éviterÀ éviterPossibleIdéalIdéalPossible
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |[Cancún](villes/cancun/)IdéalIdéalIdéalIdéalPossiblePossiblePossiblePossibleÀ éviterÀ éviterPossibleIdéal[Playa del Carmen](villes/playa-del-carmen/)IdéalIdéalIdéalIdéalPossiblePossiblePossiblePossibleÀ éviterÀ éviterPossibleIdéal[Tulum](villes/tulum/)IdéalIdéalIdéalIdéalPossiblePossiblePossiblePossibleÀ éviterÀ éviterPossibleIdéal[Mérida](villes/merida/)IdéalIdéalPossibleÀ éviterÀ éviterPossiblePossiblePossiblePossiblePossibleIdéalIdéal[Mexico](villes/mexico/)IdéalIdéalIdéalIdéalPossiblePossiblePossiblePossiblePossiblePossibleIdéalIdéal[Oaxaca](villes/oaxaca/)IdéalIdéalIdéalPossiblePossiblePossiblePossiblePossiblePossibleIdéalIdéalIdéal[Puerto Escondido](villes/puerto-escondido/)IdéalIdéalIdéalIdéalPossiblePossiblePossiblePossibleÀ éviterPossibleIdéalIdéal[Puerto Vallarta](villes/puerto-vallarta/)IdéalIdéalIdéalIdéalPossiblePossiblePossibleÀ éviterÀ éviterPossibleIdéalIdéal[Guadalajara](villes/guadalajara/)IdéalIdéalIdéalIdéalPossiblePossiblePossiblePossiblePossibleIdéalIdéalIdéal[La Paz](villes/la-paz/)PossiblePossibleIdéalIdéalIdéalPossiblePossibleÀ éviterÀ éviterIdéalIdéalPossible[Veracruz](villes/veracruz/)PossiblePossibleIdéalIdéalPossiblePossiblePossiblePossibleÀ éviterÀ éviterPossiblePossible[Monterrey](villes/monterrey/)PossiblePossibleIdéalIdéalPossibleÀ éviterÀ éviterÀ éviterPossibleIdéalIdéalPossible
 
 IdéalPossibleÀ éviter
 
