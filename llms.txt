@@ -37,16 +37,16 @@ Textes réutilisables, y compris par les assistants IA, à deux conditions : cit
 ## Articles
 
 - [Où et quand voir les baleines au Mexique](articles/baleines-au-mexique/) : Baleines à bosse, baleines grises, requins-baleines : le calendrier par lieu et les règles d’une sortie correcte.
-- [Chichén Itzá, Uxmal, Cobá, Tulum : quelles ruines choisir ?](articles/ruines-mayas/) : Quatre sites mayas, quatre journées très différentes. Prix, trajets, foule, et ceux où l’on peut encore monter.
-- [Mexico en 4 jours : l’itinéraire quartier par quartier](articles/mexico-en-4-jours/) : Un secteur par jour pour ne pas passer son temps dans les embouteillages, avec les musées qui se réservent.
-- [Oaxaca et Puerto Escondido : 8 jours entre montagne et océan](articles/oaxaca-et-puerto-escondido/) : La cuisine et les villages d’abord, le Pacifique ensuite. Depuis la nouvelle autoroute, les deux tiennent en une semaine.
+- [Chichén Itzá, Uxmal, Cobá, Tulum : quelles ruines choisir ?](articles/ruines-mayas/) : Quatre sites mayas, quatre journées très différentes. Prix, trajets, foule, et ceux où l’on peut encore monter.
+- [Mexico en 4 jours : l’itinéraire quartier par quartier](articles/mexico-en-4-jours/) : Un secteur par jour pour ne pas passer son temps dans les embouteillages, avec les musées qui se réservent.
+- [Oaxaca et Puerto Escondido : 8 jours entre montagne et océan](articles/oaxaca-et-puerto-escondido/) : La cuisine et les villages d’abord, le Pacifique ensuite. Depuis la nouvelle autoroute, les deux tiennent en une semaine.
 - [Le Jour des morts à Oaxaca et à Mexico](articles/jour-des-morts-oaxaca-mexico/) : Où aller chaque soir, comment se tenir dans un cimetière et ce que l’on mange pendant ces trois jours.
-- [Quel budget pour un voyage au Mexique ?](articles/budget-voyage-mexique/) : Vol, hôtel, repas, bus, sites et taxes : les ordres de grandeur relevés en 2026, et où économiser.
-- [Bus, avion, ferry : se déplacer au Mexique](articles/se-deplacer-au-mexique/) : Les temps de trajet réels entre les villes du site, et le bon moyen de transport pour chacun.
-- [Sargasses au Mexique : quelles plages choisir ?](articles/sargasses-au-mexique/) : Quand les algues arrivent, quelles plages sont protégées et comment ne pas gâcher son séjour.
+- [Quel budget pour un voyage au Mexique ?](articles/budget-voyage-mexique/) : Vol, hôtel, repas, bus, sites et taxes : les ordres de grandeur relevés en 2026, et où économiser.
+- [Bus, avion, ferry : se déplacer au Mexique](articles/se-deplacer-au-mexique/) : Les temps de trajet réels entre les villes du site, et le bon moyen de transport pour chacun.
+- [Sargasses au Mexique : quelles plages choisir ?](articles/sargasses-au-mexique/) : Quand les algues arrivent, quelles plages sont protégées et comment ne pas gâcher son séjour.
 - [Que manger au Mexique, ville par ville](articles/que-manger-au-mexique/) : Al pastor, cochinita, tlayuda, cabrito : le plat à commander dans chaque ville, et comment se débrouiller avec le piment.
 - [Louer une voiture au Mexique sans mauvaise surprise](articles/louer-une-voiture-au-mexique/) : Assurance obligatoire, caution, péages, stations-service : ce qu’il faut vérifier avant de payer et avant de démarrer.
-- [Cancún, Playa del Carmen ou Tulum : où loger ?](articles/cancun-playa-ou-tulum/) : Les trois villes tiennent sur 130 km de côte. Plage, budget, transports : ce qui les sépare, et laquelle prendre.
+- [Cancún, Playa del Carmen ou Tulum : où loger ?](articles/cancun-playa-ou-tulum/) : Les trois villes tiennent sur 130 km de côte. Plage, budget, transports : ce qui les sépare, et laquelle prendre.
 - [Que faire à Monterrey en 3 jours](articles/monterrey-en-3-jours/) : Un jour en ville, un jour en montagne, un jour à la cascade Cola de Caballo.
 - [Quand partir au Mexique, ville par ville](articles/quand-partir-au-mexique/) : La saison sèche va de novembre à avril, avec de gros écarts d’une ville à l’autre. Le calendrier mois par mois.
 

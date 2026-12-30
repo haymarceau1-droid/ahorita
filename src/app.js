@@ -85,7 +85,7 @@ let so,bo;function suivre(){so&&so.disconnect();bo&&bo.disconnect();const l=$$('
  const b=$('.barre',page);if(b){const vu=new Set;bo=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vu.add(e.target):vu.delete(e.target));b.classList.toggle('la',!vu.size)});[$('.faits',page),$('#dormir',page),$('.suite',page),$('footer')].filter(Boolean).forEach(e=>bo.observe(e))}}
 function rendre(retour){const r=lireRoute(),p=PAGE(r);if(!p&&!acc){location.reload();return}
  const premier=ici===null,deja=premier&&p&&page.firstElementChild;
- const poser=()=>{document.body.dataset.p=p?p.type:'accueil';$$('#tete nav a').forEach(a=>a.toggleAttribute('aria-current',!!p&&(a.dataset.r==='articles'&&/^article/.test(r))||(a.dataset.r==='voyages'&&/^voyage/.test(r))||(a.dataset.r==='villes'&&/^ville/.test(r))));
+ const poser=()=>{document.body.dataset.p=p?p.type:'accueil';$$('#tete nav a').forEach(a=>a.toggleAttribute('aria-current',!!p&&(a.dataset.r==='articles'&&/^article/.test(r))||(a.dataset.r==='voyages'&&/^voyage/.test(r))||(a.dataset.r==='villes'&&/^ville/.test(r))||a.dataset.r===r));
   document.title=p?p.titre:ACC;
   if(!p){acc.hidden=false;page.hidden=true;page.innerHTML='';ici=r;if(ANCRES.includes(r)&&retour!==true)vers(document.getElementById(r));else scrollTo(0,memo['']||memo[r]||0);ici='';defile();document.dispatchEvent(new Event('page'));return}
   if(!deja)page.innerHTML=L(p.html());animer(page);if(p.type==='articles'&&rub)trier(rub);
@@ -96,7 +96,7 @@ function rendre(retour){const r=lireRoute(),p=PAGE(r);if(!p&&!acc){location.relo
  else poser()}
 /* ---------- Petites animations à l’arrivée. Les photos restent toujours visibles : seul leur cadrage bouge. ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-const animer=r=>$$('h2:not(.lv h2),.trace,.plat .cad,.tu .cad,.ar .cad,#wabi,.cal,.loc,.cote,.grille,.resa',r).forEach(e=>{if(e.tagName==='H2'&&!e.firstElementChild)e.innerHTML=`<span>${e.innerHTML}</span>`;CALME?e.classList.add('vu'):io.observe(e)});
+const animer=r=>$$('h2:not(.lv h2):not(.cu-t h2),.trace,.plat .cad,.tu .cad,.ar .cad,#wabi,.cal,.loc,.cote,.grille,.resa',r).forEach(e=>{if(e.tagName==='H2'&&!e.firstElementChild)e.innerHTML=`<span>${e.innerHTML}</span>`;CALME?e.classList.add('vu'):io.observe(e)});
 document.addEventListener('touchstart',()=>{},{passive:true});
 if(acc){choisir('puerto');filtrer();animer(acc)}
 io.observe($('.terre-nuit'));new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){e[0].target.classList.add('vu');o.disconnect()}}).observe($('.oswald'));
@@ -149,7 +149,7 @@ function voyager(){oe&&oe.disconnect();const f=$('#phrase',page);
 /* ---------- Recherche ---------- */
 const ch=$('#cherche'),cq=$('#c-q'),cr=$('#c-r'),nu=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,' ').toLowerCase();let IDX,avant;
 const index=()=>IDX??=[...ORDRE.map(k=>[V[k].n,'Guide de ville','ville/'+k,'',V[k].t+' '+V[k].r+' '+V[k].e.join(' '),5]),...tours.map(x=>[T[x].t,'Voyage','voyage/'+x,'',T[x].d+' '+villesV(x).map(k=>V[k].n).join(' '),4]),...ids.map(a=>[A[a].t,'Article','article/'+a,'',A[a].d+' '+A[a].e.join(' '),4]),
- ...ORDRE.map(k=>[D[k].q[0],'Spécialité, '+V[k].n,'ville/'+k,'manger',D[k].q[1],3]),...Object.values(LIEUX).map(l=>[l.n,{voir:'À voir',dormir:'Hôtel',manger:'Restaurant'}[l.g]+', '+V[l.k].n,'ville/'+l.k,l.g,l.t+' '+l.o,2])].map(x=>[...x,nu(x[0]),nu(x[0]+' '+x[1]+' '+x[4])]);
+ ...ORDRE.map(k=>[D[k].q[0],'Spécialité, '+V[k].n,'ville/'+k,'manger',D[k].q[1],3]),['Sécurité','Avis officiels par État','securite','','dangereux danger police homicides zones déconseillées '+Object.values(ETATS).map(e=>e[0]).join(' '),5],['Cuisine',NPLATS+' plats','cuisine','','manger nourriture',5],...PLATS.flatMap(r=>r[4].map(p=>[p[0],'Plat, '+r[0],'cuisine','cu-'+nomId(r[0]),p[1],3])),...Object.values(LIEUX).map(l=>[l.n,{voir:'À voir',dormir:'Hôtel',manger:'Restaurant'}[l.g]+', '+V[l.k].n,'ville/'+l.k,l.g,l.t+' '+l.o,2])].map(x=>[...x,nu(x[0]),nu(x[0]+' '+x[1]+' '+x[4])]);
 function chercher(){const M=nu(cq.value).split(/\s+/).filter(Boolean);if(!M.length){cr.innerHTML=L(`<p>Par exemple</p><ul>${[['Oaxaca','ville/oaxaca'],['Deux semaines','voyage/mexico-oaxaca-puerto-14-jours'],['Les baleines','article/baleines-au-mexique'],['Le budget','article/budget-voyage-mexique']].map(([n,r])=>`<li><a href="#/${r}"><b>${n}</b></a></li>`).join('')}</ul>`);return}
  const R=index().map(x=>{let s=0;for(const m of M){const d=x[6].startsWith(m)?6:(' '+x[6]).includes(' '+m)?4:x[6].includes(m)?2:(' '+x[7]).includes(' '+m)?1:-99;s+=d}return[s*3+x[5],x]}).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,12);
  cr.innerHTML=R.length?L(`<ul>${R.map(([,x])=>`<li><a href="#/${x[2]}"${x[3]?` data-vers="${x[3]}"`:''}><b>${x[0]}</b><span>${x[1]}</span></a></li>`).join('')}</ul>`):'<p>Rien trouvé. Essayez le nom d’une ville ou d’un plat.</p>'}

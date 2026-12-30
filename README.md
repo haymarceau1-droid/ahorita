@@ -95,3 +95,17 @@ Relief de la carte : Natural Earth, domaine public. Contour du Mexique : Datamap
 
 - La pyramide (`src/cookies.js`) demande l'accord du visiteur. Le choix est gardé six mois ; « Cookies », dans le pied de page, la rouvre.
 - Aucun outil de mesure n'est installé. Pour en ajouter un : son adresse dans `MESURE`, `VERSION` + 1, et son nom dans « Vos données » (page À propos). Il ne se charge qu'après « Accepter ».
+
+## Sécurité
+
+- Les avis sont dans `src/securite.js` : un bloc par État, avec le niveau et la précision de chaque pays. Ils changent souvent : à relire au moins une fois par mois.
+- Après relecture, changer `RELEVE` et les dates de `SOURCES`. Au bout de 60 jours sans mise à jour, la page prévient d'elle-même les visiteurs.
+- `SECUV` donne la phrase affichée dans chaque guide de ville. Un niveau 3 ou plus ajoute un avertissement en haut du guide et des voyages concernés.
+
+## Cuisine
+
+- Les plats sont dans `src/plats.js` : nom, description, villes, étiquettes. Un plat ajouté apparaît sur la page Cuisine, dans le guide de ses villes et dans la recherche.
+
+## Méga menu
+
+- Le contenu est dans `MEGA` (`src/pages2.js`), le comportement dans `src/mega.js`. Il n'existe que sur les écrans de 1000 px et plus.

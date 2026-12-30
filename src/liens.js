@@ -1,11 +1,14 @@
 /* Maillage interne : la première fois qu'un texte parle d'un sujet traité ailleurs sur le site, le mot devient un lien.
    Un sujet n'est lié qu'une fois par page, jamais vers la page en cours, ni dans un titre, un tableau ou un lien existant.
    Pour ajouter un sujet : [adresse, mots qui le désignent]. Les articles passent avant les villes. */
+for(const i in A)A[i].t=A[i].t.replace(/ ([?:!])/g,'\u00a0$1');
 const SUJETS=[
 ['article/sargasses-au-mexique',/sargasses|algues brunes|algues/],
 ['article/baleines-au-mexique',/requins-baleines|baleines à bosse|baleines/],
 ['article/jour-des-morts-oaxaca-mexico',/Jour des morts/],
 ['article/ruines-mayas',/Chichén Itzá|Uxmal|Cobá|sites mayas|ruines de Tulum/],
+['cuisine',/tlayudas?|cabrito|chapulines|pozole|tamal(?:es)?/],
+['securite',/zones? déconseillées?|la sécurité/],
 ['article/que-manger-au-mexique',/cochinita pibil|tacos? al pastor|birria|moles?|taquerías/],
 ['article/louer-une-voiture-au-mexique',/lou(?:er|ez) une voiture|location de voiture|(?:une|la|en) voiture/],
 ['article/se-deplacer-au-mexique',/minibus collectifs?|(?:bus|cars) ADO|Tren Maya/],
